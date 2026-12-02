@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- **Specification revision 0.10: the windowed tables are an optional
+  extension** (2026-12-02). abap2UI5 removed `window_bind_tab( )` after
+  1.152.0; the chapter `spec/windowed-tables.md` stays for the backends
+  that offer it (abap2UI5 1.151.0 and 1.152.0, `@cap2ui5/cds-plugin`
+  0.8.0) and binds no other. No wire changes, protocol 3 stays.
+  - The backend suite takes `without` (CLI `--without windowed-tables`,
+    exported `EXTENSIONS`): the nine `window.*` backend checks carry
+    `extension: "windowed-tables"` and are skipped for a backend that does
+    not offer it. `scripts/run-conformance.mjs` and `test/backends.test.mjs`
+    run the node-runtime host that way when the installed runtime cannot
+    compile the app WINDOW (`backendWithout( )` in `test/lib/expected.mjs`)
+    - until now those checks failed there and were pinned.
+  - The three UI5 frontend checks `ui5.window-growth`,
+    `ui5.window-sort-filter` and `ui5.window-no-event` need the capability
+    `windowedTables`, which the UI5 adapter has when the frontend under
+    test ships `core/WindowModel.js`. The three core frontend checks
+    (`window.rows-shown`, `window.edit-row-shown`,
+    `window.edit-row-shown-reference`) stay for every frontend: a window
+    state it does not understand fails nothing.
+  - Nothing was recorded again: the hosts pin releases that offer the
+    extension, and their results are unchanged.
 - **The agent client is re-vendored at abap2UI5/mcp-server `53555b0`**
   (its #90; was `8a1d7d8`): the client's hardening - a lost answer leaves
   the session out of sync, a 32 MB read cap, a linear `$parameters`

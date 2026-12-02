@@ -1,6 +1,6 @@
 # The abap2UI5 protocol - specification
 
-**Protocol 3, specification revision 0.9 (2026-11-24).** Derived from the
+**Protocol 3, specification revision 0.10 (2026-12-02).** Derived from the
 implementations, not designed ahead of them: abap2UI5 branch `DEV` at
 `a9c08191` - the framework after 1.150.0, with protocol 3 - for the backend
 and the UI5 frontend, and the node runtime packed from that commit.
@@ -15,7 +15,9 @@ retention of drafts; 0.8 (DEV `4a418249`) the repeating timer and
 backend that keeps an app's timer and sends it again when the app gets the
 screen back ([actions.md](actions.md#a-timer-the-backend-keeps)), the timer
 through a Retry, and `SET_TITLE` titling the launchpad shell
-([actions.md](actions.md#the-title)). The implementations outside that
+([actions.md](actions.md#the-title)); 0.10 makes the windowed tables an
+optional extension, which abap2UI5 no longer offers after 1.152.0
+([windowed-tables.md](windowed-tables.md)). The implementations outside that
 repository are cited at versions that still speak protocol 2, for what
 did not change: `@cap2ui5/cds-plugin` 0.7.0 (on the runtime 1.149.0),
 abap2UI5/mcp-server `332a0b0` and abap2UI5/headless-frontend `c1c24ba`

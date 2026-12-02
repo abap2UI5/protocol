@@ -64,38 +64,27 @@ export const BEHIND_FRONTEND_CHECK = "slots.main";
 export const backendFilter = (backend) => (behind(backend) ? [BEHIND_BACKEND_CHECK] : undefined);
 
 /**
- * The checks of the windowed tables (spec/windowed-tables.md) describe the
- * app-driven window, which abap2UI5 merged to main with 694fb262 (#3032)
- * and released with 1.151.0. Both reference hosts pin releases with it -
- * @abap2ui5/node-runtime 1.151.0, and @cap2ui5/cds-plugin 0.8.0 (on the
- * runtime 1.151.0) - and pass every window check. A node runtime without
- * it (a protocol-3 build packed before 694fb262) cannot start the app
+ * The windowed tables (spec/windowed-tables.md) are an optional extension
+ * since revision 0.10: abap2UI5 removed window_bind_tab( ) after 1.152.0.
+ * A node runtime without it - one packed from abap2UI5 main after that
+ * release, or a protocol-3 build before 694fb262 - cannot compile the app
  * WINDOW: the host leaves it out of its build
- * (conformance/hosts/node-runtime/build.mjs), every window check then ends
- * on the app's start - the MUST checks fail, the SHOULD
- * `window.request-bounds` warns - and they are pinned for it below. Until
- * 1.151.0 that was the released runtime, and the cap2UI5 host (plugin
- * 0.7.0 refused window_bind_tab( { total, event } )) was pinned the same
- * way (conformance/RESULTS.md).
+ * (conformance/hosts/node-runtime/build.mjs), and the suite is run
+ * `without` the extension, so its checks are skipped instead of failed.
+ * Until revision 0.10 those checks were pinned as failures here.
  */
-const NODE_FIX = "abap2UI5 main 694fb262, released with 1.151.0: @abap2ui5/node-runtime with the app-driven window (window_bind_tab( val total event window )) - the host leaves the app WINDOW out of its build on a runtime without it";
-const MUST_IDS = ["window.first-window", "window.app-event", "window.request-sort-filter", "window.total-from-app",
-  "window.order-with-the-draft", "window.delta-rows", "window.delta-rows-reference", "window.whole-table-written"];
-const SHOULD_IDS = ["window.request-bounds"];
-const pins = (list, fix) => Object.freeze(Object.fromEntries(list.map((id) => [id, fix])));
-const WINDOW_MUST = pins(MUST_IDS, NODE_FIX);
-const WINDOW_SHOULD = pins(SHOULD_IDS, NODE_FIX);
 const DETAILS = "cap2UI5 answers a JavaScript app's exception with a correlation id and logs the text - by design";
 
 /**
- * Whether the installed @abap2ui5/node-runtime has the app-driven window.
- * The released 1.151.0 (package.json, CI) has, as has a runtime built from
- * abap2UI5 main 694fb262 or later, and passes every window check; a
- * protocol-3 build before 694fb262 has not - so the node-runtime pins
- * follow what is installed, and stay exact for both. The cap2UI5 host has
- * no such switch: plugin 0.8.0 hosts 1.151.0.
+ * Whether the installed @abap2ui5/node-runtime has the app-driven window:
+ * the releases 1.151.0 and 1.152.0 have. The cap2UI5 host has no such
+ * switch: plugin 0.8.0 hosts 1.151.0.
  */
 export const NODE_RUNTIME_APP_DRIVEN = appDrivenWindow();
+
+/** The optional extensions `backend` does not offer - what the backend
+ *  suite is run `without` against it. */
+export const backendWithout = (backend) => (backend === "node-runtime" && !NODE_RUNTIME_APP_DRIVEN ? ["windowed-tables"] : []);
 
 /**
  * Backend-suite checks a reference backend fails today (a MUST), per backend
@@ -112,18 +101,17 @@ export const NODE_RUNTIME_APP_DRIVEN = appDrivenWindow();
  * TYPE REF TO data - 0.7.0 brings t.ref( ) and passes `model.reference-delta`.
  */
 export const BACKEND_EXPECTED_FAILURES = Object.freeze({
-  "node-runtime": NODE_RUNTIME_APP_DRIVEN ? Object.freeze({}) : WINDOW_MUST,
+  "node-runtime": Object.freeze({}),
   cap2ui5: Object.freeze({}),
 });
 
 /**
  * SHOULD checks a reference backend does not meet (a warning), the same way.
  * `error.details`: cap2UI5 hides a JavaScript app's exception text
- * (conformance/RESULTS.md). `window.request-bounds`: the windowed tables, as
- * above, on a node runtime without the app-driven window.
+ * (conformance/RESULTS.md).
  */
 export const BACKEND_EXPECTED_WARNINGS = Object.freeze({
-  "node-runtime": NODE_RUNTIME_APP_DRIVEN ? Object.freeze({}) : WINDOW_SHOULD,
+  "node-runtime": Object.freeze({}),
   cap2ui5: Object.freeze({ "error.details": DETAILS }),
 });
 

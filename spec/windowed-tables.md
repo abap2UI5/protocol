@@ -10,6 +10,18 @@ itself - the way an OData service answers `$skip`, `$top`, `$orderby` and
 asks for one with ``window_bind_tab( val = t_rows total = total event =
 `ROWS` window = 4 )`` instead of `_bind( )` ([IC] `window_bind_tab`).
 
+**An optional extension since revision 0.10.** abap2UI5 removed
+`window_bind_tab( )` after the release 1.152.0: its apps page a large table
+themselves, with a plain binding and events of their own. A backend offers
+windowed tables or it does not; one that does - abap2UI5 1.151.0 and
+1.152.0, `@cap2ui5/cds-plugin` 0.8.0 - MUST keep the rules of this chapter,
+and one that does not sends no window state and gets no window request.
+The backend suite is run `without` the extension against such a backend
+(`--without windowed-tables`), and the three checks of the UI5 profile need
+the frontend capability `windowedTables`. What every frontend still MUST
+do is under [Frontends](#frontends): a window state it does not understand
+fails nothing.
+
 This is the windowed table of abap2UI5 main `694fb262` (#3032, after the
 release 1.150.0; released with 1.151.0), which replaced the one the
 releases 1.149.0 and 1.150.0 ship - a window the backend cut from the whole

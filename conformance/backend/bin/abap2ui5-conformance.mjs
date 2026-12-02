@@ -24,6 +24,8 @@ backend - plays the frontend against a backend:
   --profile core|ui5      core (default): the core protocol; ui5: plus the UI5 profile
   --header "Name: value"  an extra request header, e.g. Authorization (repeatable)
   --only <id part>        run only the checks whose id contains it (repeatable)
+  --without <extension>   the backend does not offer this optional extension: skip its checks
+                          (windowed-tables; repeatable)
   --app KEY=CLASS         use another class for a conformance app (${Object.keys(DEFAULT_APPS).join(", ")})
   --json                  print the report as JSON
   --verbose               show skipped checks' reasons and the traffic of failures
@@ -43,7 +45,7 @@ The ui5 adapter needs an abap2UI5 checkout (ABAP2UI5_HOME) and a Chromium;
 see conformance/frontend/README.md.`;
 
 function parse(argv) {
-  const o = { headers: {}, only: [], apps: {}, profile: undefined, json: false, verbose: false };
+  const o = { headers: {}, only: [], without: [], apps: {}, profile: undefined, json: false, verbose: false };
   const [command, ...rest] = argv;
   o.command = command;
   for (let i = 0; i < rest.length; i += 1) {
@@ -62,6 +64,7 @@ function parse(argv) {
       if (at <= 0) throw new Error(`--header "${h}": expected "Name: value"`);
       o.headers[h.slice(0, at).trim()] = h.slice(at + 1).trim();
     } else if (a === "--only") o.only.push(next());
+    else if (a === "--without") o.without.push(next());
     else if (a === "--app") {
       const [k, v] = next().split("=");
       if (!k || !v || !(k in DEFAULT_APPS)) throw new Error(`--app ${k}=${v}: KEY is one of ${Object.keys(DEFAULT_APPS).join(", ")}`);
@@ -100,7 +103,7 @@ async function main() {
     return 2;
   }
   const report = await runBackendSuite({
-    url: o.url, profile: o.profile || "core", headers: o.headers, apps: o.apps, only: o.only.length ? o.only : undefined,
+    url: o.url, profile: o.profile || "core", headers: o.headers, apps: o.apps, only: o.only.length ? o.only : undefined, without: o.without,
     onResult: o.json ? undefined : (r) => {
       if (r.status !== "skip" || o.verbose) process.stdout.write(`${formatResult(r, { verbose: o.verbose })}\n`);
     },

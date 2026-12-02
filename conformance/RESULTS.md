@@ -1,6 +1,6 @@
 # Results
 
-**Protocol 3** (spec revision 0.9, 2026-11-24), released with abap2UI5
+**Protocol 3** (spec revision 0.10, 2026-12-02; the runs below are of revision 0.9, 2026-11-24, whose checks 0.10 leaves as they are), released with abap2UI5
 1.151.0. Backend suite, profile `ui5` (99 checks: 91 core, 8 UI5-profile;
 77 MUST, 17 SHOULD, 5 MAY), run 2026-11-27 with `npm run conformance:node-runtime`
 and `npm run conformance:cap2ui5` against the released

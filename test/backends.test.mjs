@@ -23,7 +23,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { runBackendSuite } from "../conformance/backend/index.mjs";
 import { ROOT } from "./lib/traffic.mjs";
-import { expectedFailureIds, expectedWarningIds, NODE_RUNTIME_APP_DRIVEN, behind, backendFilter, BEHIND_BACKEND_CHECK, SPEAKS, PROTOCOL } from "./lib/expected.mjs";
+import { expectedFailureIds, expectedWarningIds, NODE_RUNTIME_APP_DRIVEN, behind, backendFilter, backendWithout, BEHIND_BACKEND_CHECK, SPEAKS, PROTOCOL } from "./lib/expected.mjs";
 
 const skipAll = process.env.PROTOCOL_SKIP_BACKENDS ? "PROTOCOL_SKIP_BACKENDS is set" : false;
 const capInstalled = fs.existsSync(path.join(ROOT, "conformance/hosts/cap2ui5/node_modules/@cap2ui5/cds-plugin"));
@@ -31,7 +31,7 @@ const capInstalled = fs.existsSync(path.join(ROOT, "conformance/hosts/cap2ui5/no
 async function suite(name, start, profile, after) {
   const backend = await start();
   try {
-    const report = await runBackendSuite({ url: backend.url, profile, only: backendFilter(name) });
+    const report = await runBackendSuite({ url: backend.url, profile, only: backendFilter(name), without: backendWithout(name) });
     if (behind(name)) {
       // the one check, failed for the one reason
       assert.deepEqual(report.results.map((r) => `${r.id} ${r.status}`), [`${BEHIND_BACKEND_CHECK} fail`], `${name} speaks protocol ${SPEAKS[name]}`);
@@ -53,11 +53,12 @@ test(`node-runtime (protocol ${SPEAKS["node-runtime"]}${behind("node-runtime") ?
   // the same host then serves the terminal renderer's end-to-end run
   await suite("node-runtime", () => startNodeRuntime({ build: true, allowedHosts: "*" }), "ui5", (backend) => t.test("the terminal renderer drives the conformance apps on it", () => terminalEndToEnd(backend.url)));
   if (behind("node-runtime")) return;
-  // pinned only on a protocol-3 runtime without the app-driven window (one
-  // packed before 694fb262): the checks of the windowed tables
-  // (test/lib/expected.mjs)
+  // nothing is pinned: a runtime without the windowed tables (abap2UI5
+  // after 1.152.0, or a build before 694fb262) does not offer the optional
+  // extension, and its checks are skipped (test/lib/expected.mjs)
   const pinned = expectedFailureIds("node-runtime").concat(expectedWarningIds("node-runtime"));
-  assert.ok(NODE_RUNTIME_APP_DRIVEN ? pinned.length === 0 : pinned.every((id) => id.startsWith("window.")), pinned.join(", "));
+  assert.deepEqual(pinned, []);
+  assert.deepEqual(backendWithout("node-runtime"), NODE_RUNTIME_APP_DRIVEN ? [] : ["windowed-tables"]);
 });
 
 /*

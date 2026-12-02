@@ -54,7 +54,7 @@ source file and method it was derived from ([spec/README.md](spec/README.md#sour
 
 ## Status
 
-- **Protocol 3**, specification revision 0.9, derived from abap2UI5
+- **Protocol 3**, specification revision 0.10, derived from abap2UI5
   branch `DEV` at `a9c08191` (after 1.150.0) and released with abap2UI5
   1.151.0 (2026-11-26). It breaks protocol 2: the
   response carries its views, its navigation intent and its follow-up
