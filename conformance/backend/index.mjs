@@ -8,7 +8,7 @@
  *
  * See conformance/backend/README.md.
  */
-export { runBackendSuite, DEFAULT_APPS, PROFILES, canonical } from "./lib/runner.mjs";
+export { runBackendSuite, DEFAULT_APPS, PROFILES, EXTENSIONS, canonical } from "./lib/runner.mjs";
 export { ALL_CHECKS } from "./lib/checks/index.mjs";
 export {
   ProtocolClient, ROUNDTRIP_HEADERS, SLOTS, sFront, views, actions, nav, displays, displayOf,

@@ -95,7 +95,7 @@ export default [
     title: "A growing list over a windowed table asks the app for the next window: ___ZZZ_WIN [path, event, MORE, skip, top], and shows the rows of the answer",
     level: "MUST",
     profile: "ui5",
-    needs: ["dom"],
+    needs: ["dom", "windowedTables"],
     spec: U,
     async run(t) {
       const first = await startWindow(t);
@@ -118,7 +118,7 @@ export default [
     title: "sort( ) and filter( ) on the list binding of a windowed table ask the app for the first window of the new order, with the sorters and the filter groups both; more rows name neither",
     level: "MUST",
     profile: "ui5",
-    needs: ["dom", "wires"],
+    needs: ["dom", "wires", "windowedTables"],
     spec: U,
     async run(t) {
       await startWindow(t);
@@ -155,7 +155,7 @@ export default [
     title: "A window state without EVENT names no app event: the list binding sends no window request for it",
     level: "MUST",
     profile: "ui5",
-    needs: ["dom"],
+    needs: ["dom", "windowedTables"],
     spec: `${W}#frontends`,
     async run(t) {
       const first = recorded("window.first-window", 0);

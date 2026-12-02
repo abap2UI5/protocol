@@ -242,7 +242,10 @@ it ([WM] `_z2ui5Send`).
   `keepRestart`). A kept request whose table is gone - the popup closed,
   the view replaced - is dropped. This is what the UI5 frontend does; no
   check drives it.
-- A frontend implementing this profile MUST do the first three: views
-  with growing lists and sortable columns over windowed tables are written
-  by every backend with windowed tables. *Frontend checks:*
-  `ui5.window-growth`, `ui5.window-sort-filter`, `ui5.window-no-event`.
+- A frontend that offers the optional extension of the windowed tables
+  ([../spec/windowed-tables.md](../spec/windowed-tables.md)) MUST do the
+  first three: views with growing lists and sortable columns over windowed
+  tables are written by every backend with windowed tables. The UI5
+  frontend of abap2UI5 offers it up to 1.152.0. *Frontend checks:*
+  `ui5.window-growth`, `ui5.window-sort-filter`, `ui5.window-no-event`
+  (capability `windowedTables`).

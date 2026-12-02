@@ -10,6 +10,9 @@
 import { displays } from "../client.mjs";
 
 const W = "spec/windowed-tables.md";
+// the chapter is an optional extension: a backend that does not offer it
+// is run with `without: ["windowed-tables"]` and these checks are skipped
+const EXTENSION = "windowed-tables";
 const EVENT = "___ZZZ_WIN";
 const PATH = "/T_ROWS";
 const APP_EVENT = "ROWS";
@@ -45,6 +48,7 @@ export default [
     title: "A windowed table arrives as the rows the app loaded, the window state with TOTAL, COUNT, SIZE and EVENT under /__WINDOW/<path>",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#the-window-state`,
     async run(t) {
       const r = await t.start("WINDOW");
@@ -57,6 +61,7 @@ export default [
     title: "A window request runs the app: its event is the request's, its arguments [reason, skip, top], the request in r_event_data - and the response carries the rows the app holds then",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#the-window-request`,
     async run(t) {
       const start = await t.start("WINDOW");
@@ -82,6 +87,7 @@ export default [
     title: "SORT and FILTER hand the app the sorters and the filter groups, parsed, and skip 0; MORE hands it neither",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#sorters-and-filters`,
     async run(t) {
       // what the UI5 list binding sends for a sort, more rows and a filter
@@ -115,6 +121,7 @@ export default [
     title: "A window request the backend cannot read whole is still the app's event - counts that are no plain number are 0, an unknown reason is MORE, an unreadable part is empty; never an error",
     level: "SHOULD",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#the-window-request`,
     async run(t) {
       const start = await t.start("WINDOW");
@@ -143,6 +150,7 @@ export default [
     title: "TOTAL is the app's total as it holds it when the response is made - read anew, no new view - and never less than COUNT",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#the-window-state`,
     async run(t) {
       const start = await t.start("WINDOW");
@@ -160,6 +168,7 @@ export default [
     title: "The rows the app loaded and its order belong to the draft: a request that continues an earlier draft continues that draft's rows",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#the-app-owns-the-order`,
     async run(t) {
       // Only drafts a backend must hold are continued: the newest of a
@@ -187,6 +196,7 @@ export default [
     title: "A row of a __delta on a windowed table is the row of the table with that index - the table is what the frontend shows - applied before the app's event runs",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#edits`,
     async run(t) {
       const start = await t.start("WINDOW");
@@ -207,6 +217,7 @@ export default [
     title: "A windowed table behind a data reference: its rows and state at /<attr>/*, the __delta on its * node names rows of the table, a window request names the path /<attr>/*",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#edits`,
     async run(t) {
       // WINDOW binds MR_WIN, six rows, four at a time, in a fixed order
@@ -233,6 +244,7 @@ export default [
     title: "A windowed table sent back whole is written like any table - the table is what the frontend shows",
     level: "MUST",
     profile: "core",
+    extension: EXTENSION,
     spec: `${W}#edits`,
     async run(t) {
       const start = await t.start("WINDOW");

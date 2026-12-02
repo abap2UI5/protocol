@@ -16,7 +16,7 @@
  */
 import fs from "node:fs";
 import { runBackendSuite, formatResult, formatSummary } from "../conformance/backend/index.mjs";
-import { expectedFailureIds, backendFilter } from "../test/lib/expected.mjs";
+import { expectedFailureIds, backendFilter, backendWithout } from "../test/lib/expected.mjs";
 
 const [name, ...rest] = process.argv.slice(2);
 const opt = (k, d) => {
@@ -37,6 +37,8 @@ try {
     url: backend.url,
     profile: opt("--profile", "ui5"),
     only: rest.includes("--expected") ? backendFilter(name) : undefined,
+    // an optional extension the backend under test does not offer
+    without: backendWithout(name),
     onResult: (r) => process.stdout.write(`${formatResult(r)}\n`),
   });
 } finally {

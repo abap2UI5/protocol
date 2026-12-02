@@ -127,7 +127,7 @@ test("an adapter that cannot start skips every check and the report says why", a
 test("frontend checks: unique ids, levels, profiles, known capabilities", () => {
   const ids = ALL_FRONTEND_CHECKS.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length);
-  const caps = new Set(["dom", "url", "timers", "focus", "concurrent", "modelEdit", "boxClose", "nest", "snapshot", "title", "wires"]);
+  const caps = new Set(["dom", "url", "timers", "focus", "concurrent", "modelEdit", "boxClose", "nest", "snapshot", "title", "wires", "windowedTables"]);
   for (const c of ALL_FRONTEND_CHECKS) {
     assert.ok(["MUST", "SHOULD"].includes(c.level), c.id);
     assert.ok(["core", "portable", "ui5", "semantic"].includes(c.profile), c.id);
