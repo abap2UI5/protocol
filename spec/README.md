@@ -1,6 +1,6 @@
 # The abap2UI5 protocol - specification
 
-**Protocol 3, specification revision 0.10 (2026-12-02).** Derived from the
+**Protocol 3, specification revision 0.11 (2026-12-02).** Derived from the
 implementations, not designed ahead of them: abap2UI5 branch `DEV` at
 `a9c08191` - the framework after 1.150.0, with protocol 3 - for the backend
 and the UI5 frontend, and the node runtime packed from that commit.
@@ -15,21 +15,21 @@ retention of drafts; 0.8 (DEV `4a418249`) the repeating timer and
 backend that keeps an app's timer and sends it again when the app gets the
 screen back ([actions.md](actions.md#a-timer-the-backend-keeps)), the timer
 through a Retry, and `SET_TITLE` titling the launchpad shell
-([actions.md](actions.md#the-title)); 0.10 makes the windowed tables an
-optional extension, which abap2UI5 no longer offers after 1.152.0
-([windowed-tables.md](windowed-tables.md)). The implementations outside that
+([actions.md](actions.md#the-title)); 0.10 made the windowed tables -
+part of the specification since revision 0.5 - an optional extension, and
+0.11 removes them: abap2UI5 removed `window_bind_tab( )` after 1.152.0
+([versioning.md](versioning.md#compatible-changes-within-protocol-3)).
+The implementations outside that
 repository are cited at versions that still speak protocol 2, for what
 did not change: `@cap2ui5/cds-plugin` 0.7.0 (on the runtime 1.149.0),
 abap2UI5/mcp-server `332a0b0` and abap2UI5/headless-frontend `c1c24ba`
 (its simulator class is `z2ui5_cl_frontend_sim` since `8f37e54`). The
 agent client the frontend suite runs is vendored from mcp-server `53555b0`
-(main, 2026-11-27), which speaks protocol 3 and sends the window request
-of [windowed-tables.md](windowed-tables.md#the-window-request).
+(main, 2026-11-27), which speaks protocol 3.
 Revisions 0.1 to 0.5 describe protocol 2: 0.1 to 0.3 were derived from
 abap2UI5 `b812079` (1.146.0), 0.4 from `610d9ae` (1.148.0), 0.5 from
-`6f55b04` (1.149.0) and, for the windowed tables, from main `694fb262`
-(#3032, after 1.150.0), which replaced the window of 1.149.0 and 1.150.0
-by an app-driven one ([windowed-tables.md](windowed-tables.md)). What
+`6f55b04` (1.149.0) and, for the windowed tables it had then, from main
+`694fb262` (#3032, after 1.150.0). What
 protocol 3 broke is in [versioning.md](versioning.md#what-protocol-3-broke);
 what moved on the wire since revision 0.1 is listed in
 [../CHANGELOG.md](../CHANGELOG.md).
@@ -41,7 +41,6 @@ what moved on the wire since revision 0.1 is listed in
 | [request.md](request.md) | the request body: `S_FRONT`, `ROUTE`, events and their arguments, the model delta, `CONFIG` |
 | [response.md](response.md) | the response body: `S_FRONT`, the sections `VIEWS`, `NAV` and `ACTIONS`, view slots, `MODEL`, processing order |
 | [actions.md](actions.md) | follow-up actions (`ACTIONS`): messages, the vocabulary, unknown actions |
-| [windowed-tables.md](windowed-tables.md) | a table the app loads a window at a time: the window state, the window request as the app's event, sorters and filters, edits |
 | [sessions.md](sessions.md) | drafts, draft ids, snapshots, expiry, failed roundtrips, the session block |
 | [navigation.md](navigation.md) | which app a request starts, the app stack, routes, the app-state hash, the app-owned hash, the `NAV` section |
 | [errors.md](errors.md) | the error response and how a frontend treats it |
@@ -87,7 +86,6 @@ the repository named.
 | **[FE]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_frontend.clas.abap` - collects what a roundtrip says about the slots and the URL and writes the sections (`slots_serialize`, `nav_serialize`); builds the message actions |
 | **[EV]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_srv_event.clas.abap` - event wires (`get_event`: the options object) and action arrays |
 | **[MOD]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_srv_model.clas.abap` - model serialization and the delta |
-| **[WIN]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_srv_window.clas.abap` - the request parser of a windowed table: `request`, `event`, `parse_sort`, `parse_filter`, `count_of` (main `694fb262`; the order and the window request up to 1.150.0) |
 | **[BND]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_srv_bind.clas.abap` - what a bind call registers for an attribute |
 | **[MSG]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_srv_message.clas.abap` - what a message box shows |
 | **[CL]** | abap2UI5 `src/01/02/z2ui5_cl_ui5_client.clas.abap` - the client API implementation |
@@ -105,8 +103,6 @@ the repository named.
 | **[FA]** | abap2UI5 `bundle/webapp/core/FrontendAction.js` - action dispatch |
 | **[CC]** | abap2UI5 `bundle/webapp/core/actions/ControlCall.js` - `CONTROL_GLOBAL`, `GLOBAL_TARGETS` |
 | **[SL]** | abap2UI5 `bundle/webapp/core/actions/Slots.js`, `bundle/webapp/core/ViewSlots.js` - the view slots |
-| **[WM]** | abap2UI5 `bundle/webapp/core/WindowModel.js` (main `694fb262`) - the model and the list binding of a windowed table |
-| **[WT]** | abap2UI5 `node/srv/zcl_tst_window.clas.abap`, `node/tests/e2e/window.spec.js` (main `694fb262`) - the fixture app and the e2e tests of the windowed table |
 | **[LP]** | abap2UI5 `bundle/webapp/core/actions/Launchpad.js` - the launchpad actions |
 | **[BRW]** | abap2UI5 `bundle/webapp/core/actions/Browser.js` - the browser actions: `evSetTitle`, `ownsPage` |
 | **[COMP]** | abap2UI5 `bundle/webapp/Component.js` - the UI5 component: `_initLaunchpad` (the launchpad services) |

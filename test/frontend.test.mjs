@@ -127,7 +127,7 @@ test("an adapter that cannot start skips every check and the report says why", a
 test("frontend checks: unique ids, levels, profiles, known capabilities", () => {
   const ids = ALL_FRONTEND_CHECKS.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length);
-  const caps = new Set(["dom", "url", "timers", "focus", "concurrent", "modelEdit", "boxClose", "nest", "snapshot", "title", "wires", "windowedTables"]);
+  const caps = new Set(["dom", "url", "timers", "focus", "concurrent", "modelEdit", "boxClose", "nest", "snapshot", "title", "wires"]);
   for (const c of ALL_FRONTEND_CHECKS) {
     assert.ok(["MUST", "SHOULD"].includes(c.level), c.id);
     assert.ok(["core", "portable", "ui5", "semantic"].includes(c.profile), c.id);
@@ -161,14 +161,13 @@ test("the CLI runs the frontend suite and refuses an unknown adapter", () => {
 // The agent client's result, check by check - a change here is a change of
 // the client (re-vendored) or of a check. From mcp-server a4d9f07 (PR #44)
 // it followed every frontend rule that applies; the vendored copy is
-// 53555b0 (adapters/vendor/mcp-server/source.json, protocol 3; the
-// app-driven window request since 8a1d7d8). The skips are the portable and UI5
-// profiles it does not claim, timers it does not run, a URL, a DOM, focus,
+// 53555b0 (adapters/vendor/mcp-server/source.json, protocol 3). The skips
+// are the portable and UI5 profiles it does not claim, timers it does not run, a URL, a DOM, focus,
 // programmatic model edits and the nested-table cell its snapshot does not
 // describe.
 const AGENT_SKIPS = [
   "request.timer-mark", "transport.tick-keeps-event",
-  "model.nested-table", "model.whole-beats-delta", "ui5.window-growth", "ui5.window-sort-filter", "ui5.window-no-event",
+  "model.nested-table", "model.whole-beats-delta",
   "action.after-render", "message.details-sanitized",
   "router.keep", "router.hash-sent", "router.back-restores", "router.app-state",
   "router.start-route", "router.start-app-state", "router.no-route-on-events", "router.hash-write-owner",
@@ -179,9 +178,7 @@ const AGENT_SKIPS = [
 ];
 
 // Its known deviations (RESULTS.md), with the place of the fix: none at
-// 53555b0 (none since 8a1d7d8). The window request of abap2UI5 1.149.0 and 1.150.0 that 332a0b0
-// sent ([path, count, sort?, filter?] - `semantic.recorded-snapshots`
-// failed on it) is gone: the client sends the app-driven one.
+// 53555b0 (none since 8a1d7d8).
 const AGENT_KNOWN_FAILS = [];
 
 // A vendored client on protocol 2 (332a0b0 was) refuses every response of
@@ -212,7 +209,7 @@ test(`the agent client (protocol ${SPEAKS.agent})${behind("agent") ? ` is behind
 // not (a URL, a DOM, focus, a document title, programmatic model edits) and
 // the profiles it does not claim.
 const CARDS_SKIPS = [
-  "model.whole-beats-delta", "ui5.window-growth", "ui5.window-sort-filter", "ui5.window-no-event", "action.after-render", "message.details-sanitized",
+  "model.whole-beats-delta", "action.after-render", "message.details-sanitized",
   "router.keep", "router.hash-sent", "router.back-restores", "router.app-state",
   "router.start-route", "router.start-app-state", "router.no-route-on-events", "router.hash-write-owner", "portable.set-title",
   "ui5.wire-ebp", "ui5.wire-source-argument", "ui5.wire-queue-last", "ui5.nest",
@@ -235,7 +232,7 @@ test("the Adaptive Cards renderer: every portable-profile check it can be driven
 // what a terminal has not (a DOM, programmatic model edits) and the
 // profiles it does not claim.
 const TERMINAL_SKIPS = [
-  "model.whole-beats-delta", "ui5.window-growth", "ui5.window-sort-filter", "ui5.window-no-event", "message.details-sanitized",
+  "model.whole-beats-delta", "message.details-sanitized",
   "ui5.wire-ebp", "ui5.wire-source-argument", "ui5.wire-queue-last", "ui5.nest",
   "ui5.timer-repeat", "ui5.timer-repeat-user-event", "ui5.timer-stop", "ui5.timer-replace", "ui5.timer-repeat-app-change", "ui5.timer-repeat-popup", "ui5.timer-repeat-error", "ui5.timer-repeat-retry",
   "semantic.snapshot-schema", "semantic.recorded-snapshots", "semantic.timer-action",
@@ -253,21 +250,13 @@ test("the terminal renderer: every portable-profile check it can be driven throu
 const skipBrowser = process.env.PROTOCOL_SKIP_BROWSER ? "PROTOCOL_SKIP_BROWSER is set" : false;
 // The UI5 SPA's known deviations (RESULTS.md) - a deviation goes here with
 // the place of its fix; every other failure fails the test.
-// window.edit-as-delta-reference (a cell behind a data reference sent as the
-// whole attribute) was pinned while CI's abap2UI5 commit was the release
-// 1.149.0; fixed in abap2UI5 2cc0344 (#3026), released with 1.150.0.
-// The three UI5-profile checks of the app-driven window fail on a frontend
-// whose list binding sends the window request of 1.149.0 and 1.150.0 - the
-// release commit af05dce CI checked out until 1.151.0; fixed in abap2UI5
-// main 694fb262 (#3032, core/WindowModel.js), released with 1.151.0. Pinned only
-// for such a checkout: one whose core/WindowModel.js names the reasons of
-// the app-driven window passes them.
-const WINDOW_UI5 = ["ui5.window-growth", "ui5.window-sort-filter", "ui5.window-no-event"];
-const appDrivenFrontend = (webapp) => {
-  const file = webapp && path.join(webapp, "core", "WindowModel.js");
-  return !file || !fs.existsSync(file) || /\bREASON\b/.test(fs.readFileSync(file, "utf8"));
-};
-const UI5_KNOWN_FAILS = appDrivenFrontend(locateWebapp()) ? [] : WINDOW_UI5;
+// None today. (window.edit-as-delta-reference - a cell of a windowed table
+// behind a data reference sent as the whole attribute - was pinned while
+// CI's abap2UI5 commit was the release 1.149.0; fixed in abap2UI5 2cc0344
+// (#3026), released with 1.150.0. The three UI5-profile checks of the
+// windowed tables, pinned for a checkout of 1.149.0 or 1.150.0, went with
+// the chapter in revision 0.11.)
+const UI5_KNOWN_FAILS = [];
 // Protocol 3: a checkout before it - abap2UI5 1.150.0 or older - is BEHIND
 // (test/lib/expected.mjs): it refuses every response of this revision, and
 // is measured by the one check that says so. The whole suite runs against

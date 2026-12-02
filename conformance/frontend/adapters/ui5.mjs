@@ -109,9 +109,6 @@ export function createUi5Adapter({ webapp: explicit, slowMo = 0 } = {}) {
     capabilities: new Set(["dom", "url", "timers", "focus", "concurrent", "modelEdit", "boxClose", "nest", "title", "wires"]),
 
     async open({ mock }) {
-      // the optional extension of the windowed tables (spec/windowed-tables.md):
-      // offered by a frontend that ships the list binding for it
-      if (webapp && fs.existsSync(path.join(webapp, "core/WindowModel.js"))) adapter.capabilities.add("windowedTables");
       if (!webapp) throw new Unsupported(`no abap2UI5 checkout with ${WEBAPP_DIRS.join(" or ")} (set ABAP2UI5_HOME)`);
       const roots = openui5Roots();
       if (!roots.length) throw new Unsupported("the @openui5 npm packages are not installed (npm ci)");

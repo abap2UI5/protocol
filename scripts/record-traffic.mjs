@@ -132,51 +132,12 @@ async function recordUi5Frontend(backend, dir) {
   await step("SLOTS: POPUP_OPEN", () => f.fire("POPUP_OPEN"));
   await step("SLOTS: POPOVER_OPEN", () => f.fire("POPOVER_OPEN"));
 
-  // The windowed table (spec/windowed-tables.md), with the frontend's own
-  // list binding (core/WindowModel.js) saying what a request names: more
-  // rows, a sort, a filter - each the app's event ROWS with reason, skip and
-  // top - and a cell edited in a sorted window. A backend that cannot start
-  // the app WINDOW fails the page load; the scenario is then left out, as it
-  // is for a frontend without windowed tables.
-  f = session("?app_start=Z2UI5_CL_CONF_WINDOW");
-  scenarios.push("WINDOW: page load");
-  const first = await f.start();
-  const w = first && f.windowBinding("/T_ROWS");
-  if (w) {
-    const ask = async (label, fn) => step(label, async () => {
-      const before = w.sent.length;
-      fn(w.binding);
-      await w.idle();
-      return w.sent.length === before + 1 && w.sent[before].response;
-    });
-    await ask("WINDOW: the list is asked for rows past its window - getContexts(0, 8)", (b) => b.getContexts(0, 8));
-    await ask("WINDOW: sort( ) on the list binding - QTY descending", (b) => b.sort([{ sPath: "QTY", bDescending: true }]));
-    await ask("WINDOW: filter( ) on the list binding - QTY greater than 6", (b) => b.filter([{ sPath: "QTY", sOperator: "GT", oValue1: 6 }], "Control"));
-    await ask("WINDOW: the list grows inside the sort and the filter - getContexts(0, 8)", (b) => b.getContexts(0, 8));
-    await step("WINDOW: CHECK with the first and the third row shown ticked", () => f.fire("CHECK", [], { "/T_ROWS/0/DONE": true, "/T_ROWS/2/DONE": true }));
-  } else {
-    while (exchanges.length && exchanges[exchanges.length - 1].label === "WINDOW: page load") exchanges.pop();
-    process.stderr.write(`[record] ui5-frontend: the windowed table is left out - ${first ? "this frontend has no core/WindowModel.js" : "the backend does not start Z2UI5_CL_CONF_WINDOW"}\n`);
-  }
-
   const pkg = JSON.parse(fs.readFileSync(path.join(home, "package.json"), "utf8"));
   write(dir, "ui5-frontend.json", {
-    source: `${path.relative(home, webapp).split(path.sep).join("/")}/core/Server.js, Session.js, Lib.js${w ? ", WindowModel.js" : ""} of abap2UI5 ${pkg.version} (${path.basename(home)}), run in Node by scripts/lib/ui5-frontend.mjs - device values stubbed`,
+    source: `${path.relative(home, webapp).split(path.sep).join("/")}/core/Server.js, Session.js, Lib.js of abap2UI5 ${pkg.version} (${path.basename(home)}), run in Node by scripts/lib/ui5-frontend.mjs - device values stubbed`,
     backend: backend.version,
     exchanges,
   });
-}
-
-// A window request in the shape of abap2UI5 1.149.0 - [path, count, sort?,
-// filter?] - which the agent client (mcp-server 8efb3d7) still sends: it is
-// no request of this revision (schema/request.schema.json) and is recorded
-// as such, a finding of conformance/RESULTS.md (windowed tables).
-const OLD_WINDOW_WIRE = "the window request of abap2UI5 1.149.0 ([path, count, sort?, filter?]) - no request of this revision (conformance/RESULTS.md, windowed tables)";
-function oldWindowWire(body) {
-  const front = body && body.value && body.value.S_FRONT;
-  if (!front || front.EVENT !== "___ZZZ_WIN") return false;
-  const args = front.T_EVENT_ARG || [];
-  return !["MORE", "SORT", "FILTER"].includes(args[2]);
 }
 
 async function recordAgentClient(backend, dir) {
@@ -200,7 +161,6 @@ async function recordAgentClient(backend, dir) {
     const body = parse(init.body);
     exchanges.push({
       label,
-      ...(oldWindowWire(body) ? { malformed: OLD_WINDOW_WIRE } : {}),
       request: { method: init.method, headers: pick(init.headers), body },
       response: { status: res.status, headers: pick(Object.fromEntries(res.headers.entries())), body: parse(text) },
     });
@@ -222,29 +182,6 @@ async function recordAgentClient(backend, dir) {
   s = await snap("NAV: app_start", () => client.start("Z2UI5_CL_CONF_NAV"));
   s = await snap("NAV: act - CALL", () => client.act(s.session, { event: "CALL" }));
   s = await snap("NAV: act - DONE", () => client.act(s.session, { event: "DONE" }));
-  const { BINDING_CALL_EVENT } = await import(pathToFileURL(path.join(home, "lib", "snapshot.mjs")).href);
-  if (!BINDING_CALL_EVENT) {
-    process.stderr.write("[record] agent-client: the windowed table is left out - this client has no window requests (mcp-server 8efb3d7 on)\n");
-  } else {
-    // the windowed table: the first @BINDING_CALL of the screen is the
-    // "Sort list" button, then the next window in that order, then a filter
-    // the client builds itself
-    // A backend that cannot start the app WINDOW leaves the scenario out,
-    // as the UI5 frontend's does above.
-    let started = null;
-    try {
-      started = await snap("WINDOW: app_start", () => client.start("Z2UI5_CL_CONF_WINDOW"));
-    } catch (e) {
-      while (exchanges.length && exchanges[exchanges.length - 1].label === "WINDOW: app_start") exchanges.pop();
-      process.stderr.write(`[record] agent-client: the windowed table is left out - the backend does not start Z2UI5_CL_CONF_WINDOW (${e.message})\n`);
-    }
-    if (started) {
-      s = started;
-      s = await snap("WINDOW: act - @BINDING_CALL (Sort list)", () => client.act(s.session, { event: "@BINDING_CALL" }));
-      s = await snap("WINDOW: act - window: the next window", () => client.act(s.session, { window: { table: "T_ROWS" } }));
-      s = await snap("WINDOW: act - window: filter NAME Contains 1", () => client.act(s.session, { window: { table: "T_ROWS", filter: [["NAME", "Contains", "1"]] } }));
-    }
-  }
   const pkg = JSON.parse(fs.readFileSync(path.join(home, "package.json"), "utf8"));
   write(dir, "agent-client.json", {
     source: `lib/appclient.mjs of ${pkg.name} ${pkg.version} (${path.basename(home)})`,

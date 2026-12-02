@@ -225,10 +225,6 @@ When it travels:
   `response.model-absent-when-unchanged`.
 - Only bound attributes appear; an attribute the app does not bind stays
   on the server. *Checked by:* `nav.call`.
-- A **windowed table** travels as the app holds it - the rows it has
-  loaded - and the reserved key `__WINDOW` carries its state next to it
-  ([windowed-tables.md](windowed-tables.md#the-window-state)). *Checked
-  by:* `window.first-window`, `window.app-event`.
 - *Checked by:* `response.model-types`, `model.table-grows`.
 
 A frontend:
@@ -265,11 +261,7 @@ frontend SHOULD do:
    ([V1] `_runPendingActions`).
 7. Send what was kept while the roundtrip ran, one roundtrip at a time
    ([V1] `_dispatchQueuedEvent`): the oldest event a control fired while
-   its view was being built, then the event a queue-last wire kept, then
-   the window requests of windowed tables, which are kept per table
-   ([SL] `keepWindowRequest`, `dispatchQueuedWindows`; a request for more
-   rows does not replace a kept `SORT` or `FILTER` of the same table, [WM]
-   `keepRestart`).
+   its view was being built, then the event a queue-last wire kept.
 
 A response that a newer request superseded is dropped whole; its own
 follow-up actions still run when its screen is still the one shown
@@ -285,6 +277,6 @@ the response, one per landed roundtrip in the order they fired ([V1] `eB`,
 rendering event with a view that fires it again would loop: an unbroken
 run of 25 such events ends with a log line and the rest dropped ([V1]
 `RENDER_EVENT_CHAIN_MAX`). The first roundtrip of a page is busy like
-every other. With a response of another `APP` the kept events, the
-queue-last event and the kept window requests are dropped - they came
-from the leaving app's views ([V1] `_processAfterRendering`).
+every other. With a response of another `APP` the kept events and the
+queue-last event are dropped - they came from the leaving app's views
+([V1] `_processAfterRendering`).

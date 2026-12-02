@@ -162,10 +162,10 @@ nothing). *Checked by:* `event.roundtrip`, `event.unknown-event`.
   event); the UI5 frontend does not send one.
 - **Reserved event names.** `___ZZZ_NAL` is the leave event: the backend
   does not run the app but leaves it ([navigation.md](navigation.md#the-reserved-leave-event)).
-  An app MUST NOT use it for anything else. `___ZZZ_WIN` is the window
-  request of a windowed table: the backend runs the app with the app's own
-  event the request names, the request in `get( )-r_event_data`
-  ([windowed-tables.md](windowed-tables.md#the-window-request)).
+  An app MUST NOT use it for anything else. (`___ZZZ_WIN`, the window
+  request of the windowed tables, was reserved from revision 0.5 to 0.10
+  and went with them in revision 0.11 -
+  [versioning.md](versioning.md#compatible-changes-within-protocol-3).)
 
 ## The timer tick
 
@@ -182,8 +182,8 @@ a **tick** carries `S_FRONT.TIMER: true` (from abap2UI5 `880ff0a5`, branch
 ```
 
 - A frontend MUST NOT send `TIMER` on any request but the tick of a
-  `START_TIMER` - not on a user event, not on an app start, not on a
-  window request - and sends it only as `true` ([V1] `eB`: `timer` is set
+  `START_TIMER` - not on a user event, not on an app start - and sends
+  it only as `true` ([V1] `eB`: `timer` is set
   by no wire, only by [VO] `evStartTimer`). A frontend MAY leave it out
   on a tick too: the tick is then an ordinary event, answered with a new
   id. *Frontend check:* `request.timer-mark`.
@@ -288,16 +288,13 @@ Rules for the frontend:
   of the same attribute. *Frontend checks:* `model.scalar`,
   `model.number-and-boolean`, `model.structure-whole`, `model.table-cell`,
   `model.table-row-delta`, `model.nested-table`, `model.whole-beats-delta`.
-  A cell of a [windowed table](windowed-tables.md#edits) travels the same
-  way - the table is what the frontend shows - and never with the
-  `__WINDOW` key. *Frontend check:* `window.edit-row-shown`.
 - The `__delta` of a table behind a data reference MUST go on its `*`
   node - the attribute's client name is `/<attr>/*`, and that is where the
   backend looks for `__delta` ([MOD] `main_json_to_attri`; [LIB]
   `buildDeltaFromPaths` from abap2UI5 2cc0344, #3026, on). A frontend that
   sends such a table whole sends the whole attribute,
   `{ "MR_TAB": { "*": [ ... ] } }`. *Frontend check:*
-  `window.edit-row-shown-reference`.
+  `model.reference-table`.
 - The delta is the edited model's: an event from a popup carries the
   popup's edits, not MAIN's ([V1] `_pickModelForRoundtrip`).
   *Frontend check:* `model.slot-model`.
@@ -326,24 +323,19 @@ The backend applies the delta **before** the app runs ([ACT]
   `whole_value_trace`), never fail the roundtrip: the attribute keeps its
   value and the rest of the delta is applied. *Checked by:*
   `model.unconvertible-scalar-skipped`.
-- A **windowed table** is no exception: the row keys of a `__delta` are
-  rows of the table, and a whole table value is written
-  ([windowed-tables.md](windowed-tables.md#edits)). *Checked by:*
-  `window.delta-rows`, `window.whole-table-written`.
 - **Implementation note.** An attribute bound with `_bind( json = abap_true )`
   is outbound only; a delta for it is skipped ([MOD] `main_json_to_attri`).
 - A table behind a data reference - an attribute `TYPE REF TO data`,
   bound dereferenced - is the model node `/<attr>/*`, and a backend MUST
   read its entry there: a `__delta` on the `*` node changes exactly the
-  named cells, as on any table, a windowed one included
+  named cells, as on any table
   ([MOD] `main_json_to_attri` reads every entry at the attribute's client
   name, `/MR_TAB/*`). A backend that looks for the `__delta` at `/<attr>`
   only drops every edit of such a table without an error
   ([open-questions.md](open-questions.md#14-tables-behind-a-data-reference-in-the-backend-suite)).
-  *Checked by:* `model.reference-delta`,
-  `window.delta-rows-reference`.
-- A whole value at `/MR_TAB/*` replaces the table behind the reference,
-  a windowed one included ([MOD] `main_json_to_attri`).
+  *Checked by:* `model.reference-delta`.
+- A whole value at `/MR_TAB/*` replaces the table behind the reference
+  ([MOD] `main_json_to_attri`).
 
 ## CONFIG: the session block
 
