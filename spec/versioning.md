@@ -57,12 +57,12 @@ Against protocol 2:
 | `setPushState` / `setHashReplace` appended to whatever hash the page has | written only for an app that owns the hash (a listener, routing off), as the whole app hash | [navigation.md](navigation.md#the-app-owned-hash) |
 
 The request is otherwise the one of protocol 2 - envelope, `S_FRONT`,
-the model delta, `CONFIG` - and so are `MODEL`, the follow-up actions, the
-windowed tables, drafts and errors. The app-driven window, which changed
-the meaning of `___ZZZ_WIN` under protocol 2 after 1.150.0, is part of
-protocol 3 from its first day
-([open question 15](open-questions.md#15-the-app-driven-window-and-the-protocol-number),
-answered).
+the model delta, `CONFIG` - and so are `MODEL`, the follow-up actions,
+drafts and errors. The windowed tables, whose app-driven window changed
+the meaning of `___ZZZ_WIN` under protocol 2 after 1.150.0, were part of
+protocol 3 from its first day until revision 0.11 removed them
+([below](#compatible-changes-within-protocol-3),
+[open question 15](open-questions.md#15-the-app-driven-window-and-the-protocol-number)).
 
 ## Compatible changes within protocol 3
 
@@ -76,11 +76,19 @@ them:
   frontend that does not know it skips it ([actions.md](actions.md));
 - a new slot option (a key of `OPT`);
 - a new `NAV` option;
-- a new reserved key of `MODEL` and a new reserved event name - `__WINDOW`
-  and `___ZZZ_WIN` of [windowed-tables.md](windowed-tables.md) came that
-  way in revision 0.5: a frontend that knows neither reads a windowed
-  table as a short one and never sends the event, a backend that knows
-  neither never sends the key.
+- a new reserved key of `MODEL` and a new reserved event name: a
+  frontend that knows neither ignores the key and never sends the event,
+  a backend that knows neither never sends the key. The windowed tables
+  came that way in revision 0.5 - the key `__WINDOW`, the event
+  `___ZZZ_WIN` - and left that way in revision 0.11: abap2UI5 removed
+  `window_bind_tab( )` from the framework after its release 1.152.0
+  (abap2UI5 #3160), revision 0.10 made the chapter an optional extension,
+  and 0.11 removed it. Neither name is reserved any more, and nothing of
+  this revision sends or reads either. What remains is unchanged on the
+  wire, so the protocol number stays 3: a backend of 1.151.0 or 1.152.0
+  that still sends `__WINDOW` for an app that calls `window_bind_tab( )`
+  sends a model key a frontend of this revision does not bind, and its
+  table is the rows the app loaded.
 
 These DO break the wire and need a new protocol number: renaming or removing
 a key; changing a key's type or meaning; changing the shape of an action
@@ -89,7 +97,7 @@ read for the screen to be right.
 
 ## This specification's own version
 
-The specification has a revision of its own (0.10, see
+The specification has a revision of its own (0.11, see
 [README.md](README.md)), and the package `@abap2ui5/protocol` a semantic
 version. A revision that only clarifies text or adds checks keeps the
 protocol number; the conformance suite of a revision checks protocol 3 as

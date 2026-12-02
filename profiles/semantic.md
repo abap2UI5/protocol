@@ -138,8 +138,13 @@ so far, all additive:
 | `tables[].control` `sap.m.SelectDialog`, `sap.m.TableSelectDialog` | selection dialogs are tables; their `confirm` is a row action (the pick, see [the pick](#the-pick-a-selection-dialogs-confirm)) |
 | `messages[].source` `popover`, `messageview` | the items of a `sap.m.MessagePopover` / `sap.m.MessageView` |
 | `messages[].subtitle`, `messages[].description` | optional, on those items |
-| `tables[].total`, `tables[].window` | optional, on a [windowed table](#windowed-tables) only: all rows the backend's filter lets through, and `{ size, more? }` (revision 0.5, abap2UI5/mcp-server `8efb3d7`) |
-| `actions[].event` `@BINDING_CALL` | a `BINDING_CALL` sort or filter wire on a windowed table - the client sends the window request the UI5 list binding sends (same revision and commit) |
+
+Taken back (revision 0.11): the optional `tables[].total` and
+`tables[].window` and the action event `@BINDING_CALL`, additions of
+revision 0.5 for the windowed tables, left with them. They were optional
+and appeared only for a model with the `__WINDOW` key, which no backend of
+this revision sends - no snapshot a consumer could get before is shaped
+otherwise now, so `snapshotVersion` stays `1`.
 
 ### fields
 
@@ -232,15 +237,9 @@ a message box with `onClose` → `args: ["$action"]`, the choices in the label
 `.eF('CONTROL_GLOBAL','VIEW_SLOTS','destroy','POPUP'|'POPOVER')` (what
 `_event_client( cs_event-popup_close )` writes) is the action `@CLOSE_POPUP` /
 `@CLOSE_POPOVER`. Acting on it closes the slot locally and drops that slot's
-unsent edits; nothing goes to the backend, the draft id stays. A
-`.eF('BINDING_CALL', <id>, <aggregation>, 'sort'|'filter', ...)` wire whose
-control (by id, in the same view) binds that aggregation to a
-[windowed table](#windowed-tables) is the action `@BINDING_CALL` (its `args`
-the wire's): acting on it sends the window request the UI5 frontend's list
-binding sends for it ([../profiles/ui5.md](ui5.md#windowed-tables);
-mcp-server `lib/snapshot.mjs` `bindingCallWindow`). Every other `.eF(...)`
-wire is listed in `unsupported` - a `BINDING_CALL` on a table that is no
-window too: it sorts or filters in the browser only.
+unsent edits; nothing goes to the backend, the draft id stays. Every
+other `.eF(...)` wire is listed in `unsupported` - a `BINDING_CALL` too:
+it sorts or filters in the browser only.
 
 ### tables
 
@@ -255,18 +254,15 @@ default-model path:
 | `label` | `headerText`, `title`, the first `Title` in `headerToolbar`/`extension`/`infoToolbar`, else `name` |
 | `control` | the table control |
 | `columns` | `[{ name, label }]`: sap.m.Table and TableSelectDialog — the cells of the `ColumnListItem` template in order, the label from the column header; list items (`StandardListItem`, …, the SelectDialog's) — their bound properties (label = property name); sap.ui.table — each column's `template`, the label from `label` or the column's label control. `name` is the cell's relative binding path (`TITLE`), else `COL<n>` |
-| `rowCount` | length of the bound array - for a [windowed table](#windowed-tables) the rows the model holds, which are the rows `row` and a cell path address |
-| `total` | *(extension, windowed tables only)* `/__WINDOW/<path>/TOTAL`: the rows the backend's filter lets through, at least `rowCount` |
+| `rowCount` | length of the bound array |
 | `rows` | the first `maxRows` rows (default 20, max 200): per column the cell's main property resolved in the row (`text`, `value`, `selected`, …); plus `selectionField` when there is one |
-| `truncated` | `rowCount > rows.length`, or - windowed - `rowCount < total` |
+| `truncated` | `rowCount > rows.length` |
 | `selectionMode` | `None`/`Single`/`Multi` from `mode` (sap.m) or `selectionMode` (sap.ui.table, default `MultiToggle` → `Multi`); a selection dialog is `Multi` when `multiSelect` is true, else `Single` |
 | `editableCells` | columns whose cell is an input-like control bound to a row property and not disabled in every row; plus `selectionField` |
 | `layer` | as above |
 | `selectionField` | *(extension)* the row property the template's `selected` is bound to (`SELKZ`), when the table selects at all — selecting a row is setting it: `"/T_TAB/2/SELKZ": true` |
-| `window` | *(extension, windowed tables only)* `{ size, more? }`: `size` the rows of one window (`SIZE`); `more`, only while `rowCount < total`, a sentence naming the `app_act` that loads the next window |
 
-Keys in this order; `total` (after `rowCount`), `selectionField` and
-`window` (last) only when they apply.
+Keys in this order; `selectionField` only when it applies.
 
 Header controls that are more than text (a select-all CheckBox, a sort
 Button) and toolbars are described like any control on the screen.
@@ -353,7 +349,7 @@ backend first, like `run_app`.
 
 The current state from the last response kept — no roundtrip.
 
-### `app_act({ session, values?, event?, window?, args?, row?, max_rows? })` → snapshot
+### `app_act({ session, values?, event?, args?, row?, max_rows? })` → snapshot
 
 1. **Validate**, before anything changes:
    - `values` keys resolve to a field by `id`, `path` or `name`
@@ -385,99 +381,6 @@ The current state from the last response kept — no roundtrip.
    another slot's model stay pending, as in the browser.
 5. A backend error (HTTP status, no JSON) → error with the backend's text;
    the session stays at its draft id and the edits are rolled back.
-6. **With `window`** instead of `event`: a [window request](#windowed-tables),
-   validated, then sent with the pending edits of the table's model as its
-   delta, and folded in like any answer.
-
-### Windowed tables
-
-A table the app binds with ``window_bind_tab( val = mt_rows total = mv_total
-event = `ROWS` window = n )``
-([../spec/windowed-tables.md](../spec/windowed-tables.md)) holds the rows
-the app has loaded: the model carries them at the table's path, and
-`MODEL.__WINDOW.<path>` the state `{ TOTAL, COUNT, SIZE, EVENT }` (an
-initial value is left out of the JSON, so an absent `TOTAL` or `COUNT` is
-0). A table is windowed when the model carries a state for its absolute
-path - the UI5 frontend's rule ([WM] `bindList`; mcp-server
-`lib/snapshot.mjs` `windowStateOf`). Its snapshot carries `total` and
-`window`, `rowCount` stays the rows held, and `truncated` is true while
-fewer rows are held than `total`.
-
-`app_act({ session, window: { table, count?, sort?, filter? }, values? })`
-sends the [window request](../spec/windowed-tables.md#the-window-request)
-the UI5 list binding sends ([WM] `_z2ui5Send`) - the event `___ZZZ_WIN`
-naming the table's `EVENT`, which the backend runs as the app's event (a
-new draft id, the model as the app left it). A table whose state has no
-`EVENT` takes no `window` (refused, naming the table).
-
-| `window` | Sent as `T_EVENT_ARG` |
-| --- | --- |
-| `{ table }` | `[path, EVENT, "MORE", held, top]` with `held` the rows held and `top` the next window: the rows held plus one, rounded up to whole windows, at most `total`, less `held` ([WM] `_z2ui5Ensure`); refused when every row is held |
-| `{ table, count }` | `[path, EVENT, "MORE", held, count - held]` - up to the first `count` rows (1 to 999,999,999, a number or a string of digits; counted from row 1, not an offset); refused when `count` is not more than `held` |
-| `{ table, sort }` | `[path, EVENT, "SORT", "0", top, "[{\"PATH\":…,\"DESCENDING\":…}]", filter]`, `top` one window unless `count` is given ([WM] `_z2ui5Restart`), `filter` the groups this session last sent for the table (`[]` if none) |
-| `{ table, filter }` | `[path, EVENT, "FILTER", "0", top, sort, "[[[PATH, OPERATOR, value1, value2]]…]"]`, `sort` the sorters this session last sent for the table (`[]` if none) |
-| `{ table, sort, filter }` | `[path, EVENT, "FILTER", "0", top, sort, filter]` |
-
-- `table` is the table's id, path (with or without the leading slash) or
-  name; a table that is no window is refused naming the windowed ones.
-- `sort` is a list of `{ column, descending? }` (one object is taken as a
-  list of one), in the order the app should apply them.
-- `filter` is a list; each item is a **condition** - `[column, operator,
-  value, value2?]` or `{ column, operator, value, value2? }` - which is a
-  group of its own, or a non-empty **list of conditions**, one group whose
-  conditions are ORed. The groups are ANDed (the shape of
-  [../spec/windowed-tables.md](../spec/windowed-tables.md#sorters-and-filters);
-  [WM] `filterGroups`). `operator` is one of UI5's `FilterOperator` names
-  (`EQ NE LT LE GT GE BT NB Contains NotContains StartsWith NotStartsWith
-  EndsWith NotEndsWith`, any case); `value` is a string, number or boolean;
-  `value2` is the upper bound of `BT`/`NB` and refused on the others.
-- **The list's state is the client's.** The backend keeps no order; like
-  the UI5 list binding, the client remembers per table the sorters and
-  the filter groups it sent last, and a `SORT` or `FILTER` carries both
-  ([WM] `_z2ui5Send`). A part left out keeps what the client sent last;
-  `[]` clears it. What the sorters and filters mean - which columns, how
-  they compare - is the app's.
-- A `column` is matched without regard to case against the row's columns -
-  every key a held row has with a scalar value and every column the
-  template binds, remembered across roundtrips (a filter that lets no row
-  through keeps them known); an unknown one is refused listing them.
-- `event`, `row` and `args` are refused beside `window`; `values` are
-  applied first and travel as the delta. A refused request sends nothing
-  and changes nothing; a failed one takes its edits back. A `window`
-  request queues behind a roundtrip in flight like an event.
-- **Edits are rows of the table** ([../spec/windowed-tables.md](../spec/windowed-tables.md#edits)).
-  The row of a cell path (`"/ROWS/2/QTY"`) is the row of the table the
-  model holds; the delta goes out as `{ ROWS: { __delta: { "2": { QTY: …
-  } } } }` and the backend writes it into that row, before the app's
-  event runs.
-
-`@BINDING_CALL` follows the UI5 frontend's `core/actions/BindingCall.js`
-and the list binding ([../profiles/ui5.md](ui5.md#windowed-tables)): a
-`sort` with `[path, descending]` sets the sorters to `[{ PATH, DESCENDING
-}]` (`"X"` / `"true"` / `true` descending), one without a path `[]`; a
-`filter` with `[path, operator, value1, value2?]` sets the filter groups to
-one group, without a value it clears them (`[]`), and a single argument
-that is a JSON array of groups sets those groups. Each sends `SORT` or
-`FILTER` for one window, with both parts. What the browser only logs and
-does not send (a malformed groups JSON, an operator outside the whitelist)
-is refused, sending nothing.
-
-**The agent client follows this** from the copy vendored at mcp-server
-`8a1d7d8` ([AC], protocol 3): `@BINDING_CALL` and `app_act { window }`
-send `[path, event, reason, skip, top, sorters, filter groups]`
-(`traffic/node-runtime/agent-client.json`). `332a0b0`, vendored before,
-still sent the window request of abap2UI5 1.149.0 and 1.150.0, `[path,
-count]`, `[path, count, sort]` or `[path, count, "", filter]`, which a
-backend with the app-driven window hands to the app as an event named
-after the count, so no row was loaded
-([../conformance/RESULTS.md](../conformance/RESULTS.md#windowed-tables)).
-Its snapshots - `total`, `window`, `@BINDING_CALL` - are unchanged by the
-new wire.
-
-Sending window requests stays optional for a frontend
-([../spec/windowed-tables.md](../spec/windowed-tables.md#frontends)); whether
-the frontends that are not the UI5 frontend have to offer more rows is
-[open question 13](../spec/open-questions.md#13-windowed-tables-in-frontends-that-are-not-the-ui5-frontend).
 
 ### The pick: a selection dialog's confirm
 
@@ -501,9 +404,7 @@ the model delta, and the confirm's event parameters are the selected rows.
    `*`, `/MR_TAB_POPUP/*/0/ZZSELKZ`; the delta then goes on that node,
    `{ MR_TAB_POPUP: { "*": { __delta: { "0": { ZZSELKZ: true } } } } }`, as
    the frontend's `buildDeltaFromPaths` does from abap2UI5 #3026 on
-   ([request.md](../spec/request.md#the-model-delta)) - the whole attribute
-   it sent before is never written back into a windowed table, so the pick
-   was lost.)
+   ([request.md](../spec/request.md#the-model-delta)).)
 3. The selected rows: with a `selectionField`, every row whose field is
    truthy, in model order (a sorter of the items binding is not applied);
    without one, the row given. In single select it is the row given.
@@ -560,7 +461,7 @@ names a parameter outside the table above, is refused naming `args[i]`.
 | `${$parameters>/P} ? <one of the above> : <literal>` | the shape when `P` is an item or a context (or truthy), else the literal (`'…'`, `"…"`, `null` or a number) |
 
 Example — the abap-cloud-gui F4 popup (`z2ui5_cl_cgui_select`, single
-select, `selected="{ZZSELKZ}"`, a windowed table behind the data reference
+select, `selected="{ZZSELKZ}"`, a table behind the data reference
 `MR_VIEW`): after a search for "Ber", `app_act({ event: "CGUI_SEL_CONFIRM",
 row: 0 })` sends `T_EVENT_ARG: ["/MR_VIEW/*/0"]` (its
 `${$parameters>/selectedItem}.getBindingContext().getPath()`) and `MODEL: {
@@ -662,11 +563,14 @@ What differs from Contract B as first written, and why:
   message of a run in a MessagePopover).
 - **Actions from `ACTIONS`** (toast/box `onClose`, `START_TIMER`) are
   actions with triggers `close` and `timer`.
-- **Windowed tables** carry `total` and `window`, `app_act` takes
-  `window`, and a `BINDING_CALL` on one is `@BINDING_CALL` (revision 0.5,
-  after abap2UI5/mcp-server `8efb3d7`) - alternative (c) of
-  [open question 13](../spec/open-questions.md#13-windowed-tables-in-frontends-that-are-not-the-ui5-frontend),
-  as additive keys of v1.
+- **Windowed tables** carried `total` and `window`, `app_act` took
+  `window`, and a `BINDING_CALL` on one was the action `@BINDING_CALL`
+  (revision 0.5, after abap2UI5/mcp-server `8efb3d7`). Revision 0.11
+  removed the windowed tables from the protocol and these keys from the
+  snapshot with them
+  ([open question 13](../spec/open-questions.md#13-windowed-tables-in-frontends-that-are-not-the-ui5-frontend)).
+  The agent client of abap2UI5/mcp-server still carries the code; it
+  builds none of them from a response of this revision.
 
 ## What the snapshot cannot see (yet)
 
@@ -678,12 +582,8 @@ What differs from Contract B as first written, and why:
   `${$parameters>/item}` is marshalled by the browser with all its
   properties - pass what the app reads).
 - Client-only state: a table's selection without a `selected` binding, a
-  growing table's loaded page (of a table that is no window), the open tab
+  growing table's loaded page, the open tab
   of an IconTabBar (all tabs' content is described), scroll position, focus.
-- Rows of a windowed table past the first `max_rows` (200 at most) of the
-  ones held: the window request always answers rows from the first one, and
-  the snapshot shows rows from the first one - an agent narrows a long list
-  with `window.filter` and `window.sort` rather than paging through it.
 - Named models (`i18n`, `device`, `message`, OData models in switch mode),
   XML templating (`template:repeat`), element bindings (`bindElement`).
 - Custom controls (`z2ui5.cc.*` other than the MessageManager, any

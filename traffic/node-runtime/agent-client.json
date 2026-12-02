@@ -13,7 +13,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ORIGIN": "http://127.0.0.1:41823",
+              "ORIGIN": "http://127.0.0.1:45571",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_BIND"
             }
@@ -30,7 +30,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "B7BF7F643782446FA54F805C0404ED97",
+            "ID": "D6CF5310B02F47DBA39D00A5AB3966CD",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -85,7 +85,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "B7BF7F643782446FA54F805C0404ED97",
+              "ID": "D6CF5310B02F47DBA39D00A5AB3966CD",
               "EVENT": "CHECK"
             },
             "MODEL": {
@@ -111,7 +111,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "777642BEFF8741278FF57B62AA72EE9C",
+            "ID": "7E25AADE88DE4C689F1F28D1418279F9",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -155,7 +155,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ORIGIN": "http://127.0.0.1:41823",
+              "ORIGIN": "http://127.0.0.1:45571",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_MSG"
             }
@@ -172,7 +172,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_MSG",
-            "ID": "E41AF8F2E3B1468BB7AADA213EAD6FED",
+            "ID": "EF6A3BEBB0D444D1852BFAC3600A087C",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -203,7 +203,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "E41AF8F2E3B1468BB7AADA213EAD6FED",
+              "ID": "EF6A3BEBB0D444D1852BFAC3600A087C",
               "EVENT": "BOX_CONFIRM"
             }
           }
@@ -233,7 +233,7 @@
               ]
             ],
             "APP": "Z2UI5_CL_CONF_MSG",
-            "ID": "6C2839D113FF4485B4F6E23F48E906F8",
+            "ID": "D5BAA928A8F44166B60300CCA406A576",
             "PROTOCOL": 3
           }
         }
@@ -250,7 +250,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ORIGIN": "http://127.0.0.1:41823",
+              "ORIGIN": "http://127.0.0.1:45571",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_SLOTS"
             }
@@ -267,7 +267,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "C07632A8D21C48EF94949BCA4C260035",
+            "ID": "9BC532689A264062B3D9D93519B1F6E3",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -295,7 +295,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "C07632A8D21C48EF94949BCA4C260035",
+              "ID": "9BC532689A264062B3D9D93519B1F6E3",
               "EVENT": "POPUP_OPEN"
             }
           }
@@ -311,7 +311,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "193C308D459447C2A12C52043507CE6D",
+            "ID": "3B2705074F0144179E7CB78C03B6E556",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPUP": {
@@ -336,7 +336,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ORIGIN": "http://127.0.0.1:41823",
+              "ORIGIN": "http://127.0.0.1:45571",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_NAV"
             }
@@ -353,7 +353,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_NAV",
-            "ID": "CA0108B2D0D045EA987F42FA1BEC6980",
+            "ID": "940A9F37B444492581972A8DBB80081B",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -385,7 +385,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "CA0108B2D0D045EA987F42FA1BEC6980",
+              "ID": "940A9F37B444492581972A8DBB80081B",
               "EVENT": "CALL"
             }
           }
@@ -401,7 +401,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_NAV_TGT",
-            "ID": "D2F25E906BD14312A65FF099AE9D72BD",
+            "ID": "2D4C6DA0C571454583FEDBF84548EB4B",
             "NAV": {
               "setNavRouting": "DEFAULT"
             },
@@ -436,7 +436,7 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "D2F25E906BD14312A65FF099AE9D72BD",
+              "ID": "2D4C6DA0C571454583FEDBF84548EB4B",
               "EVENT": "DONE"
             }
           }
@@ -452,7 +452,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_NAV",
-            "ID": "87ED6C752B7E4E45AB13905FBDDDEB4D",
+            "ID": "E90AE1FA1CF94489BBDA8C1642187A3F",
             "NAV": {
               "setNavRouting": "DEFAULT"
             },
@@ -460,7 +460,7 @@
             "VIEWS": {
               "MAIN": {
                 "OPT": {
-                  "appInstance": "5FC813EF1EE14BDCA74A995FCFF4A6E0",
+                  "appInstance": "5DA64AB3DFE041A6BDAC8F582EEFAC69",
                   "navBack": true
                 },
                 "XML": "<mvc:View xmlns=\"sap.m\" xmlns:mvc=\"sap.ui.core.mvc\"><Page title=\"conformance - nav caller\"><Text id=\"result\" text=\"{/RESULT}\"/><Text id=\"returns\" text=\"{/RETURNS}\"/><Button text=\"Call\" press=\".eB(['CALL'])\"/></Page></mvc:View>"
@@ -479,491 +479,6 @@
           }
         }
       }
-    },
-    {
-      "label": "WINDOW: app_start",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ORIGIN": "http://127.0.0.1:41823",
-              "PATHNAME": "/",
-              "SEARCH": "?app_start=Z2UI5_CL_CONF_WINDOW"
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "9C2EBC91E3B946B7BA84B66080864FCF",
-            "PROTOCOL": 3,
-            "VIEWS": {
-              "MAIN": {
-                "XML": "<mvc:View xmlns=\"sap.m\" xmlns:mvc=\"sap.ui.core.mvc\"><Page title=\"conformance - window\"><Text id=\"summary\" text=\"{/SUMMARY}\"/><Text id=\"mains\" text=\"{/MAINS}\"/><Text id=\"last\" text=\"{/LAST}\"/><Text id=\"request\" text=\"{/REQUEST}\"/><Text id=\"win_done\" text=\"{/WIN_DONE}\"/><Button text=\"Check\" press=\".eB(['CHECK'])\"/><Button text=\"Sort list\" press=\".eF('BINDING_CALL', 'rows', 'items', 'sort', 'QTY', 'X')\"/><Button text=\"Filter list\" press=\".eF('BINDING_CALL', 'rows', 'items', 'filter', 'NAME', 'Contains', '1')\"/><Table id=\"rows\" growing=\"true\" growingThreshold=\"4\" items=\"{/T_ROWS}\"><columns><Column/><Column/><Column/><Column/></columns><items><ColumnListItem><cells><Text text=\"{ID}\"/><Text text=\"{NAME}\"/><Text text=\"{QTY}\"/><CheckBox selected=\"{DONE}\"/></cells></ColumnListItem></items></Table><Table id=\"win\" growing=\"true\" growingThreshold=\"4\" items=\"{/MR_WIN/*}\"><columns><Column/><Column/><Column/></columns><items><ColumnListItem><cells><Text text=\"{ID}\"/><Text text=\"{QTY}\"/><CheckBox selected=\"{DONE}\"/></cells></ColumnListItem></items></Table></Page></mvc:View>"
-              },
-              "POPOVER": {
-                "DESTROY": true
-              },
-              "POPUP": {
-                "DESTROY": true
-              }
-            }
-          },
-          "MODEL": {
-            "LAST": "",
-            "MAINS": 1,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 3,
-                "NAME": "item 03",
-                "QTY": 2
-              },
-              {
-                "DONE": false,
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 4,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 12
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: act - @BINDING_CALL (Sort list)",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "9C2EBC91E3B946B7BA84B66080864FCF",
-              "EVENT": "___ZZZ_WIN",
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "SORT",
-                "0",
-                "4",
-                "[{\"PATH\":\"QTY\",\"DESCENDING\":true}]",
-                "[]"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "73E8BA362F924D498C6757782E96CFA8",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS SORT 0 4",
-            "MAINS": 2,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS SORT 0 4 S:QTY:D",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 4,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 12
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: act - window: the next window",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "73E8BA362F924D498C6757782E96CFA8",
-              "EVENT": "___ZZZ_WIN",
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "MORE",
-                "4",
-                "4"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "645B700AE7654AAF84CC2125D4773EE6",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS MORE 4 4",
-            "MAINS": 3,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS MORE 4 4",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              },
-              {
-                "DONE": false,
-                "ID": 12,
-                "NAME": "item 12",
-                "QTY": 8
-              },
-              {
-                "DONE": false,
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7
-              },
-              {
-                "DONE": false,
-                "ID": 9,
-                "NAME": "item 09",
-                "QTY": 6
-              },
-              {
-                "DONE": false,
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 8,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 12
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: act - window: filter NAME Contains 1",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "645B700AE7654AAF84CC2125D4773EE6",
-              "EVENT": "___ZZZ_WIN",
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "FILTER",
-                "0",
-                "4",
-                "[{\"PATH\":\"QTY\",\"DESCENDING\":true}]",
-                "[[[\"NAME\",\"Contains\",\"1\",null]]]"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "822FF733D61B41CE9C98FF5432994027",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS FILTER 0 4",
-            "MAINS": 4,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS FILTER 0 4 S:QTY:D F1:NAME:Contains:1:",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": false,
-                "ID": 12,
-                "NAME": "item 12",
-                "QTY": 8
-              },
-              {
-                "DONE": false,
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5
-              },
-              {
-                "DONE": false,
-                "ID": 11,
-                "NAME": "item 11",
-                "QTY": 3
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 4,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 4
-              }
-            }
-          }
-        }
-      }
     }
   ],
   "snapshots": [
@@ -971,7 +486,7 @@
       "label": "BIND: app_start",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "B7BF7F643782446FA54F805C0404ED97",
+        "session": "D6CF5310B02F47DBA39D00A5AB3966CD",
         "app": "Z2UI5_CL_CONF_BIND",
         "title": "conformance - bind",
         "layer": "main",
@@ -1118,7 +633,7 @@
       "label": "BIND: act - fill NAME and a cell, fire CHECK",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "777642BEFF8741278FF57B62AA72EE9C",
+        "session": "7E25AADE88DE4C689F1F28D1418279F9",
         "app": "Z2UI5_CL_CONF_BIND",
         "title": "conformance - bind",
         "layer": "main",
@@ -1267,7 +782,7 @@
       "label": "MSG: app_start",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "E41AF8F2E3B1468BB7AADA213EAD6FED",
+        "session": "EF6A3BEBB0D444D1852BFAC3600A087C",
         "app": "Z2UI5_CL_CONF_MSG",
         "title": "conformance - messages",
         "layer": "main",
@@ -1317,7 +832,7 @@
       "label": "MSG: act - BOX_CONFIRM",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "6C2839D113FF4485B4F6E23F48E906F8",
+        "session": "D5BAA928A8F44166B60300CCA406A576",
         "app": "Z2UI5_CL_CONF_MSG",
         "title": "conformance - messages",
         "layer": "main",
@@ -1386,7 +901,7 @@
       "label": "SLOTS: app_start",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "C07632A8D21C48EF94949BCA4C260035",
+        "session": "9BC532689A264062B3D9D93519B1F6E3",
         "app": "Z2UI5_CL_CONF_SLOTS",
         "title": "conformance - slots",
         "layer": "main",
@@ -1447,7 +962,7 @@
       "label": "SLOTS: act - POPUP_OPEN",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "193C308D459447C2A12C52043507CE6D",
+        "session": "3B2705074F0144179E7CB78C03B6E556",
         "app": "Z2UI5_CL_CONF_SLOTS",
         "title": "conformance popup",
         "layer": "popup",
@@ -1499,7 +1014,7 @@
       "label": "NAV: app_start",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "CA0108B2D0D045EA987F42FA1BEC6980",
+        "session": "940A9F37B444492581972A8DBB80081B",
         "app": "Z2UI5_CL_CONF_NAV",
         "title": "conformance - nav caller",
         "layer": "main",
@@ -1529,7 +1044,7 @@
       "label": "NAV: act - CALL",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "D2F25E906BD14312A65FF099AE9D72BD",
+        "session": "2D4C6DA0C571454583FEDBF84548EB4B",
         "app": "Z2UI5_CL_CONF_NAV_TGT",
         "title": "conformance - nav target",
         "layer": "main",
@@ -1570,7 +1085,7 @@
       "label": "NAV: act - DONE",
       "snapshot": {
         "snapshotVersion": 1,
-        "session": "87ED6C752B7E4E45AB13905FBDDDEB4D",
+        "session": "E90AE1FA1CF94489BBDA8C1642187A3F",
         "app": "Z2UI5_CL_CONF_NAV",
         "title": "conformance - nav caller",
         "layer": "main",
@@ -1593,771 +1108,6 @@
         "texts": [
           "from caller!",
           "1"
-        ],
-        "unsupported": []
-      }
-    },
-    {
-      "label": "WINDOW: app_start",
-      "snapshot": {
-        "snapshotVersion": 1,
-        "session": "9C2EBC91E3B946B7BA84B66080864FCF",
-        "app": "Z2UI5_CL_CONF_WINDOW",
-        "title": "conformance - window",
-        "layer": "main",
-        "fields": [],
-        "actions": [
-          {
-            "id": "a1",
-            "event": "CHECK",
-            "args": [],
-            "label": "Check",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a2",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "sort",
-              "QTY",
-              "X"
-            ],
-            "label": "Sort list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a3",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "filter",
-              "NAME",
-              "Contains",
-              "1"
-            ],
-            "label": "Filter list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          }
-        ],
-        "tables": [
-          {
-            "id": "t1",
-            "path": "/T_ROWS",
-            "name": "T_ROWS",
-            "label": "T_ROWS",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "NAME",
-                "label": "NAME"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 12,
-            "rows": [
-              {
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10,
-                "DONE": false
-              },
-              {
-                "ID": 3,
-                "NAME": "item 03",
-                "QTY": 2,
-                "DONE": false
-              },
-              {
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "4 of 12 rows held - app_act { session, window: { table: \"t1\" } } loads rows 5-8; window.count, window.sort and window.filter ask the backend for any first rows of all 12"
-            }
-          },
-          {
-            "id": "t2",
-            "path": "/MR_WIN/*",
-            "name": "MR_WIN-*",
-            "label": "MR_WIN-*",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 6,
-            "rows": [
-              {
-                "ID": 4,
-                "QTY": 6,
-                "DONE": false
-              },
-              {
-                "ID": 1,
-                "QTY": 5,
-                "DONE": false
-              },
-              {
-                "ID": 5,
-                "QTY": 4,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "QTY": 3,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "4 of 6 rows held - app_act { session, window: { table: \"t2\" } } loads rows 5-6; window.count, window.sort and window.filter ask the backend for any first rows of all 6"
-            }
-          }
-        ],
-        "messages": [],
-        "texts": [
-          "1"
-        ],
-        "unsupported": []
-      }
-    },
-    {
-      "label": "WINDOW: act - @BINDING_CALL (Sort list)",
-      "snapshot": {
-        "snapshotVersion": 1,
-        "session": "73E8BA362F924D498C6757782E96CFA8",
-        "app": "Z2UI5_CL_CONF_WINDOW",
-        "title": "conformance - window",
-        "layer": "main",
-        "fields": [],
-        "actions": [
-          {
-            "id": "a1",
-            "event": "CHECK",
-            "args": [],
-            "label": "Check",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a2",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "sort",
-              "QTY",
-              "X"
-            ],
-            "label": "Sort list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a3",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "filter",
-              "NAME",
-              "Contains",
-              "1"
-            ],
-            "label": "Filter list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          }
-        ],
-        "tables": [
-          {
-            "id": "t1",
-            "path": "/T_ROWS",
-            "name": "T_ROWS",
-            "label": "T_ROWS",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "NAME",
-                "label": "NAME"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 12,
-            "rows": [
-              {
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12,
-                "DONE": false
-              },
-              {
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10,
-                "DONE": false
-              },
-              {
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "4 of 12 rows held - app_act { session, window: { table: \"t1\" } } loads rows 5-8; window.count, window.sort and window.filter ask the backend for any first rows of all 12"
-            }
-          },
-          {
-            "id": "t2",
-            "path": "/MR_WIN/*",
-            "name": "MR_WIN-*",
-            "label": "MR_WIN-*",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 6,
-            "rows": [
-              {
-                "ID": 4,
-                "QTY": 6,
-                "DONE": false
-              },
-              {
-                "ID": 1,
-                "QTY": 5,
-                "DONE": false
-              },
-              {
-                "ID": 5,
-                "QTY": 4,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "QTY": 3,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "4 of 6 rows held - app_act { session, window: { table: \"t2\" } } loads rows 5-6; window.count, window.sort and window.filter ask the backend for any first rows of all 6"
-            }
-          }
-        ],
-        "messages": [],
-        "texts": [
-          "2",
-          "ROWS SORT 0 4",
-          "/T_ROWS SORT 0 4 S:QTY:D"
-        ],
-        "unsupported": []
-      }
-    },
-    {
-      "label": "WINDOW: act - window: the next window",
-      "snapshot": {
-        "snapshotVersion": 1,
-        "session": "645B700AE7654AAF84CC2125D4773EE6",
-        "app": "Z2UI5_CL_CONF_WINDOW",
-        "title": "conformance - window",
-        "layer": "main",
-        "fields": [],
-        "actions": [
-          {
-            "id": "a1",
-            "event": "CHECK",
-            "args": [],
-            "label": "Check",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a2",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "sort",
-              "QTY",
-              "X"
-            ],
-            "label": "Sort list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a3",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "filter",
-              "NAME",
-              "Contains",
-              "1"
-            ],
-            "label": "Filter list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          }
-        ],
-        "tables": [
-          {
-            "id": "t1",
-            "path": "/T_ROWS",
-            "name": "T_ROWS",
-            "label": "T_ROWS",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "NAME",
-                "label": "NAME"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 8,
-            "total": 12,
-            "rows": [
-              {
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12,
-                "DONE": false
-              },
-              {
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10,
-                "DONE": false
-              },
-              {
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9,
-                "DONE": false
-              },
-              {
-                "ID": 12,
-                "NAME": "item 12",
-                "QTY": 8,
-                "DONE": false
-              },
-              {
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7,
-                "DONE": false
-              },
-              {
-                "ID": 9,
-                "NAME": "item 09",
-                "QTY": 6,
-                "DONE": false
-              },
-              {
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "8 of 12 rows held - app_act { session, window: { table: \"t1\" } } loads rows 9-12; window.count, window.sort and window.filter ask the backend for any first rows of all 12"
-            }
-          },
-          {
-            "id": "t2",
-            "path": "/MR_WIN/*",
-            "name": "MR_WIN-*",
-            "label": "MR_WIN-*",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 6,
-            "rows": [
-              {
-                "ID": 4,
-                "QTY": 6,
-                "DONE": false
-              },
-              {
-                "ID": 1,
-                "QTY": 5,
-                "DONE": false
-              },
-              {
-                "ID": 5,
-                "QTY": 4,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "QTY": 3,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "4 of 6 rows held - app_act { session, window: { table: \"t2\" } } loads rows 5-6; window.count, window.sort and window.filter ask the backend for any first rows of all 6"
-            }
-          }
-        ],
-        "messages": [],
-        "texts": [
-          "3",
-          "ROWS MORE 4 4",
-          "/T_ROWS MORE 4 4"
-        ],
-        "unsupported": []
-      }
-    },
-    {
-      "label": "WINDOW: act - window: filter NAME Contains 1",
-      "snapshot": {
-        "snapshotVersion": 1,
-        "session": "822FF733D61B41CE9C98FF5432994027",
-        "app": "Z2UI5_CL_CONF_WINDOW",
-        "title": "conformance - window",
-        "layer": "main",
-        "fields": [],
-        "actions": [
-          {
-            "id": "a1",
-            "event": "CHECK",
-            "args": [],
-            "label": "Check",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a2",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "sort",
-              "QTY",
-              "X"
-            ],
-            "label": "Sort list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          },
-          {
-            "id": "a3",
-            "event": "@BINDING_CALL",
-            "args": [
-              "rows",
-              "items",
-              "filter",
-              "NAME",
-              "Contains",
-              "1"
-            ],
-            "label": "Filter list",
-            "control": "sap.m.Button",
-            "trigger": "press",
-            "enabled": true,
-            "scope": "screen",
-            "layer": "main"
-          }
-        ],
-        "tables": [
-          {
-            "id": "t1",
-            "path": "/T_ROWS",
-            "name": "T_ROWS",
-            "label": "T_ROWS",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "NAME",
-                "label": "NAME"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 4,
-            "rows": [
-              {
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11,
-                "DONE": false
-              },
-              {
-                "ID": 12,
-                "NAME": "item 12",
-                "QTY": 8,
-                "DONE": false
-              },
-              {
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5,
-                "DONE": false
-              },
-              {
-                "ID": 11,
-                "NAME": "item 11",
-                "QTY": 3,
-                "DONE": false
-              }
-            ],
-            "truncated": false,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4
-            }
-          },
-          {
-            "id": "t2",
-            "path": "/MR_WIN/*",
-            "name": "MR_WIN-*",
-            "label": "MR_WIN-*",
-            "control": "sap.m.Table",
-            "columns": [
-              {
-                "name": "ID",
-                "label": "ID"
-              },
-              {
-                "name": "QTY",
-                "label": "QTY"
-              },
-              {
-                "name": "DONE",
-                "label": "DONE"
-              }
-            ],
-            "rowCount": 4,
-            "total": 6,
-            "rows": [
-              {
-                "ID": 4,
-                "QTY": 6,
-                "DONE": false
-              },
-              {
-                "ID": 1,
-                "QTY": 5,
-                "DONE": false
-              },
-              {
-                "ID": 5,
-                "QTY": 4,
-                "DONE": false
-              },
-              {
-                "ID": 2,
-                "QTY": 3,
-                "DONE": false
-              }
-            ],
-            "truncated": true,
-            "selectionMode": "None",
-            "editableCells": [
-              "DONE"
-            ],
-            "layer": "main",
-            "window": {
-              "size": 4,
-              "more": "4 of 6 rows held - app_act { session, window: { table: \"t2\" } } loads rows 5-6; window.count, window.sort and window.filter ask the backend for any first rows of all 6"
-            }
-          }
-        ],
-        "messages": [],
-        "texts": [
-          "4",
-          "ROWS FILTER 0 4",
-          "/T_ROWS FILTER 0 4 S:QTY:D F1:NAME:Contains:1:"
         ],
         "unsupported": []
       }

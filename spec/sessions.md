@@ -76,10 +76,6 @@ not consume it.
   continues one of these two - its last adopted id, or on a retry the id
   the lost response's request continued - always finds it.
   *Checked by:* `session.id-reuse`.
-- The rows an app loaded into a
-  [windowed table](windowed-tables.md#the-app-owns-the-order), and what it
-  keeps to load more, are part of the snapshot like every attribute.
-  *Checked by:* `window.order-with-the-draft`.
 - This is what makes a frontend's **retry** safe (a network failure after
   the backend processed the request: the re-sent body continues the old id
   once more, [SRV] `readHttp` `onRetry`) and what browser history uses to

@@ -89,17 +89,6 @@ test("the timer the backend keeps (spec/actions.md, MAY): both backends do all o
   }
 });
 
-test("the windowed tables: both backends (@abap2ui5/node-runtime 1.151.0, and @cap2ui5/cds-plugin 0.8.0 on it) pass every check of them, the one behind a data reference included, and are compared above", { skip: noCap }, () => {
-  const windowed = node.checks.filter((c) => c.id.startsWith("window."));
-  assert.equal(windowed.length, 9);
-  assert.deepEqual([...pinnedApart], []);
-  for (const c of windowed) {
-    const o = cap.checks.find((x) => x.id === c.id);
-    assert.equal(c.status, "pass", `node-runtime ${c.id}`);
-    assert.equal(o.status, "pass", `cap2ui5 ${c.id}`);
-  }
-});
-
 test("the one recorded difference beyond the draft ids: cap2UI5 hides a JavaScript app's exception text (filed in conformance/RESULTS.md)", { skip: noCap }, () => {
   const status = (s) => s.checks.find((c) => c.id === "error.details").status;
   assert.equal(status(node), "pass");
@@ -109,7 +98,7 @@ test("the one recorded difference beyond the draft ids: cap2UI5 hides a JavaScri
   assert.match(body(cap), /^roundtrip failed \(/);
 });
 
-test("tables behind a data reference (open question 14): both backends pass model.reference-delta - cap2UI5 since @cap2ui5/cds-plugin 0.7.0 and its t.ref( ) - and answer it identically (compared above); the windowed one is window.delta-rows-reference, above", { skip: noCap }, () => {
+test("tables behind a data reference (open question 14): both backends pass model.reference-delta - cap2UI5 since @cap2ui5/cds-plugin 0.7.0 and its t.ref( ) - and answer it identically (compared above)", { skip: noCap }, () => {
   for (const id of ["model.reference-delta"]) {
     const n = node.checks.find((c) => c.id === id);
     const o = cap.checks.find((c) => c.id === id);

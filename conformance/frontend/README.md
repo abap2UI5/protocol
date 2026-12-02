@@ -169,6 +169,7 @@ check requires.
 | `model.structure-whole` | MUST | core | - | An edited structure component sends the whole structure | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
 | `model.table-cell` | MUST | core | - | Edited table cells reach the backend: as __delta rows (0-based) or as the whole table | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
 | `model.table-row-delta` | SHOULD | core | - | Edited table cells travel as a __delta of exactly the edited cells | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
+| `model.reference-table` | MUST | core | - | A cell edited in a table behind a data reference travels on its * node - a __delta at the row's index or the whole value there | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
 | `model.nested-table` | SHOULD | core | - | A cell of a nested table travels as a nested __delta (or the whole value) | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
 | `model.whole-beats-delta` | MUST | core | modelEdit | An attribute edited both whole and by cell travels whole | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
 | `model.slot-model` | MUST | core | - | An event from a popup sends the popup's edits only | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
@@ -177,12 +178,6 @@ check requires.
 | `model.push-own-app` | MUST | core | - | A pushed MODEL reaches only the slots of the app that answered | [response.md#model](../../spec/response.md#model) |
 | `model.pending-survive-push` | SHOULD | core | concurrent | Edits made while a roundtrip is in flight survive its model push and travel next | [response.md#model](../../spec/response.md#model) |
 | `model.unchanged-push-no-delta` | MUST | core | - | Values the backend pushed are no edits: the next event sends no delta for them | [request.md#the-model-delta](../../spec/request.md#the-model-delta) |
-| `window.rows-shown` | MUST | core | - | A model with a windowed table is adopted: the rows the app holds are on the screen, /__WINDOW fails nothing | [windowed-tables.md#frontends](../../spec/windowed-tables.md#frontends) |
-| `window.edit-row-shown` | MUST | core | - | A cell edited in a windowed table travels as an edit of the row shown - a __delta at its index or the table whole - never with /__WINDOW | [windowed-tables.md#edits](../../spec/windowed-tables.md#edits) |
-| `window.edit-row-shown-reference` | MUST | core | - | A cell edited in a windowed table behind a data reference travels on its * node - a __delta at the row's index or the whole value there - never with /__WINDOW | [windowed-tables.md#edits](../../spec/windowed-tables.md#edits) |
-| `ui5.window-growth` | MUST | ui5 | dom, windowedTables | A growing list over a windowed table asks the app for the next window: ___ZZZ_WIN [path, event, MORE, skip, top], and shows the rows of the answer | [ui5.md#windowed-tables](../../profiles/ui5.md#windowed-tables) |
-| `ui5.window-sort-filter` | MUST | ui5 | dom, wires, windowedTables | sort( ) and filter( ) on the list binding of a windowed table ask the app for the first window of the new order, with the sorters and the filter groups both; more rows name neither | [ui5.md#windowed-tables](../../profiles/ui5.md#windowed-tables) |
-| `ui5.window-no-event` | MUST | ui5 | dom, windowedTables | A window state without EVENT names no app event: the list binding sends no window request for it | [windowed-tables.md#frontends](../../spec/windowed-tables.md#frontends) |
 | `response.protocol-mismatch` | MUST | core | - | A response with another PROTOCOL is an error; its view is not shown | [versioning.md#the-protocol-number](../../spec/versioning.md#the-protocol-number) |
 | `response.protocol-mismatch-message` | SHOULD | core | - | The protocol error names both protocol numbers | [versioning.md#the-protocol-number](../../spec/versioning.md#the-protocol-number) |
 | `response.protocol-absent` | SHOULD | core | - | A response without PROTOCOL is let through | [versioning.md#the-protocol-number](../../spec/versioning.md#the-protocol-number) |

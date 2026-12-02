@@ -2,6 +2,67 @@
 
 ## Unreleased
 
+- **Specification revision 0.11: the windowed tables are removed**
+  (2026-12-02). abap2UI5 removed `window_bind_tab( )` from the framework
+  after its release 1.152.0 (abap2UI5 #3160); revision 0.10, below, made
+  the chapter an optional extension, and this one removes it. No wire
+  change for what remains, protocol 3 stays.
+  - *Specification.* `spec/windowed-tables.md` is deleted. The reserved
+    model key `__WINDOW`, the reserved event `___ZZZ_WIN` and the terms
+    "windowed table" and "window request" are gone from `spec/core.md`,
+    `request.md`, `response.md`, `sessions.md`, `transport.md` and
+    `README.md` (the sources [WIN], [WM], [WT]), the section *Windowed
+    tables* from `profiles/ui5.md`, and `window_bind_tab( )` from
+    `profiles/portable.md`. `spec/versioning.md` records that both names
+    were reserved from revision 0.5 to 0.10, and why the number does not
+    move: a model key a frontend does not bind and an event it never
+    sends. Open questions 12 and 13 are closed, 15 is moot, 14 no longer
+    names a windowed table.
+  - *Schemas.* `schema/response.schema.json` loses `MODEL.__WINDOW`
+    (`windowNode`, `windowState`), `schema/request.schema.json` the
+    arguments of `___ZZZ_WIN` (`windowRequest`),
+    `schema/snapshot.schema.json` the table keys `total` and `window`.
+  - *Semantic profile.* Snapshot v1 loses the optional `tables[].total`
+    and `tables[].window`, the action `@BINDING_CALL` and
+    `app_act { window }`; `snapshotVersion` stays 1 - the keys appeared
+    only for a model with `__WINDOW`. The vendored agent client
+    (`conformance/frontend/adapters/vendor/mcp-server/`, byte-equal to
+    mcp-server `53555b0`) still carries that code, unused. **Follow-up
+    for abap2UI5/mcp-server:** remove it there, then re-vendor.
+  - *Backend suite: 90 checks (99).* The nine `window.*` checks
+    (`lib/checks/window.mjs`) and the `WINDOW` key of `DEFAULT_APPS` are
+    removed - and the switch of revision 0.10 with them: `without` of
+    `runBackendSuite`, the CLI's `--without windowed-tables`, the export
+    `EXTENSIONS`, `backendWithout( )` of `test/lib/expected.mjs`.
+  - *Frontend suite: 97 checks (102).* The six checks of
+    `lib/checks/window.mjs` are removed (`window.rows-shown`,
+    `window.edit-row-shown`, `window.edit-row-shown-reference`,
+    `ui5.window-growth`, `ui5.window-sort-filter`, `ui5.window-no-event`)
+    and the capability `windowedTables` of the UI5 adapter. New:
+    `model.reference-table` (MUST, core) - the frontend rule of
+    `spec/request.md` that the `__delta` of a table behind a data
+    reference goes on its `*` node had its one check on `MR_WIN` of the
+    app WINDOW; it is now checked on the recorded app REF.
+    `semantic.snapshot-schema` and `semantic.recorded-snapshots` no
+    longer start the app WINDOW.
+  - *Conformance apps.* `Z2UI5_CL_CONF_WINDOW` and its cap2UI5 twin
+    `window.js` are deleted; the node-runtime host and `npm run lint:abap`
+    no longer leave an app out on a runtime without the app-driven window
+    (`appDrivenWindow( )`, `APP_DRIVEN_APPS`).
+  - *Traffic* is recorded again on both hosts (`npm run record`), without
+    the window checks and the `WINDOW:` scenarios of
+    `ui5-frontend.json` and `agent-client.json`; `scripts/lib/ui5-frontend.mjs`
+    no longer loads `core/WindowModel.js`. The hosts still pin
+    `@abap2ui5/node-runtime` 1.151.0 and `@cap2ui5/cds-plugin` 0.8.0,
+    which contain `window_bind_tab( )`; no app and no check uses it.
+  - *Results.* node-runtime 90 of 90; cap2UI5 89 of 90 (`error.details`
+    warns, as before). Frontend suite: UI5 SPA 93 pass, 4 skip (abap2UI5
+    1.151.0 and main after the removal alike); agent client 63 pass, 34
+    skip; Adaptive Cards 70 pass, 27 skip; terminal 80 pass, 17 skip
+    (`conformance/RESULTS.md`, *The windowed tables removed*).
+  - History is kept: the entries below, `conformance/RESULTS.md` and
+    `spec/open-questions.md` still tell what the windowed tables were;
+    their links to the deleted chapter are plain text now.
 - **Specification revision 0.10: the windowed tables are an optional
   extension** (2026-12-02). abap2UI5 removed `window_bind_tab( )` after
   1.152.0; the chapter `spec/windowed-tables.md` stays for the backends
@@ -394,7 +455,7 @@
   (#3032, after 1.150.0; derived first from the DEV branch, `186f2c9b`),
   which replaced the window of 1.149.0 and 1.150.0. The app loads, sorts,
   filters and counts the rows itself; the backend keeps no order.
-  - [spec/windowed-tables.md](spec/windowed-tables.md) rewritten: `MODEL`
+  - `spec/windowed-tables.md` rewritten: `MODEL`
     carries the table as the app holds it, `/__WINDOW/<path>` is `{ TOTAL,
     COUNT, SIZE, EVENT }` with `TOTAL` the app's total read anew for every
     response and at least `COUNT` ([MOD] `window_meta`, [BND]
@@ -604,7 +665,7 @@
   version line of the error bodies and the page's `ETag` normalized). What
   moved, each confirmed in the release's source and in recorded traffic
   unless it says otherwise:
-  - *Windowed tables* - new [spec/windowed-tables.md](spec/windowed-tables.md).
+  - *Windowed tables* - new `spec/windowed-tables.md`.
     A table bound with `window_bind_tab( )` arrives as its first window,
     the window state under `/__WINDOW/<path>` (`TOTAL`, `COUNT`, `SIZE`).
     The reserved event `___ZZZ_WIN` asks for more rows (`[path, count]`), a

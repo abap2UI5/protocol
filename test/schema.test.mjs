@@ -64,9 +64,6 @@ const INVALID = {
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, ACTIONS: [["MESSAGE_BOX", "shout", "x"]] } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, ACTIONS: [["lower", "x"]] } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3 }, MODEL: [] },
-    { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3 }, MODEL: { T_ROWS: [], __WINDOW: { T_ROWS: { TOTAL: 3 } } } },
-    { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3 }, MODEL: { T_ROWS: [], __WINDOW: { T_ROWS: { TOTAL: 3, COUNT: 3, SIZE: 0 } } } },
-    { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3 }, MODEL: { S: { T_ROWS: [] }, __WINDOW: { S: { T_ROWS: { TOTAL: "3", COUNT: 3, SIZE: 3 } } } } },
   ],
   request: [
     { value: { S_FRONT: { ID: 7 } } },
@@ -79,10 +76,6 @@ const INVALID = {
     { value: { S_FRONT: { MS_CLIENT_PREV: -1 } } },
     { value: { S_FRONT: { ID: "X", EVENT: "TICK", TIMER: "X" } } },
     { value: { S_FRONT: { CONFIG: { S_DEVICE: { SYSTEM: "fridge" } } } } },
-    { value: { S_FRONT: { ID: "X", EVENT: "___ZZZ_WIN" } } },
-    { value: { S_FRONT: { EVENT: "___ZZZ_WIN", T_EVENT_ARG: ["/T_ROWS", "8"] } } },
-    { value: { S_FRONT: { ID: "X", EVENT: "___ZZZ_WIN", T_EVENT_ARG: ["T_ROWS", "8"] } } },
-    { value: { S_FRONT: { ID: "X", EVENT: "___ZZZ_WIN", T_EVENT_ARG: ["/T_ROWS", "4", [{ PATH: "QTY", DESCENDING: true }]] } } },
     { value: { S_FRONT: { ROUTE: {} } } },
     { value: { S_FRONT: { ROUTE: "#/app/Z2UI5_CL_X" } } },
     { value: { S_FRONT: { ROUTE: { DRAFT: "D" } } } },
@@ -92,11 +85,6 @@ const INVALID = {
   snapshot: [
     { snapshotVersion: 2 },
     {},
-    windowed({ total: -1 }),
-    windowed({ total: "12" }),
-    windowed({ window: {} }),
-    windowed({ window: { size: 0 } }),
-    windowed({ window: { size: 4, more: true } }),
   ],
 };
 
@@ -122,19 +110,6 @@ const VALID = {
   ],
   snapshot: [],
 };
-
-/** A snapshot with one windowed table, its table keys overridden. */
-function windowed(table) {
-  return {
-    snapshotVersion: 1, session: "X", app: "A", title: "", layer: "main", fields: [], actions: [],
-    tables: [{
-      id: "t1", path: "/T_ROWS", name: "T_ROWS", label: "T_ROWS", control: "sap.m.Table", columns: [],
-      rowCount: 4, total: 12, rows: [], truncated: true, selectionMode: "None", editableCells: [], layer: "main",
-      window: { size: 4 }, ...table,
-    }],
-    messages: [], texts: [], unsupported: [],
-  };
-}
 
 test("recorded traffic exists for at least one backend", () => {
   const s = samples();

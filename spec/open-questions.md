@@ -9,10 +9,13 @@ alternatives, and what it touches.
 the decision and its rationale; the alternatives that were on the table
 stay below it for the record. A new provisional decision is added here as
 "Current decision" until it is decided the same way - question 11
-(revision 0.4) and questions 12 and 13 (revision 0.5) are; question 14
-is resolved, and question 15 was decided with protocol 3 (revision 0.6).
-Question 2 was decided again in revision 0.7: the unchanged timer tick is
-an exception to the new id. Question 16 (revision 0.8) is open.
+(revision 0.4) is; question 14 is resolved, and question 15 was decided
+with protocol 3 (revision 0.6). Question 2 was decided again in revision
+0.7: the unchanged timer tick is an exception to the new id. Question 16
+(revision 0.8) is open. Questions 12 and 13 (revision 0.5) are closed
+without a decision between their alternatives: the windowed tables they
+were about were removed from the protocol with revision 0.11, and
+question 15 has nothing left to apply to.
 
 The first five came out of the backend suite (revision 0.1,
 [../conformance/RESULTS.md](../conformance/RESULTS.md)); the others out of
@@ -31,10 +34,10 @@ the frontend suite (revision 0.2).
 | 9 | `sap-contextid` for frontends without a browser | (a) MUST keep it |
 | 10 | navigation actions in the portable action list | `portable-v1.json` separates `actions.api` from `actions.wire` |
 | 11 | bound arguments (`${/PATH}`) of queued follow-up actions | open - current decision: recorded as what the UI5 frontend does, no rule |
-| 12 | windowed tables as a part of the core protocol | open - current decision: core, and every conforming backend offers them |
-| 13 | windowed tables in frontends that are not the UI5 frontend | open - current decision: they show the rows the app loaded and MAY ask for more; not in portable v1; snapshot v1 carries `total` and `window` (alternative (c), additive - the agent client implements it, still with the window request of 1.149.0) |
-| 14 | tables behind a data reference in the backend suite | resolved: (b) a backend MUST read the `__delta` at `/<attr>/*` - app REF (and the windowed `MR_WIN` of the app WINDOW), checks `model.reference-delta`, `window.delta-rows-reference` |
-| 15 | the app-driven window and the protocol number | decided (0.6): (b) protocol 3 - the number moved with the next breaking change of the wire, and the app-driven window is part of protocol 3 |
+| 12 | windowed tables as a part of the core protocol | closed (0.11): the windowed tables are removed from the protocol - core from 0.5, an optional extension in 0.10 |
+| 13 | windowed tables in frontends that are not the UI5 frontend | closed (0.11): the windowed tables are removed; `total` and `window` left snapshot v1 with them |
+| 14 | tables behind a data reference in the backend suite | resolved: (b) a backend MUST read the `__delta` at `/<attr>/*` - app REF, check `model.reference-delta` |
+| 15 | the app-driven window and the protocol number | decided (0.6): (b) protocol 3 - the number moved with the next breaking change of the wire; moot since 0.11, which removed the windowed tables |
 | 16 | the repeating timer and `STOP_TIMER` in portable renderers | open - current decision: UI5 profile; portable v1 unchanged, a portable renderer runs a repeating timer once and skips `STOP_TIMER` |
 
 ## 1. The NEST slots in portable renderers
@@ -76,8 +79,8 @@ portable rule); `portable-v1.json` is unchanged (`slots.notInV1`,
 tick.** A response to a request with `S_FRONT.TIMER: true`
 ([request.md](request.md#the-timer-tick)) whose app state the roundtrip
 left unchanged MAY name the id the request continued, and the backend
-writes no draft; for every other request - a click, a keystroke, a window
-request, a tick that changed the app state - every 2xx response still
+writes no draft; for every other request - a click, a keystroke, a tick that
+changed the app state - every 2xx response still
 names a new id ([sessions.md](sessions.md#draft-ids), backend checks
 `session.new-id`, `session.timer-tick`). abap2UI5 implements it from
 1.151.0 on (branch `DEV` `cdd2fb25`, [H] `main_end_reuse`; the frontend
@@ -379,124 +382,65 @@ in a frontend that does not resolve it.
 
 ## 12. Windowed tables as a part of the core protocol
 
-**Current decision (revision 0.5): core, for every backend.** The window
-state and the window request handed to the app as its event
-([windowed-tables.md](windowed-tables.md)) are core rules with core checks
-(`window.*`), and the conformance app WINDOW is one of the apps a
-conforming backend serves ([core.md](core.md#conformance)). The reason: an
-app is written once against the client API, and `window_bind_tab( )` has
-to hand it the same requests and send the same rows and `TOTAL` on every
-backend that runs it.
+**Closed (revision 0.11): the windowed tables are removed from the
+protocol.** abap2UI5 removed `window_bind_tab( )` from the framework after
+its release 1.152.0 (abap2UI5 #3160), and the maintainer decided that the
+protocol follows: the chapter `windowed-tables.md`, the reserved model key
+`__WINDOW`, the reserved event `___ZZZ_WIN`, the conformance app WINDOW
+and the checks `window.*` are gone
+([versioning.md](versioning.md#compatible-changes-within-protocol-3),
+[../CHANGELOG.md](../CHANGELOG.md)).
 
-*Why it is open.* It makes a backend that was conformant at revision 0.4
-non-conformant at 0.5 without a change of its own - twice over: the
-window of abap2UI5 1.149.0 was replaced by the app-driven one on main
-(`694fb262`) within days. The node-runtime host, on a runtime built from
-that commit, passes every `window.*` check; on the released 1.150.0 it
-could not start the app WINDOW, nor could the cap2UI5 host
-(`@cap2ui5/cds-plugin` 0.7.0, on the runtime 1.149.0) - both failed them,
-pinned until the release 1.151.0, with which both pass them
-(`@abap2ui5/node-runtime` 1.151.0, `@cap2ui5/cds-plugin` 0.8.0;
-[../conformance/RESULTS.md](../conformance/RESULTS.md#windowed-tables)).
-What a backend has to implement is smaller since the window is the app's:
-it parses the request and hands it over, and sorts, filters and counts
-nothing - a backend that is no port of the framework has no sort or
-filter semantics to match any more.
+*For the record.* Revision 0.5 decided (a): the windowed tables were core,
+and the app WINDOW one of the apps a conforming backend serves. The
+question was open because that made a backend conformant at revision 0.4
+non-conformant at 0.5 without a change of its own. Revision 0.10 took
+alternative (b) - an optional extension, the backend suite run
+`--without windowed-tables` against a backend that did not offer it - as
+an intermediate step; revision 0.11 removed the extension and that switch
+with it.
 
-**Alternatives.**
-- (a) As decided: core.
-- (b) A backend **capability**: a backend may not offer windowed tables;
-  the suite reports `core` and `core + windowed tables`, and a frontend
-  learns from the model alone whether a table is windowed (it already
-  does). The checks stay as they are, behind the capability.
-- (c) A profile of its own next to the view profiles - heavier than (b)
-  for the same effect.
-
-**Touches.** `spec/core.md` (conformance), `spec/windowed-tables.md`,
-`conformance/backend/lib/runner.mjs` (profiles), `test/lib/expected.mjs`.
+**Alternatives that were on the table.**
+- (a) Core (revisions 0.5 to 0.9).
+- (b) A backend capability (revision 0.10).
+- (c) A profile of its own next to the view profiles.
 
 ## 13. Windowed tables in frontends that are not the UI5 frontend
 
-**Current decision (revision 0.5): they show the rows the app loaded;
-asking for more is optional.** A frontend MUST adopt a model with
-`/__WINDOW` and MUST send an edit as one of the row it shows
-([windowed-tables.md](windowed-tables.md#frontends), frontend checks
-`window.rows-shown`, `window.edit-row-shown`); it MAY send window
-requests, in the shape of
-[windowed-tables.md](windowed-tables.md#the-window-request). `window_bind_tab( )` is **not** part of the portable
-profile v1. For the semantic profile the decision took alternative (c) as
-an additive change of snapshot v1, after its implementation
-([versioning.md](versioning.md#compatible-changes-within-protocol-3)
-allows it, `snapshotVersion` stays 1): a windowed table carries `total`
-and `window: { size, more? }`, `truncated` is true while rows are missing,
-`app_act` takes `window` and a `BINDING_CALL` on such a table is the
-action `@BINDING_CALL`
-([../profiles/semantic.md](../profiles/semantic.md#windowed-tables)). The
-keys are optional and sending a window request stays a MAY - (c) is what
-the snapshot offers, not a duty of every semantic frontend.
+**Closed (revision 0.11): the windowed tables are removed from the
+protocol** ([question 12](#12-windowed-tables-as-a-part-of-the-core-protocol)).
+No frontend meets a windowed table from a backend of this revision, so
+there is nothing left to decide for the portable renderers.
 
-*What the frontends do today* (measured,
-[../conformance/RESULTS.md](../conformance/RESULTS.md#windowed-tables)):
-the Adaptive Cards and the terminal renderer of this repository show the
-rows the app loaded as the whole table and send no window request. The
-agent client (abap2UI5/mcp-server `8efb3d7` on, vendored `8a1d7d8`)
-implements (c): its snapshot names `total` and how to load the next
-window, and from the copy vendored at `8a1d7d8` it sends the window
-request of this revision (`traffic/node-runtime/agent-client.json`) -
-`332a0b0`, vendored before, sent the one of abap2UI5 1.149.0 and 1.150.0,
-which a backend with the app-driven window hands to the app as an event
-named after a count (a finding of
-[../conformance/RESULTS.md](../conformance/RESULTS.md#windowed-tables),
-resolved). All three send a cell edit as a `__delta` of the row.
-
-*Why it is open.* An app that binds 10,000 rows with a window of 100 is a
-table of 100 rows in the portable renderers, without a word - the user of a
-terminal cannot know that 9,900 rows are missing. The semantic snapshot no
-longer hides it, but only as optional keys: whether a frontend that is not
-the UI5 frontend MUST show that rows are missing, or MUST offer the next
-window ((b) for the portable renderers, (c) made a duty for semantic
-ones), is the maintainer's to decide.
-
-**Alternatives.**
-- (a) As decided.
-- (b) Portable v1.1: a portable renderer MUST show that `TOTAL` exceeds
-  `COUNT` and MUST offer a way to ask for the next window (`[path, event,
-  "MORE", skip, top]`); sorting and filtering stay outside. A frontend check drives
-  it. The two renderers of this repository follow.
-- (c) Snapshot v2 (or an additive key in v1, which
-  [versioning.md](versioning.md#compatible-changes-within-protocol-3)
-  allows): a table carries `total` and an action that asks for more rows,
-  so an agent can page. *Taken for the semantic profile as additive keys
-  of v1 (revision 0.5, after the agent client of abap2UI5/mcp-server
-  `8efb3d7`); the window request is `app_act { window }`, not an action
-  in `actions`.*
-- (d) The backend sends a table whole to a frontend that does not declare
-  windows - a capability in `CONFIG`; a change in abap2UI5 core, and the
-  size is what the app wanted to avoid.
-
-**Touches.** `profiles/portable.md`, `profiles/portable-v1.json`,
-`profiles/semantic.md`, `schema/snapshot.schema.json`,
-`renderers/common/`, `conformance/frontend/lib/checks/window.mjs`.
+*For the record.* Revision 0.5 decided that a frontend that is not the UI5
+frontend shows the rows the app loaded and MAY ask for more;
+`window_bind_tab( )` was not part of the portable profile v1; snapshot v1
+of the semantic profile carried, as additive optional keys, `total` and
+`window: { size, more? }` on a windowed table, `app_act` took `window`,
+and a `BINDING_CALL` on such a table was the action `@BINDING_CALL`. The
+question was open because a table of 10,000 rows bound with a window of
+100 was a table of 100 rows in the portable renderers, without a word.
+With revision 0.11 `total` and `window` left the snapshot
+([../profiles/semantic.md](../profiles/semantic.md),
+`schema/snapshot.schema.json`). The agent client of abap2UI5/mcp-server
+still carries the code that builds them; it never runs against a backend
+of this revision, and removing it is that repository's follow-up.
 
 ## 14. Tables behind a data reference in the backend suite
 
 **Resolved: (b).** A table bound through a data reference is the model
 node `/<attr>/*`; its `__delta` goes on that node, and a backend MUST read
-it there ([request.md](request.md#the-model-delta),
-[windowed-tables.md](windowed-tables.md#edits)). The conformance app REF
-(`Z2UI5_CL_CONF_REF`, with its cap2UI5 twin) binds an attribute
-`TYPE REF TO data` with `_bind( )`, and the app WINDOW one with
-`window_bind_tab( )` (`MR_WIN`, loaded by the app in an order of its own);
-two backend checks hold the rule: `model.reference-delta` (the `__delta`
-on `/MR_TAB/*` changes exactly the named cells) and
-`window.delta-rows-reference` (on `/MR_WIN/*` its row keys are the rows of
-the table - with the app-driven window no position is mapped). The
-frontend rule keeps its check, renamed `window.edit-row-shown-reference`.
-*Revision 0.5, the app-driven window:* until it, the windowed table behind
-a reference was REF's (`MR_WIN`, bound with the `t_sort` of 1.149.0) and
-its check `window.delta-positions-reference`; `window_bind_tab( )` of the
-app-driven window does not compile against the released runtimes, so the
-table moved to the app WINDOW and REF stays buildable on every runtime.
+it there ([request.md](request.md#the-model-delta)). The conformance app
+REF (`Z2UI5_CL_CONF_REF`, with its cap2UI5 twin) binds an attribute
+`TYPE REF TO data` with `_bind( )`; the backend check
+`model.reference-delta` holds the rule (the `__delta` on `/MR_TAB/*`
+changes exactly the named cells), and the frontend rule has the frontend
+check `model.reference-table`. *Revision 0.11:* until it, a second,
+windowed table behind a reference (`MR_WIN`, first of the app REF, then of
+the app WINDOW) had the backend check `window.delta-rows-reference` and
+carried the frontend check, `window.edit-row-shown-reference`; both went
+with the windowed tables, and the frontend check was written anew on the
+app REF.
 
 *Rationale.* A backend that looks for `__delta` at `/<attr>` only drops
 every edit of such a table without an error, and before the app REF
@@ -511,83 +455,51 @@ failed there and both checks were pinned for it; 0.7.0 brings the
 plugin's `t.ref( )`, the host runs it, and the twin passed both checks
 and answered them as the ABAP app
 ([../conformance/RESULTS.md](../conformance/RESULTS.md#tables-behind-a-data-reference)).
-With the app-driven window `model.reference-delta` still passes on both
-hosts; `window.delta-rows-reference` passes on a runtime of abap2UI5 main
-`694fb262` and is pinned, with the other window checks, for the released
-hosts, which cannot start the app WINDOW.
+`model.reference-delta` passes on both hosts since.
 
 **Alternatives considered.**
 - (a) A frontend rule with a check, a backend note without one (the
   decision until this revision).
-- (b) A backend MUST: a `TYPE REF TO data` table in a conformance app -
-  windowed and not - with the cap2UI5 twin, a check `model.reference-delta`
-  (and `window.delta-positions` behind a reference), traffic recorded again
-  from both hosts.
+- (b) A backend MUST: a `TYPE REF TO data` table in a conformance app
+  with the cap2UI5 twin, a check `model.reference-delta`, traffic recorded
+  again from both hosts.
 
-**Touches.** `spec/request.md`, `spec/windowed-tables.md`,
-`conformance/apps/`, `conformance/backend/lib/checks/model.mjs`,
+**Touches.** `spec/request.md`, `conformance/apps/`,
+`conformance/backend/lib/checks/model.mjs`,
 `traffic/`.
 
 ## 15. The app-driven window and the protocol number
 
-**Decided (revision 0.6): (b), protocol 3.** The maintainer broke the wire
-on 2026-11-22 - the response sections `VIEWS`, `NAV` and `ACTIONS`, the
-parsed `ROUTE`, the options object of an event wire
+**Decided (revision 0.6): (b), protocol 3 - and moot since revision 0.11,**
+which removed the windowed tables from the protocol
+([question 12](#12-windowed-tables-as-a-part-of-the-core-protocol)): no
+window request is part of protocol 3 any more.
+
+*For the record.* abap2UI5 after 1.150.0 (main `694fb262`, #3032) replaced
+the windowed table of 1.149.0 by an app-driven one: the arguments of
+`___ZZZ_WIN` changed from `[path, count, sort?, filter?]`, answered by
+the backend, to `[path, event, reason, skip, top, sort?, filter?]`, which
+ran the app. By the rule of
+[versioning.md](versioning.md#compatible-changes-within-protocol-3) -
+"changing a key's type or meaning" - that broke the wire; abap2UI5 main
+kept the number at 2, and revision 0.5 followed it (alternative (a)). The
+maintainer then broke the wire on 2026-11-22 for other reasons - the
+response sections `VIEWS`, `NAV` and `ACTIONS`, the parsed `ROUTE`, the
+options object of an event wire
 ([versioning.md](versioning.md#what-protocol-3-broke)) - and raised
-`c_protocol` and the frontend's `PROTOCOL` to 3 with it ([TY], [SRV];
-abap2UI5 `DEV`). No release had shipped the app-driven window under
-protocol 2 with a number of its own, so it is part of protocol 3 from its
-first day: a frontend of 1.149.0 or 1.150.0 refuses the responses of a
-protocol-3 backend on the number, and the two no longer misread each
-other's window requests.
-
-*Rationale.* The rule of [versioning.md](versioning.md#compatible-changes-within-protocol-3)
-asked for a new number; what stood against it was the cost of moving every
-frontend for one reserved event. That cost is paid by the other breaks of
-protocol 3 anyway.
-
-*What stays of the question.* Between abap2UI5 main `694fb262` (#3032) and
-the first release with protocol 3 (1.151.0), a build of main declared protocol
-2 with the app-driven window. Such a build paired with a frontend or a
-backend of 1.149.0 or 1.150.0 misreads window requests as described below;
-no release is in that state.
-
-**What was asked (revision 0.5).** abap2UI5 after 1.150.0 (main
-`694fb262`, #3032) replaced the windowed table of 1.149.0 by an
-app-driven one ([windowed-tables.md](windowed-tables.md)): the arguments
-of `___ZZZ_WIN` are `[path, event, reason, skip, top, sort?, filter?]` and
-run the app, where they were `[path, count, sort?, filter?]` answered by
-the backend; the rows of a `__delta` on a windowed table are rows of the
-table, where they were positions in the backend's order; a whole table
-value is written, where it was refused; `__WINDOW` carries `EVENT`. By the
-rule - "changing a key's type or meaning" - that breaks the wire. abap2UI5
-main kept `c_protocol` and the frontend's `PROTOCOL` at 2, and revision
-0.5 followed it: the window of 1.149.0 was public for a few days (released
-2026-11-16), a frontend and a backend of abap2UI5 ship together, and the
-one frontend outside the framework that sends window requests, the agent
-client, is pinned as a finding
-([../conformance/RESULTS.md](../conformance/RESULTS.md#windowed-tables)).
-A pinned webapp of 1.149.0 against a newer backend, or a newer frontend
-against a backend of 1.149.0, misread each other's window requests
-without an error - the app sees an event named after a count and loads
-nothing, or the backend reads the app's event name as a count and answers
-one window of its own order.
+`c_protocol` and the frontend's `PROTOCOL` to 3 with it ([TY], [SRV]). No
+release had shipped the app-driven window under protocol 2 with a number
+of its own, so it was part of protocol 3 from its first day (1.151.0) to
+its removal after 1.152.0.
 
 **Alternatives considered.**
 - (a) Protocol 2 stays, and the window of 1.149.0 is recorded as
   withdrawn - the decision of revision 0.5.
-- (b) Protocol 3 with the release that ships the app-driven window - both
-  halves raised, as the rule asks; a frontend of 1.149.0 then refuses the
-  newer backend's responses, and every non-UI5 frontend has to move too.
+- (b) Protocol 3 with the release that ships the app-driven window.
   **Decided.**
-- (c) Protocol 2, and the reserved event renamed (for example
-  `___ZZZ_WIN2`), so that a backend of either age refuses or ignores the
-  other's requests instead of misreading them - no number moves, the
-  misreading becomes an unknown event.
-
-**Touches.** abap2UI5 `c_protocol` and the frontend's `PROTOCOL`,
-`spec/versioning.md`, `schema/request.schema.json`, every frontend that
-sends window requests.
+- (c) Protocol 2, and the reserved event renamed, so that a backend of
+  either age refuses or ignores the other's requests instead of misreading
+  them.
 
 ## 16. The repeating timer in portable renderers
 

@@ -1,5 +1,5 @@
 {
-  "source": "bundle/webapp/core/Server.js, Session.js, Lib.js, WindowModel.js of abap2UI5 1.151.0 (a2-1151), run in Node by scripts/lib/ui5-frontend.mjs - device values stubbed",
+  "source": "bundle/webapp/core/Server.js, Session.js, Lib.js of abap2UI5 1.151.0 (a2-1151), run in Node by scripts/lib/ui5-frontend.mjs - device values stubbed",
   "backend": "@cap2ui5/cds-plugin 0.8.0 on @abap2ui5/node-runtime 1.151.0",
   "exchanges": [
     {
@@ -42,7 +42,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:5726",
+              "ORIGIN": "http://127.0.0.1:6188",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_BIND"
             }
@@ -54,13 +54,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"450-iB3So/jZ/q5MrJ4anrQcK0tbSY0\"",
+          "etag": "W/\"450-hHEa3W3ORm85XBdB/zYzt/D4lTM\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "6665FA7584CE44E498EC64B9BE79FAF6",
+            "ID": "7BF1CFA7613B4526969246F89DAC2C07",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -130,9 +130,9 @@
               }
             },
             "S_FRONT": {
-              "ID": "6665FA7584CE44E498EC64B9BE79FAF6",
+              "ID": "7BF1CFA7613B4526969246F89DAC2C07",
               "EVENT": "CHECK",
-              "MS_CLIENT_PREV": 21
+              "MS_CLIENT_PREV": 40
             }
           }
         }
@@ -142,13 +142,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"160-89eoiEiPiEdFtdIqWaJkVFf3SdU\"",
+          "etag": "W/\"160-x6znP2xxQsAo/rGtmaBNPmvV6kY\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "A0C3EFD3A7E94A68A895132B942BB992",
+            "ID": "A42000544AA743E481AFE0FE04BC3A35",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -192,9 +192,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "A0C3EFD3A7E94A68A895132B942BB992",
+              "ID": "A42000544AA743E481AFE0FE04BC3A35",
               "EVENT": "ADD_ROW",
-              "MS_CLIENT_PREV": 27
+              "MS_CLIENT_PREV": 39
             }
           }
         }
@@ -204,13 +204,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"18a-8Rse3DbezkjmvUBOMjhfdrnVQTA\"",
+          "etag": "W/\"18a-9jREwp9kVrXHKBBjfhpTpQm7bLU\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "F4EC50870A4445848ED8D9828651CA2F",
+            "ID": "0B226D6A0AAF45B7BFB116276CBA7471",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -288,7 +288,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:5726",
+              "ORIGIN": "http://127.0.0.1:6188",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ECHO"
             }
@@ -300,13 +300,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"2f3-pBBnro5w43ULzF4z9/m+gYT9u8g\"",
+          "etag": "W/\"2f3-cJMGz9jhqMcO2j0ADjCWhYP5Qfs\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "2A059249780E4B71A03BDF15E5330593",
+            "ID": "5B80B1C9CBB24BAA8020E50874AB96E1",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -339,9 +339,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "2A059249780E4B71A03BDF15E5330593",
+              "ID": "5B80B1C9CBB24BAA8020E50874AB96E1",
               "EVENT": "ECHO",
-              "MS_CLIENT_PREV": 11,
+              "MS_CLIENT_PREV": 38,
               "T_EVENT_ARG": [
                 "alpha",
                 2,
@@ -359,13 +359,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"ab-fkLgaPz68B9Oa2LNZtBaf0ivSbk\"",
+          "etag": "W/\"ab-iPcw99ud+SWSihy2a/iBLOjT+1c\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "74D706BF959245F190FC5186D9848169",
+            "ID": "244BE7D591824E29A03FFEAE8C9E4B9B",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -387,9 +387,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "74D706BF959245F190FC5186D9848169",
+              "ID": "244BE7D591824E29A03FFEAE8C9E4B9B",
               "EVENT": "NOOP",
-              "MS_CLIENT_PREV": 18
+              "MS_CLIENT_PREV": 40
             }
           }
         }
@@ -399,13 +399,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"5d-sHKdlZWAXvwDQBDi/WufaDU/Zvs\"",
+          "etag": "W/\"5d-E7Xq0VI3KPK3vl7oR4eCsd3Ujbs\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "550068EFFF95467B9F418125259F92AF",
+            "ID": "9E4E5223458A4782B3C04B01F156C588",
             "PROTOCOL": 3
           }
         }
@@ -422,9 +422,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "HASH": "#/z2ui5-xapp-state=74D706BF959245F190FC5186D9848169",
+              "HASH": "#/z2ui5-xapp-state=244BE7D591824E29A03FFEAE8C9E4B9B",
               "ROUTE": {
-                "APP_STATE": "74D706BF959245F190FC5186D9848169"
+                "APP_STATE": "244BE7D591824E29A03FFEAE8C9E4B9B"
               },
               "CONFIG": {
                 "S_UI5": {
@@ -455,8 +455,8 @@
                   }
                 }
               },
-              "MS_CLIENT_PREV": 26,
-              "ORIGIN": "http://127.0.0.1:5726",
+              "MS_CLIENT_PREV": 29,
+              "ORIGIN": "http://127.0.0.1:6188",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ECHO"
             }
@@ -468,13 +468,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"32f-BqZRkrcPRRdABuTqp5ixmvFTpak\"",
+          "etag": "W/\"32f-jtEwz/VC7VZYZQjBuWhIcYBYh0o\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "56A0771A9D594372A9522D58AA24DB49",
+            "ID": "FFD6F21BFDF54BAA94D38EB12D8D2947",
             "NAV": {
               "setAppStateActive": true
             },
@@ -539,7 +539,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:5726",
+              "ORIGIN": "http://127.0.0.1:6188",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ROUTE"
             }
@@ -551,13 +551,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"1d5-pVvQ/vgryRBMqCGlrT1aPMd9KU4\"",
+          "etag": "W/\"1d5-/iKOl0XhMYfFIbS8tnXq7nAU1Ks\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "827A7414A69F4BFCA45CC72654326C3D",
+            "ID": "60FEE9DE12224270A03DE2F529BAFFC5",
             "NAV": {
               "setNavRouting": "KEEP"
             },
@@ -591,9 +591,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "827A7414A69F4BFCA45CC72654326C3D",
+              "ID": "60FEE9DE12224270A03DE2F529BAFFC5",
               "EVENT": "COUNT",
-              "MS_CLIENT_PREV": 12
+              "MS_CLIENT_PREV": 21
             }
           }
         }
@@ -603,13 +603,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"72-FYBis8D+Pjek1w7jQfRrH449vSE\"",
+          "etag": "W/\"72-oUyXtbQN4NzptCnr3IQknFprBec\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "4C18F5C2E5334A169113835A97AC0287",
+            "ID": "759CE82220F2471EA75DDC8573834B46",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -629,9 +629,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "4C18F5C2E5334A169113835A97AC0287",
+              "ID": "759CE82220F2471EA75DDC8573834B46",
               "EVENT": "CALL",
-              "MS_CLIENT_PREV": 20
+              "MS_CLIENT_PREV": 46
             }
           }
         }
@@ -641,17 +641,17 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"29f-6OGqiNX+XVuQwUoXFCqUiEfVc7A\"",
+          "etag": "W/\"29f-4Bevc9BJSM8Q2JOe2AF5u+qAnBQ\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_NAV_TGT",
-            "ID": "BEDBBE317C0740D487DBCFF748A9C9C3",
+            "ID": "97B35C64FB3C42CE95D135945AC01008",
             "NAV": {
               "checkNavAppCall": true,
               "navAppCallPrevApp": "Z2UI5_CL_CONF_ROUTE",
-              "navAppCallPrevId": "BBE28AF1E04E4342B2AB3CF8F9775AFF",
+              "navAppCallPrevId": "6B1C8332DA28445089240CCEA11968C7",
               "setNavRouting": "KEEP"
             },
             "PROTOCOL": 3,
@@ -685,10 +685,10 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "HASH": "#/app/Z2UI5_CL_CONF_ROUTE/4C18F5C2E5334A169113835A97AC0287",
+              "HASH": "#/app/Z2UI5_CL_CONF_ROUTE/759CE82220F2471EA75DDC8573834B46",
               "ROUTE": {
                 "APP": "Z2UI5_CL_CONF_ROUTE",
-                "DRAFT": "4C18F5C2E5334A169113835A97AC0287"
+                "DRAFT": "759CE82220F2471EA75DDC8573834B46"
               },
               "CONFIG": {
                 "S_UI5": {
@@ -719,8 +719,8 @@
                   }
                 }
               },
-              "MS_CLIENT_PREV": 31,
-              "ORIGIN": "http://127.0.0.1:5726",
+              "MS_CLIENT_PREV": 41,
+              "ORIGIN": "http://127.0.0.1:6188",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ROUTE"
             }
@@ -732,13 +732,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"1d5-Tt/tDrwoSp0xyoJmRFL6kZOIvmY\"",
+          "etag": "W/\"1d5-6kz1pXJlbLL9fybRGU+oh9LMKgQ\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "20F45369AEE54773BC28873698B654AB",
+            "ID": "53A964AC56C146E6878455F0362D7E29",
             "NAV": {
               "setNavRouting": "KEEP"
             },
@@ -801,7 +801,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:5726",
+              "ORIGIN": "http://127.0.0.1:6188",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_SLOTS"
             }
@@ -813,13 +813,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"24f-vz8XhuInB+EqgKV7gtMvi0jEbe0\"",
+          "etag": "W/\"24f-63q6gUoJGN4Dv1ENn5A+lqiDO/c\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "CCC8BB286FB7434CB4F7542E36CD17CC",
+            "ID": "2ABFBE02A9A34B8D91C1EB51795AD2EE",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -847,9 +847,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "CCC8BB286FB7434CB4F7542E36CD17CC",
+              "ID": "2ABFBE02A9A34B8D91C1EB51795AD2EE",
               "EVENT": "POPUP_OPEN",
-              "MS_CLIENT_PREV": 10
+              "MS_CLIENT_PREV": 26
             }
           }
         }
@@ -859,13 +859,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"1fb-Q2otgVwvXy3OIx52BzH+K1/31oU\"",
+          "etag": "W/\"1fb-T1iFnOr0q0X73dmgQo34lG6j3NM\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "C1517B2300134E10A74F45FF33C4BEDB",
+            "ID": "2152F22A073E4744937E7BD04150B54B",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPUP": {
@@ -890,9 +890,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "C1517B2300134E10A74F45FF33C4BEDB",
+              "ID": "2152F22A073E4744937E7BD04150B54B",
               "EVENT": "POPOVER_OPEN",
-              "MS_CLIENT_PREV": 15
+              "MS_CLIENT_PREV": 20
             }
           }
         }
@@ -902,13 +902,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"180-iAji557c7pSDx919A2HclWHUY/E\"",
+          "etag": "W/\"180-FhtZLmPkbGf+hT4sIE185Mu3Tqk\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "855A57791AA7452FA08FFFAB324A03AD",
+            "ID": "FEED08657962476AAC0DF26D49766153",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPOVER": {
@@ -921,786 +921,6 @@
           },
           "MODEL": {
             "POPUP_TEXT": ""
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: page load",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "CONFIG": {
-                "S_UI5": {
-                  "VERSION": "1.136.0",
-                  "BUILDTIMESTAMP": "202509010000",
-                  "GAV": "com.sap.openui5.dist:sdk:1.136.0",
-                  "THEME": "sap_horizon"
-                },
-                "S_DEVICE": {
-                  "SYSTEM": "desktop",
-                  "BROWSER": {
-                    "NAME": "cr",
-                    "VERSION": "140"
-                  },
-                  "OS": {
-                    "NAME": "linux",
-                    "VERSION": ""
-                  },
-                  "SUPPORT": {
-                    "TOUCH": false,
-                    "POINTER": true,
-                    "RETINA": false
-                  },
-                  "ORIENTATION": "landscape",
-                  "RESIZE": {
-                    "WIDTH": 1280,
-                    "HEIGHT": 800
-                  }
-                }
-              },
-              "ORIGIN": "http://127.0.0.1:5726",
-              "PATHNAME": "/rest/root/z2ui5",
-              "SEARCH": "?app_start=Z2UI5_CL_CONF_WINDOW"
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"73d-ZIWsxS6HUQgbABrEZbMrPjlvKa4\"",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "7FD4F2AC6A33488F9E949CC4A89AD1DD",
-            "PROTOCOL": 3,
-            "VIEWS": {
-              "MAIN": {
-                "XML": "<mvc:View xmlns=\"sap.m\" xmlns:mvc=\"sap.ui.core.mvc\"><Page title=\"conformance - window\"><Text id=\"summary\" text=\"{/SUMMARY}\"/><Text id=\"mains\" text=\"{/MAINS}\"/><Text id=\"last\" text=\"{/LAST}\"/><Text id=\"request\" text=\"{/REQUEST}\"/><Text id=\"win_done\" text=\"{/WIN_DONE}\"/><Button text=\"Check\" press=\".eB(['CHECK'])\"/><Button text=\"Sort list\" press=\".eF('BINDING_CALL', 'rows', 'items', 'sort', 'QTY', 'X')\"/><Button text=\"Filter list\" press=\".eF('BINDING_CALL', 'rows', 'items', 'filter', 'NAME', 'Contains', '1')\"/><Table id=\"rows\" growing=\"true\" growingThreshold=\"4\" items=\"{/T_ROWS}\"><columns><Column/><Column/><Column/><Column/></columns><items><ColumnListItem><cells><Text text=\"{ID}\"/><Text text=\"{NAME}\"/><Text text=\"{QTY}\"/><CheckBox selected=\"{DONE}\"/></cells></ColumnListItem></items></Table><Table id=\"win\" growing=\"true\" growingThreshold=\"4\" items=\"{/MR_WIN/*}\"><columns><Column/><Column/><Column/></columns><items><ColumnListItem><cells><Text text=\"{ID}\"/><Text text=\"{QTY}\"/><CheckBox selected=\"{DONE}\"/></cells></ColumnListItem></items></Table></Page></mvc:View>"
-              },
-              "POPOVER": {
-                "DESTROY": true
-              },
-              "POPUP": {
-                "DESTROY": true
-              }
-            }
-          },
-          "MODEL": {
-            "LAST": "",
-            "MAINS": 1,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 3,
-                "NAME": "item 03",
-                "QTY": 2
-              },
-              {
-                "DONE": false,
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 4,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 12
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: the list is asked for rows past its window - getContexts(0, 8)",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "7FD4F2AC6A33488F9E949CC4A89AD1DD",
-              "EVENT": "___ZZZ_WIN",
-              "MS_CLIENT_PREV": 29,
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "MORE",
-                "4",
-                "4"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"351-7Co0ldE0U9N/NIlODQgSwCUfm2c\"",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "9747928822404645B5905ADECF1EA0FD",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS MORE 4 4",
-            "MAINS": 2,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS MORE 4 4",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 1,
-                "NAME": "item 01",
-                "QTY": 5
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 3,
-                "NAME": "item 03",
-                "QTY": 2
-              },
-              {
-                "DONE": false,
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7
-              },
-              {
-                "DONE": false,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 6,
-                "NAME": "item 06",
-                "QTY": 4
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              },
-              {
-                "DONE": false,
-                "ID": 8,
-                "NAME": "item 08",
-                "QTY": 1
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 8,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 12
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: sort( ) on the list binding - QTY descending",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "9747928822404645B5905ADECF1EA0FD",
-              "EVENT": "___ZZZ_WIN",
-              "MS_CLIENT_PREV": 51,
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "SORT",
-                "0",
-                "4",
-                "[{\"PATH\":\"QTY\",\"DESCENDING\":true}]",
-                "[]"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"29f-nA2SpyYr4IFOeBmwOl1t7U8YoSk\"",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "8D76005FB8AD4D7A8DF8FA01B655DD8E",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS SORT 0 4",
-            "MAINS": 3,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS SORT 0 4 S:QTY:D",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 4,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 12
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: filter( ) on the list binding - QTY greater than 6",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "8D76005FB8AD4D7A8DF8FA01B655DD8E",
-              "EVENT": "___ZZZ_WIN",
-              "MS_CLIENT_PREV": 55,
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "FILTER",
-                "0",
-                "4",
-                "[{\"PATH\":\"QTY\",\"DESCENDING\":true}]",
-                "[[[\"QTY\",\"GT\",6,null]]]"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"2af-Dtging5Zer9dMCe6UGyrOtHfw7U\"",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "C1B99075EEAA48E3AC42ABA10570516A",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS FILTER 0 4",
-            "MAINS": 4,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS FILTER 0 4 S:QTY:D F1:QTY:GT:6:",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 4,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 6
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: the list grows inside the sort and the filter - getContexts(0, 8)",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "S_FRONT": {
-              "ID": "C1B99075EEAA48E3AC42ABA10570516A",
-              "EVENT": "___ZZZ_WIN",
-              "MS_CLIENT_PREV": 66,
-              "T_EVENT_ARG": [
-                "/T_ROWS",
-                "ROWS",
-                "MORE",
-                "4",
-                "2"
-              ]
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"2f5-lwR258C9zBtExnF6LXLuSQ0lH4Y\"",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "1489F5D796E54D9BA3116E0CE16EA835",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "ROWS MORE 4 2",
-            "MAINS": 5,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS MORE 4 2",
-            "SUMMARY": "",
-            "T_ROWS": [
-              {
-                "DONE": false,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": false,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              },
-              {
-                "DONE": false,
-                "ID": 12,
-                "NAME": "item 12",
-                "QTY": 8
-              },
-              {
-                "DONE": false,
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 6,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 6
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "label": "WINDOW: CHECK with the first and the third row shown ticked",
-      "request": {
-        "method": "POST",
-        "headers": {
-          "content-type": "application/json",
-          "sap-contextid-accept": "header"
-        },
-        "body": {
-          "value": {
-            "MODEL": {
-              "T_ROWS": {
-                "__delta": {
-                  "0": {
-                    "DONE": true
-                  },
-                  "2": {
-                    "DONE": true
-                  }
-                }
-              }
-            },
-            "S_FRONT": {
-              "ID": "1489F5D796E54D9BA3116E0CE16EA835",
-              "EVENT": "CHECK",
-              "MS_CLIENT_PREV": 71
-            }
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "cache-control": "no-cache, no-store, must-revalidate",
-          "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"2ee-x+t/vVYKhxl7OrVnz7P+byR0KAU\"",
-          "x-content-type-options": "nosniff"
-        },
-        "body": {
-          "S_FRONT": {
-            "APP": "Z2UI5_CL_CONF_WINDOW",
-            "ID": "BD73282E5DD741F1B7B5339451E45BDF",
-            "PROTOCOL": 3
-          },
-          "MODEL": {
-            "LAST": "CHECK",
-            "MAINS": 6,
-            "MR_WIN": {
-              "*": [
-                {
-                  "DONE": false,
-                  "ID": 4,
-                  "QTY": 6
-                },
-                {
-                  "DONE": false,
-                  "ID": 1,
-                  "QTY": 5
-                },
-                {
-                  "DONE": false,
-                  "ID": 5,
-                  "QTY": 4
-                },
-                {
-                  "DONE": false,
-                  "ID": 2,
-                  "QTY": 3
-                }
-              ]
-            },
-            "REQUEST": "/T_ROWS MORE 4 2",
-            "SUMMARY": "5,2",
-            "T_ROWS": [
-              {
-                "DONE": true,
-                "ID": 5,
-                "NAME": "item 05",
-                "QTY": 12
-              },
-              {
-                "DONE": false,
-                "ID": 10,
-                "NAME": "item 10",
-                "QTY": 11
-              },
-              {
-                "DONE": true,
-                "ID": 2,
-                "NAME": "item 02",
-                "QTY": 10
-              },
-              {
-                "DONE": false,
-                "ID": 7,
-                "NAME": "item 07",
-                "QTY": 9
-              },
-              {
-                "DONE": false,
-                "ID": 12,
-                "NAME": "item 12",
-                "QTY": 8
-              },
-              {
-                "DONE": false,
-                "ID": 4,
-                "NAME": "item 04",
-                "QTY": 7
-              }
-            ],
-            "WIN_DONE": "",
-            "__WINDOW": {
-              "MR_WIN": {
-                "*": {
-                  "COUNT": 4,
-                  "EVENT": "WIN",
-                  "SIZE": 4,
-                  "TOTAL": 6
-                }
-              },
-              "T_ROWS": {
-                "COUNT": 6,
-                "EVENT": "ROWS",
-                "SIZE": 4,
-                "TOTAL": 6
-              }
-            }
           }
         }
       }

@@ -102,6 +102,33 @@ export default [
     },
   },
   {
+    id: "model.reference-table",
+    title: "A cell edited in a table behind a data reference travels on its * node - a __delta at the row's index or the whole value there",
+    level: "MUST",
+    profile: "core",
+    spec: D,
+    async run(t) {
+      // the recorded app REF: MR_TAB, TYPE REF TO data, the model node /MR_TAB/*
+      const first = recorded("model.reference-delta", 0);
+      t.mock.reply(first);
+      await t.start("Z2UI5_CL_CONF_REF");
+      await t.fill({ path: "/MR_TAB/*/2/DONE" }, true);
+      t.mock.reply(answer({ app: "Z2UI5_CL_CONF_REF" }));
+      await t.press(CHECK);
+      await t.posted(2);
+      t.equal(t.front(1).ID, first.body.S_FRONT.ID, "S_FRONT.ID");
+      const model = t.post(1).MODEL || {};
+      t.deepEqual(Object.keys(model), ["MR_TAB"], "the attributes of MODEL");
+      const node = model.MR_TAB && model.MR_TAB["*"];
+      if (Array.isArray(node)) {
+        const want = first.body.MODEL.MR_TAB["*"].map((row, i) => (i === 2 ? { ...row, DONE: true } : row));
+        t.deepEqual(node, want, "MODEL.MR_TAB[\"*\"] sent whole (the third row ticked)");
+      } else {
+        t.deepEqual(model.MR_TAB, { "*": { __delta: { 2: { DONE: true } } } }, "MODEL.MR_TAB");
+      }
+    },
+  },
+  {
     id: "model.nested-table",
     title: "A cell of a nested table travels as a nested __delta (or the whole value)",
     level: "SHOULD",

@@ -3,8 +3,7 @@
 // config.renameLint points here). abaplint.jsonc resolves the framework from
 // the installed @abap2ui5/node-runtime, a folder; the rename has to CLONE
 // abap2UI5 to rename it along with the apps, so it needs the repository -
-// the release 1.151.0, the first with the app-driven window
-// (Z2UI5_CL_CONF_WINDOW).
+// the release 1.151.0, the first that speaks protocol 3.
 {
   "dependencies": [
     {

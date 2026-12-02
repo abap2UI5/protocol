@@ -24,15 +24,10 @@ export const DEFAULT_APPS = Object.freeze({
   ROUTE: "Z2UI5_CL_CONF_ROUTE",
   ERROR: "Z2UI5_CL_CONF_ERROR",
   ACTIONS: "Z2UI5_CL_CONF_ACTIONS",
-  WINDOW: "Z2UI5_CL_CONF_WINDOW",
   REF: "Z2UI5_CL_CONF_REF",
 });
 
 export const PROFILES = Object.freeze({ core: ["core"], ui5: ["core", "ui5"] });
-/** The optional extensions of the protocol: a backend offers one or it does
- *  not (spec/windowed-tables.md). A check names its extension; a run
- *  `without` it skips the check. */
-export const EXTENSIONS = Object.freeze(["windowed-tables"]);
 
 export class CheckFailure extends Error {
   constructor(message) {
@@ -109,18 +104,15 @@ function makeContext(client, apps) {
  *   headers    extra request headers (authentication)
  *   apps       overrides of the conformance app class names (DEFAULT_APPS keys)
  *   only       a filter: a check runs when its id contains one of these strings
- *   without    the optional extensions the backend does not offer (EXTENSIONS):
- *              their checks are skipped, not failed
  *   onResult   called with each result as it is known
  *   record     true: every result carries its full traffic as `exchanges`
  * Resolves { profile, url, results, counts, ok }.
  */
 export async function runBackendSuite({
-  url, profile = "core", headers = {}, apps = {}, only, without = [], fetch: fetchImpl, timeoutMs, onResult = () => {},
+  url, profile = "core", headers = {}, apps = {}, only, fetch: fetchImpl, timeoutMs, onResult = () => {},
   checks = ALL_CHECKS, record = false,
 } = {}) {
   if (!PROFILES[profile]) throw new Error(`unknown profile "${profile}" - core or ui5`);
-  for (const x of without) if (!EXTENSIONS.includes(x)) throw new Error(`unknown extension "${x}" - ${EXTENSIONS.join(", ")}`);
   const names = { ...DEFAULT_APPS, ...apps };
   const profiles = PROFILES[profile];
   const filters = only ? [].concat(only) : null;
@@ -130,12 +122,6 @@ export async function runBackendSuite({
     if (filters && !filters.some((f) => check.id.includes(f))) continue;
     if (!profiles.includes(check.profile)) {
       const r = { ...base, status: "skip", message: `profile ${check.profile} not requested` };
-      results.push(r);
-      onResult(r);
-      continue;
-    }
-    if (check.extension && without.includes(check.extension)) {
-      const r = { ...base, status: "skip", message: `the backend does not offer the optional extension ${check.extension}` };
       results.push(r);
       onResult(r);
       continue;

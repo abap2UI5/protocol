@@ -1,13 +1,15 @@
 # Results
 
-**Protocol 3** (spec revision 0.10, 2026-12-02; the runs below are of revision 0.9, 2026-11-24, whose checks 0.10 leaves as they are), released with abap2UI5
-1.151.0. Backend suite, profile `ui5` (99 checks: 91 core, 8 UI5-profile;
-77 MUST, 17 SHOULD, 5 MAY), run 2026-11-27 with `npm run conformance:node-runtime`
-and `npm run conformance:cap2ui5` against the released
+**Protocol 3** (spec revision 0.11, 2026-12-02), released with abap2UI5
+1.151.0. Backend suite, profile `ui5` (90 checks: 82 core, 8 UI5-profile;
+69 MUST, 16 SHOULD, 5 MAY), run 2026-12-02 with `npm run record`
+against the released
 `@abap2ui5/node-runtime` 1.151.0 and `@cap2ui5/cds-plugin` 0.8.0. The
 traffic of this run is recorded in [`../traffic/`](../traffic/) - against
-what, [below](#what-the-traffic-is-recorded-against). What came after the
-release: [the timer the backend keeps, measured](#the-timer-the-backend-keeps-measured)
+what, [below](#what-the-traffic-is-recorded-against). Revision 0.11
+removed the windowed tables, their nine backend checks and their app:
+[the windowed tables removed](#the-windowed-tables-removed). What came
+after the release: [the timer the backend keeps, measured](#the-timer-the-backend-keeps-measured)
 and [the agent client on protocol 3](#the-agent-client-on-protocol-3),
 re-vendored since at [mcp-server `53555b0`](#the-agent-client-at-53555b0).
 What the release
@@ -23,9 +25,9 @@ that the tables here replace.
 
 | Backend | Version | Apps | Pass | Fail | Warn | Skip | Verdict |
 |---|---|---|---:|---:|---:|---:|---|
-| `node-runtime` | `@abap2ui5/node-runtime` 1.151.0 (released, `package.json`, CI) - **the recorded traffic** | the ABAP apps, transpiled together with the framework by the package's `abap2ui5-transpile` (`@abaplint/transpiler-cli` 2.14.35, the version the package names, `package.json`) | 99 | 0 | 0 | 0 | conformant (ui5); every MAY of the timer the backend keeps done |
-| `cap2ui5` | `@cap2ui5/cds-plugin` 0.8.0 on `@abap2ui5/node-runtime` 1.151.0 (the version the plugin pins), `@sap/cds` 10 - **the recorded traffic** | the JavaScript apps | 98 | 0 | 1 | 0 | conformant (ui5); every MAY of the timer the backend keeps done; `error.details` (SHOULD) warns, by design ([below](#differences-between-the-two-backends)) |
-| `node-runtime` | `@abap2ui5/node-runtime` 1.150.0 and older | the same, the app WINDOW left out | - | - | - | - | **behind: protocol 2.** Not measured by this revision; `response.protocol` fails, pinned |
+| `node-runtime` | `@abap2ui5/node-runtime` 1.151.0 (released, `package.json`, CI) - **the recorded traffic** | the ABAP apps, transpiled together with the framework by the package's `abap2ui5-transpile` (`@abaplint/transpiler-cli` 2.14.35, the version the package names, `package.json`) | 90 | 0 | 0 | 0 | conformant (ui5); every MAY of the timer the backend keeps done |
+| `cap2ui5` | `@cap2ui5/cds-plugin` 0.8.0 on `@abap2ui5/node-runtime` 1.151.0 (the version the plugin pins), `@sap/cds` 10 - **the recorded traffic** | the JavaScript apps | 89 | 0 | 1 | 0 | conformant (ui5); every MAY of the timer the backend keeps done; `error.details` (SHOULD) warns, by design ([below](#differences-between-the-two-backends)) |
+| `node-runtime` | `@abap2ui5/node-runtime` 1.150.0 and older | the same | - | - | - | - | **behind: protocol 2.** Not measured by this revision; `response.protocol` fails, pinned |
 | `cap2ui5` | `@cap2ui5/cds-plugin` 0.7.0 and older (0.7.0 on the runtime 1.149.0) | the JavaScript apps | - | - | - | - | **behind: protocol 2.** Not measured by this revision; `response.protocol` fails, pinned |
 
 Per area, on the releases:
@@ -36,7 +38,6 @@ Per area, on the releases:
 | response | 8 | 8 pass | 8 pass |
 | event | 5 | 5 pass | 5 pass |
 | model | 12 | 12 pass | 12 pass |
-| window | 9 | 9 pass | 9 pass |
 | message | 4 | 4 pass | 4 pass |
 | slots | 9 | 9 pass | 9 pass |
 | action | 9 | 9 pass (5 of them MAY) | 9 pass (5 of them MAY) |
@@ -79,9 +80,7 @@ way:
 - the UI5 frontend the same way: the whole suite against a checkout on
   protocol 3 (`PROTOCOL` in its `core/Server.js`) - CI's frontend job
   checks out 1.151.0 -, `slots.main` alone, pinned as failed, against an
-  older one;
-- the app WINDOW is left out of the build and of abaplint on a runtime
-  without the app-driven window, as before.
+  older one.
 
 `traffic/<backend>/agent-client.json` is recorded on the same hosts with
 the agent client of mcp-server `53555b0` (`MCP_SERVER_HOME` at a `git
@@ -90,6 +89,66 @@ the schemas like the rest; until 2026-11-27
 `traffic/node-runtime/agent-client.json` was the one of `332a0b0` against
 a protocol-2 runtime, kept for its snapshots (`TRAFFIC_PROTOCOL_2`, empty
 now - [the agent client on protocol 3](#the-agent-client-on-protocol-3)).
+
+## The windowed tables removed
+
+Revision 0.11 (2026-12-02). abap2UI5 removed `window_bind_tab( )` from the
+framework after its release 1.152.0 (abap2UI5 #3160), and the protocol
+follows: the chapter `spec/windowed-tables.md`, the reserved model key
+`__WINDOW` and the reserved event `___ZZZ_WIN` are gone, and with them
+what measured them here. Nothing that remains changed on the wire.
+
+- **The backend suite: 90 checks** (99 before). The nine `window.*`
+  checks, the conformance app WINDOW (`Z2UI5_CL_CONF_WINDOW`, ABAP and
+  cap2UI5 twin) and the `WINDOW` key of `DEFAULT_APPS` are removed, and
+  so is the switch of revision 0.10 (`--without windowed-tables`,
+  `EXTENSIONS`, `backendWithout( )`): there is no optional extension left
+  to leave out. node-runtime 90 pass; cap2UI5 89 pass, 1 warn
+  (`error.details`, as before).
+- **The frontend suite: 97 checks** (102 before). The six checks of
+  `lib/checks/window.mjs` are removed - `window.rows-shown`,
+  `window.edit-row-shown`, `window.edit-row-shown-reference`,
+  `ui5.window-growth`, `ui5.window-sort-filter`, `ui5.window-no-event` -
+  with the capability `windowedTables`. One check is new:
+  `model.reference-table` (MUST, core). The rule that the `__delta` of a
+  table behind a data reference goes on its `*` node
+  ([../spec/request.md](../spec/request.md#the-model-delta)) is no rule of
+  the windowed tables, but its one frontend check was
+  `window.edit-row-shown-reference`, on `MR_WIN` of the app WINDOW; the
+  new check drives the same edit on the recorded app REF (`MR_TAB`).
+  `semantic.snapshot-schema` and `semantic.recorded-snapshots` no longer
+  start the app WINDOW. Results: UI5 SPA 93 pass, 4 skip; agent client 63
+  pass, 34 skip; Adaptive Cards 70 pass, 27 skip; terminal 80 pass, 17
+  skip - each the result before less the removed checks, plus the new
+  one, which all four pass. The Web Components frontend was not run
+  again; its rows in the [table below](#frontend-suite) are of 2026-11-27,
+  on 102 checks.
+- **The UI5 SPA was run from abap2UI5 main after the removal** (`cf2da23`,
+  1.152.0 in its `package.json`, no `core/WindowModel.js`), OpenUI5
+  1.153.0, Chromium 158: 93 pass, 0 fail, 0 warn, 4 skip - the same
+  result, check by check, `test/frontend.test.mjs` pins for the tag
+  1.151.0.
+- **Traffic recorded again on both hosts** (`npm run record`,
+  2026-12-02): `suite.json` without the window checks,
+  `ui5-frontend.json` without the six `WINDOW:` exchanges (the recorder's
+  stand-in for `core/WindowModel.js` is removed; the frontend code is
+  still the tag 1.151.0), `agent-client.json` without the four `WINDOW:`
+  exchanges and snapshots (mcp-server `53555b0`, as vendored). The hosts
+  still pin `@abap2ui5/node-runtime` 1.151.0 and `@cap2ui5/cds-plugin`
+  0.8.0, which carry `window_bind_tab( )` themselves; no app and no check
+  calls it.
+- **The semantic profile loses `total`, `window` and `@BINDING_CALL`**
+  ([../profiles/semantic.md](../profiles/semantic.md),
+  `schema/snapshot.schema.json`); `snapshotVersion` stays 1. The vendored
+  agent client (`adapters/vendor/mcp-server/`, byte-equal to upstream)
+  still carries the code that builds them and sends window requests - it
+  never runs against a model without `__WINDOW`. Removing it is a
+  follow-up for abap2UI5/mcp-server, then a re-vendor here.
+- **The sections below are history.** [Windowed tables](#windowed-tables),
+  [the move to the app-driven window](#the-move-to-the-app-driven-window)
+  and every other mention of `window.*` checks, the app WINDOW or `MR_WIN`
+  further down record what was measured from revision 0.5 to 0.10, as it
+  was written.
 
 ## The timer the backend keeps, measured
 
@@ -443,7 +502,7 @@ and merged the app-driven one to main after 1.150.0 (`694fb262`, #3032;
 derived first from the DEV branch, `186f2c9b`): the app loads, sorts,
 filters and counts the rows itself, and the list binding's requests reach
 it as its own event with the request in `get( )-r_event_data`
-([../spec/windowed-tables.md](../spec/windowed-tables.md)). The
+(`spec/windowed-tables.md`). The
 node-runtime host was run with a package built from that commit
 ([above](#what-the-traffic-is-recorded-against)), the UI5 frontend from
 its `app/webapp`. What changed, as measured:
@@ -475,7 +534,7 @@ its `app/webapp`. What changed, as measured:
   `window.first-window` and `window.order-with-the-draft` stay, on the new
   app.
 - **The conformance app WINDOW is app-driven** - ABAP and cap2UI5 twin
-  ([apps/README.md](apps/README.md#z2ui5_cl_conf_window)). It echoes what
+  (`apps/README.md`, the section of the app then). It echoes what
   it was handed (`LAST`, `REQUEST`), which is what the checks read. The
   windowed table behind a data reference moved from the app REF into it
   (`MR_WIN`, event `WIN`): with the app-driven `window_bind_tab( )` REF
@@ -539,7 +598,7 @@ passed. What changed with the move, as measured:
   response differs from the recording of 1.148.0. The agent client's
   traffic and snapshots are identical too.
 - **Fourteen new checks.** The thirteen of
-  [../spec/windowed-tables.md](../spec/windowed-tables.md), driven through
+  `spec/windowed-tables.md`, driven through
   the new conformance app WINDOW, and
   `model.unconvertible-scalar-skipped` (SHOULD): a scalar that does not
   convert into its attribute is skipped, the roundtrip does not fail.
@@ -569,8 +628,12 @@ What moved on the wire between the two releases is listed in
 
 ## Windowed tables
 
+*History: the windowed tables were part of the specification from
+revision 0.5 to 0.10 and are [removed](#the-windowed-tables-removed) in
+0.11. This section is the record of what was measured then.*
+
 **The node-runtime host passes the nine checks** of the app-driven
-window ([../spec/windowed-tables.md](../spec/windowed-tables.md)) on a
+window (`spec/windowed-tables.md`) on a
 runtime built from abap2UI5 main `694fb262`
 ([above](#the-move-to-the-app-driven-window)); on the released 1.150.0 it
 cannot start the app WINDOW and fails them, pinned like cap2UI5's below.
@@ -639,7 +702,7 @@ or filtered, without an error. *The frontend is wrong* (the spec follows
 the implementation that moved): the fix is in abap2UI5/mcp-server
 `lib/appclient.mjs` - `[path, EVENT, reason, skip, top]` and both parts
 for `SORT` and `FILTER`, the list's sorters and filter groups remembered by
-the client ([../profiles/semantic.md](../profiles/semantic.md#windowed-tables)) -
+the client (`profiles/semantic.md`, *Windowed tables*, then) -
 then re-vendored. The frontend suite sees it in
 `semantic.recorded-snapshots`, whose replay of the "Sort list" press posts
 such a request: it fails on the request schema, pinned in
@@ -790,12 +853,12 @@ both).
 
 `test/traffic.test.mjs` compares the two recordings check by check - status,
 media type and JSON body, draft ids normalized - and finds them
-**identical** apart from the following; the nine checks of the
-[windowed tables](#windowed-tables), which the cap2UI5 host failed on the
-app's start until `@cap2ui5/cds-plugin` 0.8.0 and the comparison left out
-while they were pinned (`BACKEND_TRAFFIC_APART` in
-`test/lib/expected.mjs`, empty now), are compared, and so is the check of
-the app REF ([above](#tables-behind-a-data-reference)). Both are the same
+**identical** apart from the following; the check of the app REF
+([above](#tables-behind-a-data-reference)) is compared too
+(`BACKEND_TRAFFIC_APART` in `test/lib/expected.mjs` is empty; until
+revision 0.10 the nine checks of the
+[windowed tables](#windowed-tables) were compared as well, and left out
+while the cap2UI5 host failed them). Both are the same
 framework (cap2UI5 hosts `@abap2ui5/node-runtime` rather than porting it), so
 this was the expected outcome; what differs is what the host adds around it.
 
@@ -863,13 +926,13 @@ records - as a rule, or as an implementation note:
 
 ## Frontend suite
 
-Frontend suite, 102 checks (83 MUST, 19 SHOULD; 76 core, 8 portable, 15 UI5,
-3 semantic), run 2026-11-27 for protocol 3 (revision 0.9) against the
+Frontend suite, 97 checks (78 MUST, 19 SHOULD; 74 core, 8 portable, 12 UI5,
+3 semantic), run 2026-12-02 for protocol 3 (revision 0.11,
+[the windowed tables removed](#the-windowed-tables-removed)) against the
 traffic recorded from the released `@abap2ui5/node-runtime` 1.151.0 - the
-UI5 SPA of abap2UI5 1.151.0, the agent client of mcp-server `53555b0`
-(`8a1d7d8` before: the same results),
-the Adaptive Cards and the terminal renderer (2026-11-24 against a
-runtime packed from DEV `a9c08191` and its UI5 SPA: the same results) - with
+UI5 SPA of abap2UI5 main `cf2da23`, the agent client of mcp-server
+`53555b0`, the Adaptive Cards and the terminal renderer; the Web
+Components rows are of 2026-11-27, on the 102 checks of revision 0.9 - with
 `abap2ui5-conformance frontend --adapter <name>` (each frontend at its
 widest profile). The scripted backend answers from
 [`../traffic/node-runtime/`](../traffic/node-runtime/) plus synthetic edge
@@ -880,14 +943,14 @@ before protocol 3.
 
 | Frontend | Version | Profile | Pass | Fail | Warn | Skip | Verdict |
 |---|---|---|---:|---:|---:|---:|---|
-| UI5 SPA (`ui5`) | abap2UI5 1.151.0 `bundle/webapp` (protocol 3; the tag CI's frontend job checks out), OpenUI5 1.153.0 (npm), Chromium 156 | ui5 | 98 | 0 | 0 | 4 | conformant (ui5) |
+| UI5 SPA (`ui5`) | abap2UI5 1.151.0 `bundle/webapp` (protocol 3; the tag CI's frontend job checks out) and main `cf2da23` (after the removal of the windowed tables), OpenUI5 1.153.0 (npm), Chromium 158 | ui5 | 93 | 0 | 0 | 4 | conformant (ui5) |
 | UI5 SPA (`ui5`) | abap2UI5 1.150.0 and older (`app/webapp` of the release commit `af05dce`, which CI pinned until 1.151.0) | ui5 | - | - | - | - | **behind: protocol 2** - `slots.main` fails, pinned ([above](#the-move-to-protocol-3)) |
-| agent client (`agent`) | abap2UI5/mcp-server `lib/appclient.mjs` @ `8a1d7d8` (main, protocol 3; vendored - `adapters/vendor/mcp-server/source.json`) | semantic | 65 | 0 | 0 | 37 | every check it can be driven through holds ([the agent client on protocol 3](#the-agent-client-on-protocol-3)) |
+| agent client (`agent`) | abap2UI5/mcp-server `lib/appclient.mjs` @ `53555b0` (main, protocol 3; vendored - `adapters/vendor/mcp-server/source.json`) | semantic | 63 | 0 | 0 | 34 | every check it can be driven through holds ([the agent client on protocol 3](#the-agent-client-on-protocol-3)) |
 | agent client (`agent`) | abap2UI5/mcp-server `lib/appclient.mjs` @ `332a0b0` (vendored until 2026-11-27) | semantic | - | - | - | - | **behind: protocol 2** - it refused every response of this revision; `slots.main` failed, pinned. Its last result on protocol 2: 63 pass, 1 fail, 23 skip |
-| Adaptive Cards renderer (`adaptive-cards`) | [`renderers/adaptive-cards/`](../renderers/adaptive-cards/README.md) of this repository (prototype), Adaptive Cards 1.5 | portable | 72 | 0 | 0 | 30 | every check it can be driven through holds |
-| terminal renderer (`terminal`) | [`renderers/terminal/`](../renderers/terminal/README.md) of this repository, driven with keys through its state machine | portable | 82 | 0 | 0 | 20 | every check it can be driven through holds, the router checks included |
-| Web Components (`webcomponent`) | abap2UI5-addons/embed-webcomponent 0.1.0, `dist/` built from its branch `claude/lucid-hopper-pa3nlx` (on main `f2f6b5c`), Chromium 156 - run 2026-11-27 | portable | 76 | 0 | 0 | 26 | conformant (portable) in most runs; `model.number-and-boolean` intermittent, about one run in ten, its main alike (below) |
-| Web Components (`webcomponent`) | the same, `dist/` built from main `f2f6b5c` | portable | 74 | 1 | 1 | 26 | `message.details-sanitized` fails, `transport.tick-keeps-event` warns - both fixed on the branch above (below) |
+| Adaptive Cards renderer (`adaptive-cards`) | [`renderers/adaptive-cards/`](../renderers/adaptive-cards/README.md) of this repository (prototype), Adaptive Cards 1.5 | portable | 70 | 0 | 0 | 27 | every check it can be driven through holds |
+| terminal renderer (`terminal`) | [`renderers/terminal/`](../renderers/terminal/README.md) of this repository, driven with keys through its state machine | portable | 80 | 0 | 0 | 17 | every check it can be driven through holds, the router checks included |
+| Web Components (`webcomponent`) | abap2UI5-addons/embed-webcomponent 0.1.0, `dist/` built from its branch `claude/lucid-hopper-pa3nlx` (on main `f2f6b5c`), Chromium 156 - run 2026-11-27, on 102 checks | portable | 76 | 0 | 0 | 26 | conformant (portable) in most runs; `model.number-and-boolean` intermittent, about one run in ten, its main alike (below) |
+| Web Components (`webcomponent`) | the same, `dist/` built from main `f2f6b5c`, on 102 checks | portable | 74 | 1 | 1 | 26 | `message.details-sanitized` fails, `transport.tick-keeps-event` warns - both fixed on the branch above (below) |
 | headless ABAP simulator (`headless`) | - | - | - | - | - | - | not drivable: in-process, no HTTP seam ([frontend/README.md](frontend/README.md#adapters)) |
 
 The UI5 SPA run is stable (two consecutive runs, identical results) and

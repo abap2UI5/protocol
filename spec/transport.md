@@ -228,7 +228,7 @@ These are rules for frontends; they keep a session consistent.
   - for a wire flagged queue-last - keeps the last one and sends it after
   the response ([V1] `eB`, `_dispatchQueuedEvent`). The UI5 frontend also
   keeps what no user fired: an event a control raises while the response
-  is still building its view, and the window requests of windowed tables
+  is still building its view
   ([response.md](response.md#processing-order)). A restore triggered by
   browser history MAY supersede the request in flight; the older response
   is then dropped ([SRV] `readHttp` `isStale`). A user event is whatever

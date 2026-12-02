@@ -1,7 +1,6 @@
 " Conformance app REF - a table behind a data reference: an attribute
 " TYPE REF TO data, bound dereferenced with _bind( ), so the model node is
-" /MR_TAB/*. (The windowed table behind a reference is MR_WIN of the app
-" WINDOW.) CHECK writes what the backend holds into SUMMARY, so a client
+" /MR_TAB/*. CHECK writes what the backend holds into SUMMARY, so a client
 " can see which edits arrived.
 " Behaviour: conformance/apps/README.md, section REF.
 CLASS z2ui5_cl_conf_ref DEFINITION PUBLIC FINAL CREATE PUBLIC.
