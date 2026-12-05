@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **The conformance apps follow app rule set version 2** (2026-12-05).
+  `conformance/apps/abaplint.jsonc` copies abap2UI5's
+  `.github/abaplint/app-rules.json` version 2: `check_subrc` now covers
+  CALL FUNCTION and CALL METHOD with EXCEPTIONS, `use_message_class`
+  names `allowExceptions`, eight correctness rules whose own default
+  severity is Warning are written as errors (a Warning never fails the
+  run), and 32 rules are added - every rule abaplint 2.120.125 ships is
+  now named. `@abaplint/cli` is pinned to 2.120.125, the first release
+  with `dynamic_where_empty`. Both `lint:abap` and `lint:abap:702`: 0
+  findings.
+
 - **Specification revision 0.11: the windowed tables are removed**
   (2026-12-02). abap2UI5 removed `window_bind_tab( )` from the framework
   after its release 1.152.0 (abap2UI5 #3160); revision 0.10, below, made
