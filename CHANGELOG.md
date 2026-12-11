@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **abaplint 2.120.142, abap2UI5 1.152.0** (2026-12-11). `@abaplint/cli` is
+  pinned to 2.120.142. From 2.120.128 on abaplint refuses a statement over
+  28,000 condensed characters, and abap2UI5 1.151.0, which the rename and
+  the 7.02 downport cloned, has five (`z2ui5_cl_ui5f_bundle`, `_cc`,
+  `_devtools`), so the reference moves to 1.152.0 - protocol 3 as before:
+  `@abap2ui5/node-runtime` 1.152.0 with `@abaplint/transpiler-cli` 2.14.41,
+  the version it was built with; `conformance/apps/abap_702.jsonc` on
+  1.152.0-702, `abap_rename.jsonc` and the frontend job on 1.152.0.
+  `@cap2ui5/cds-plugin` 0.8.0 keeps its own runtime 1.151.0. `lint:abap`,
+  `lint:abap:702` and `rename`: 0 findings; `npm test` 98/98; the frontend
+  suite against the UI5 SPA of 1.152.0: 11/11.
+
 - **The conformance apps follow app rule set version 2** (2026-12-05).
   `conformance/apps/abaplint.jsonc` copies abap2UI5's
   `.github/abaplint/app-rules.json` version 2: `check_subrc` now covers

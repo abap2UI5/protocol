@@ -260,7 +260,7 @@ const UI5_KNOWN_FAILS = [];
 // Protocol 3: a checkout before it - abap2UI5 1.150.0 or older - is BEHIND
 // (test/lib/expected.mjs): it refuses every response of this revision, and
 // is measured by the one check that says so. The whole suite runs against
-// a checkout on protocol 3 - the release 1.151.0 CI's frontend job checks
+// a checkout on protocol 3 - the release 1.152.0 CI's frontend job checks
 // out, or abap2UI5 main, as abap2UI5's own CI runs it (its job
 // conformance_frontend).
 const ui5Speaks = frontendProtocol(locateWebapp());

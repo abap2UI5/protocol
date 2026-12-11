@@ -3,7 +3,8 @@
 // config.renameLint points here). abaplint.jsonc resolves the framework from
 // the installed @abap2ui5/node-runtime, a folder; the rename has to CLONE
 // abap2UI5 to rename it along with the apps, so it needs the repository -
-// the release 1.151.0, the first that speaks protocol 3.
+// the release 1.152.0 (protocol 3; 1.151.0, the first that speaks it, has
+// statements abaplint 2.120.128 and later refuse as too long).
 {
   "dependencies": [
     {
@@ -12,7 +13,7 @@
     },
     {
       "url": "https://github.com/abap2UI5/abap2UI5",
-      "branch": "1.151.0",
+      "branch": "1.152.0",
       "files": "/src/**/*.*"
     }
   ],

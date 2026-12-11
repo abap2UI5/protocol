@@ -13,20 +13,20 @@
 # renderer (renderers/terminal/, golden screens, and end to end against the
 # node-runtime host). Each backend run takes seconds; the install dominates.
 # The frontend job runs the frontend suite against the UI5 SPA of abap2UI5
-# (the release 1.151.0, bundle/webapp only) in Chromium - the
+# (the release 1.152.0, bundle/webapp only) in Chromium - the
 # test job skips that test, it has no browser and no checkout - and records
 # the reports of the UI5 SPA, the agent client and the Adaptive Cards and
 # terminal renderers.
 #
 # Protocol 3 is released with abap2UI5 1.151.0. What npm ci installs speaks
-# it - @abap2ui5/node-runtime 1.151.0, and @cap2ui5/cds-plugin 0.8.0, which
-# hosts that runtime - and both backends are measured by the whole suite.
+# it - @abap2ui5/node-runtime 1.152.0, and @cap2ui5/cds-plugin 0.8.0, which
+# hosts its own runtime 1.151.0 - and both backends are measured by the whole suite.
 # The vendored agent client (mcp-server 332a0b0) still speaks protocol 2:
 # it is "behind" and measured by the one check that says so, pinned
 # (test/lib/expected.mjs). abap2UI5's own CI runs the suites against a
 # runtime packed from its branch main (test.yaml there: conformance_backend,
 # conformance_frontend), which pins a commit of this branch. The frontend
-# job here checks out abap2UI5 at 1.151.0, so the UI5 SPA is measured in
+# job here checks out abap2UI5 at 1.152.0, so the UI5 SPA is measured in
 # full.
 name: ci
 
@@ -79,7 +79,7 @@ jobs:
         run: npm run lint:abap
       # the two things every repository of the abap2UI5 ecosystem has to do
       # with its ABAP: downport it to 7.02 (on a copy, against abap2UI5
-      # 1.151.0-702) and rename it into another namespace (abap2UI5 1.151.0
+      # 1.152.0-702) and rename it into another namespace (abap2UI5 1.152.0
       # renamed along, the longest name it allows) - AGENTS.md "Gates"
       - name: 7.02 downport (ABAP conformance apps)
         if: ${{ matrix.node == '22' }}
@@ -119,7 +119,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: abap2UI5/abap2UI5
-          ref: 1.151.0   # protocol 3, revision 0.9: repeating timer, STOP_TIMER
+          ref: 1.152.0   # protocol 3, revision 0.9: repeating timer, STOP_TIMER
           path: deps/abap2UI5
           sparse-checkout: bundle/webapp
           persist-credentials: false
