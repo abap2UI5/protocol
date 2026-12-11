@@ -104,10 +104,10 @@ job of its own with Chromium.
 The ABAP conformance apps have three gates of their own, CI steps before
 `npm test`: `npm run lint:abap` (abaplint, the shared app rule set),
 `npm run lint:abap:702` (`scripts/check-702.mjs`: a copy downported with
-`abaplint --fix` and linted at v702 against abap2UI5 1.151.0-702,
+`abaplint --fix` and linted at v702 against abap2UI5 1.152.0-702,
 `conformance/apps/abap_702.jsonc`) and `npm run rename`
 (`scripts/rename.mjs`, the namespace rename every repository of the
-abap2UI5 ecosystem shares: the apps and abap2UI5 1.151.0 renamed together
+abap2UI5 ecosystem shares: the apps and abap2UI5 1.152.0 renamed together
 to the longest name allowed, every name within its object type - hence the
 25 characters of `object_naming` - and no literal naming a renamed class;
 `package.json` `config` points it at `conformance/apps/abap` and

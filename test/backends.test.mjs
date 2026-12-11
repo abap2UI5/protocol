@@ -10,8 +10,8 @@
 // terminal renderer's end-to-end run.
 //
 // Protocol 3 is released with abap2UI5 1.151.0: npm ci installs
-// @abap2ui5/node-runtime 1.151.0, and the cap2UI5 host @cap2ui5/cds-plugin
-// 0.8.0 on it, and the whole suite runs against both - as against a runtime
+// @abap2ui5/node-runtime 1.152.0, and the cap2UI5 host @cap2ui5/cds-plugin
+// 0.8.0 on its own runtime 1.151.0, and the whole suite runs against both - as against a runtime
 // packed from abap2UI5 main and installed with npm install --no-save, as
 // abap2UI5's CI does (its jobs conformance_backend and conformance_frontend).
 // A backend that still speaks protocol 2 (1.150.0 or older, plugin 0.7.0 or

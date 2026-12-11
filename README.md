@@ -126,7 +126,7 @@ npm ci --prefix conformance/hosts/cap2ui5
 npm run conformance:cap2ui5             # plugin 0.8.0 on the runtime 1.151.0
 ```
 
-`package.json` pins the released `@abap2ui5/node-runtime` 1.151.0, which
+`package.json` pins the released `@abap2ui5/node-runtime` 1.152.0, which
 speaks protocol 3. To measure a build of abap2UI5 `main` instead, install
 a runtime packed from that checkout over it
 (`npm run pack:node-runtime -- --out <dir>` there, then

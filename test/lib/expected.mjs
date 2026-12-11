@@ -23,7 +23,7 @@ export const PROTOCOL = 3;
  * out of it). The pin follows what is installed: with an implementation on
  * protocol 3 the full suite runs and the pins further down apply.
  *
- *   node-runtime  @abap2ui5/node-runtime 1.151.0 (package.json, CI) speaks
+ *   node-runtime  @abap2ui5/node-runtime 1.152.0 (package.json, CI) speaks
  *                 protocol 3, and so does a runtime packed from abap2UI5
  *                 main (npm run pack:node-runtime there, npm install
  *                 --no-save here - as abap2UI5's own CI runs this suite);

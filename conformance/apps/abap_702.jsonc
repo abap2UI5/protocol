@@ -2,8 +2,9 @@
 // lint:abap:702` (scripts/check-702.mjs) copies them into a temporary
 // folder, downports the copy with abaplint --fix against this config and
 // lints the result at v702 - 0 issues. Never run --fix with it on the tree
-// you commit. The framework is abap2UI5's downported release 1.151.0-702,
-// the first release that speaks protocol 3.
+// you commit. The framework is abap2UI5's downported release 1.152.0-702;
+// 1.151.0-702, the first release that speaks protocol 3, has statements
+// abaplint 2.120.128 and later refuse as too long.
 {
   "global": {
     "files": "/abap/**/*.*"
@@ -16,7 +17,7 @@
     },
     {
       "url": "https://github.com/abap2UI5/abap2UI5",
-      "branch": "1.151.0-702",
+      "branch": "1.152.0-702",
       "folder": "/deps/abap2UI5-702",
       "files": "/src/**/*.*"
     }
