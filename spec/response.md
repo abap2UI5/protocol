@@ -39,6 +39,7 @@ the handler escapes them as `\u00XX` in the finished text ([H]
 | `VIEWS` | object | what becomes of the view slots ([below](#views)); absent when the response changes none |
 | `NAV` | object | the browser-history intent of the response ([below](#nav)); absent when it has none |
 | `ACTIONS` | array | the follow-up actions the app queued ([below](#actions)); absent when there are none |
+| `HIDE_ERROR_DETAILS` | boolean | `true` when the installation hides technical error text from this user ([H] `response_abap_to_json`, from the exit's `check_hide_error_details`); absent otherwise. A frontend that shows errors SHOULD then show no exception text, dump or technical detail - also for a failure the backend never answered, so it keeps the value of the last response that carried an `S_FRONT` ([SRV] `readHttp`) |
 
 - A backend MUST send `ID`, `APP` and `PROTOCOL` in every 2xx response
   ([H] `response_abap_to_json` stamps `PROTOCOL` on every response).

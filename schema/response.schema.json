@@ -71,6 +71,10 @@
           "items": {
             "$ref": "#/$defs/action"
           }
+        },
+        "HIDE_ERROR_DETAILS": {
+          "description": "True when the installation hides technical error text from this user (the exit's check_hide_error_details); absent otherwise. The reference sends it only as true (spec/response.md#s_front).",
+          "type": "boolean"
         }
       }
     },

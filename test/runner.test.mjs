@@ -89,3 +89,15 @@ test("the CLI against an unreachable backend reports failures with exit code 1",
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stdout, /FAIL\s+MUST\s+transport\.post-json/);
 });
+
+test("an --only that matches no check is a usage error, not an empty CONFORMANT run", () => {
+  // nothing is contacted: the filter is judged before the first check
+  const be = spawnSync(process.execPath, [CLI, "backend", "--url", "http://127.0.0.1:9/", "--only", "transport.post-jsn"], { encoding: "utf8" });
+  assert.equal(be.status, 2, be.stdout + be.stderr);
+  assert.match(be.stderr, /--only "transport\.post-jsn" matches no check/);
+  assert.doesNotMatch(be.stdout, /CONFORMANT/);
+  // one good filter does not carry a mistyped one
+  const fe = spawnSync(process.execPath, [CLI, "frontend", "--adapter", "terminal", "--only", "request.envelope", "--only", "nope"], { encoding: "utf8" });
+  assert.equal(fe.status, 2, fe.stdout + fe.stderr);
+  assert.match(fe.stderr, /--only "nope" matches no check/);
+});
