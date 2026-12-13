@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **`--only` that matches no check is a usage error; `S_FRONT.HIDE_ERROR_DETAILS`
+  is specified** (2026-12-12). A filter of `runBackendSuite` or
+  `runFrontendSuite` that no check id contains ran nothing, and an empty run
+  is all pass - `--only transport.post-jsn` reported CONFORMANT with exit 0.
+  Both runners now throw `--only "<f>" matches no check` before the first
+  check (before the adapter starts a browser), and the CLI exits 2. The
+  backend has sent `S_FRONT.HIDE_ERROR_DETAILS: true` since the exit's
+  `check_hide_error_details` reached the frontend ([H]
+  `response_abap_to_json`, read by [SRV] `readHttp`), but `spec/response.md`
+  and `$defs.sFront` did not name it: the row and the schema property are
+  added, documenting the wire as it is - no new behaviour, so no new
+  revision. `npm test` 98/98.
+
 - **abaplint 2.120.142, abap2UI5 1.152.0** (2026-12-11). `@abaplint/cli` is
   pinned to 2.120.142. From 2.120.128 on abaplint refuses a statement over
   28,000 condensed characters, and abap2UI5 1.151.0, which the rename and

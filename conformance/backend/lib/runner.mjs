@@ -116,6 +116,11 @@ export async function runBackendSuite({
   const names = { ...DEFAULT_APPS, ...apps };
   const profiles = PROFILES[profile];
   const filters = only ? [].concat(only) : null;
+  // a filter that names no check ran nothing, and an empty run is all pass:
+  // a typo would report CONFORMANT, so it is a usage error instead
+  for (const f of filters || []) {
+    if (!checks.some((c) => c.id.includes(f))) throw new Error(`--only "${f}" matches no check`);
+  }
   const results = [];
   for (const check of checks) {
     const base = { id: check.id, title: check.title, level: check.level, profile: check.profile, spec: check.spec };

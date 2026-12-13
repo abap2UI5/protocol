@@ -167,12 +167,18 @@ function trafficSummary(run) {
 export async function runFrontendSuite({
   adapter: which = "ui5", adapterOptions = {}, profile, only, onResult = () => {}, checks = ALL_FRONTEND_CHECKS,
 } = {}) {
+  const filters = only ? [].concat(only) : null;
+  // a filter that names no check ran nothing, and an empty run is all pass:
+  // a typo would report CONFORMANT, so it is a usage error - decided before
+  // the adapter starts a browser
+  for (const f of filters || []) {
+    if (!checks.some((c) => c.id.includes(f))) throw new Error(`--only "${f}" matches no check`);
+  }
   const adapter = typeof which === "string" ? await createAdapter(which, adapterOptions) : which;
   const widest = ["ui5", "portable", "semantic", "core"].find((p) => adapter.profiles.includes(p)) || "core";
   const prof = profile || widest;
   if (!FRONTEND_PROFILES[prof]) throw new Error(`unknown profile "${prof}" - core, portable, ui5 or semantic`);
   const profiles = FRONTEND_PROFILES[prof];
-  const filters = only ? [].concat(only) : null;
   const mock = await startMock();
   const results = [];
   const push = (r) => {
