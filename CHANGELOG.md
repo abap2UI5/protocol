@@ -2,18 +2,61 @@
 
 ## Unreleased
 
-- **The app state is KEEP routing** (2026-12-14). abap2UI5 after 1.152.0
-  turns the app state on as the routing mode KEEP: `app_state_set_active( )`
-  sets `setNavRouting: "KEEP"`, the URL is the route `#/app/<CLASS>/<DRAFT>`
-  and `app_state_get_href( )` hands out that route; `NAV.setAppStateActive`
-  is no longer sent. A link in the former format `#/z2ui5-xapp-state=<DRAFT>`
-  is still read (`ROUTE.APP_STATE`) and continues in KEEP routing.
-  `spec/navigation.md#the-app-state-hash` names both, and `route.app-state`
-  and `route.app-state-names-no-app` accept either way of turning the state
-  on - the wire stays compatible both ways (a frontend still reads
-  `setAppStateActive`), so no new revision. The backend suite: 90/90 against
-  `@abap2ui5/node-runtime` 1.152.0 and against a runtime packed from the
-  change; with the former check the change fails `route.app-state`.
+- **Specification revision 0.12: the app state is KEEP routing, its
+  former format is removed** (2026-12-14). abap2UI5 after 1.152.0 (branch
+  `claude/app-state-keep`, `48a3250`) turns the app state on as the
+  routing mode KEEP: `app_state_set_active( )` sets `setNavRouting:
+  "KEEP"`, the URL is the route `#/app/<CLASS>/<DRAFT>` and
+  `app_state_get_href( )` hands out that route. The former format went in
+  the same change (maintainer decision): the frontend no longer parses
+  `#/z2ui5-xapp-state=<DRAFT>` into `ROUTE.APP_STATE` nor reads
+  `NAV.setAppStateActive`, the backend neither reads the one nor sends the
+  other, and such a link starts the app the query names, fresh. No wire
+  change for what remains, protocol 3 stays
+  (`spec/versioning.md#compatible-changes-within-protocol-3` says why, and
+  that the rule "removing a key breaks the wire" is about a key a peer of
+  the same number still reads for the screen to be right). This replaces
+  the first entry of this branch, which still read the former format.
+  - *Specification.* `spec/navigation.md`: the section *The app-state
+    hash* is now *The app state* (anchor `#the-app-state`) - KEEP routing,
+    the link a route, no wire of its own; the former format is an
+    implementation note. New rule under *Routes*: a restored draft
+    continues in the mode it was saved with. `setAppStateActive` leaves the
+    `NAV` table, the third app-start source (`?app_start=` with
+    `ROUTE.APP_STATE`) the start order. `ROUTE.APP_STATE` leaves
+    `spec/request.md`; `response.md`, `sessions.md`, `actions.md`
+    (`SET_APP_STATE_ACTIVE` folds into `setNavRouting`), `transport.md`,
+    `open-questions.md` (question 10), `README.md` and
+    `spec/versioning.md` follow.
+  - *Schemas.* `schema/response.schema.json` loses the `NAV` option
+    `setAppStateActive` (the section stays open to unknown options, so a
+    backend up to 1.152.0 still validates); `schema/request.schema.json`
+    loses the `ROUTE` key `APP_STATE` (`ROUTE` stays closed: a request
+    with it is invalid in this revision).
+  - *Portable profile.* `actions.wire.navOptions` loses
+    `setAppStateActive`; `foldedIntoNav` maps `SET_APP_STATE_ACTIVE` to
+    `setNavRouting` - the client API name stays in `actions.api`
+    (`scripts/gen-portable-profile.mjs`, `profiles/portable-v1.json` and
+    `profiles/portable.md` regenerated).
+  - *Backend suite: 89 checks (90).* `route.app-state` and
+    `route.app-state-names-no-app` are removed - an app-state link is a
+    route restore (`route.restore-draft`, `route.expired-draft`); new
+    `route.restore-mode` (MUST): a route restore answers with the mode the
+    draft was saved with. `route.hash-not-read` sends a route to a draft
+    in `HASH` alone instead of the former link; `action.timer-declared-
+    restore` and `-stop` restore by route (`restore` in `actions.mjs`).
+  - *Frontend suite: 95 checks (97).* `router.app-state` and
+    `router.start-app-state` are removed.
+  - *Terminal renderer.* `startRoute` reads routes only, `sync` no longer
+    writes the former link for `setAppStateActive`.
+  - *Traffic* recorded again on both hosts; `scripts/record-traffic.mjs`
+    restores ECHO through the route of its draft.
+  - *Results.* Backend suite 89/89 against `@abap2ui5/node-runtime`
+    1.151.0 (recorded), 1.152.0 and a runtime packed from abap2UI5
+    `48a3250`; cap2UI5 0.8.0 88 pass, 1 warn (`error.details`). Frontend
+    suite: UI5 SPA of `48a3250` 91 pass, 4 skip; agent 63/32 skip;
+    Adaptive Cards 70/25; terminal 78/17 (`conformance/RESULTS.md`, *The
+    app state as KEEP routing*).
 
 - **`--only` that matches no check is a usage error; `S_FRONT.HIDE_ERROR_DETAILS`
   is specified** (2026-12-12). A filter of `runBackendSuite` or

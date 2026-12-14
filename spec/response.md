@@ -103,7 +103,7 @@ is left out when no option is set ([FE] `set_opt_string`,
 
 The browser-history intent of this response, as one options object - the
 routing mode, a history push for a `nav_app_call`, an app-owned hash to
-write, the app-state hash ([FE] `nav_serialize`). The options and their
+write ([FE] `nav_serialize`). The options and their
 rules are in [navigation.md](navigation.md#the-nav-section).
 
 ### ACTIONS

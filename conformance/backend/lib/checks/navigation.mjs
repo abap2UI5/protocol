@@ -1,4 +1,4 @@
-// spec/navigation.md - the app stack, routes and the app-state hash.
+// spec/navigation.md - the app stack, routes and the app state.
 const N = "spec/navigation.md";
 import { displayOf, nav, actions } from "../client.mjs";
 
@@ -160,46 +160,23 @@ export default [
       const r = t.roundtrip(await t.client.start(t.apps.BIND, { hash: `#/app/${t.apps.ECHO}` }), "start with a route in HASH only");
       t.equal(r.json.S_FRONT.APP, t.apps.BIND, "S_FRONT.APP");
       const state = await t.event(await t.start("ECHO"), "ECHO", { args: ["kept"] });
-      const fresh = t.roundtrip(await t.client.start(t.apps.ECHO, { hash: `#/z2ui5-xapp-state=${state.json.S_FRONT.ID}` }), "start with an app-state hash in HASH only");
+      const fresh = t.roundtrip(await t.client.start(t.apps.ECHO, { hash: `#/app/${t.apps.ECHO}/${state.json.S_FRONT.ID}` }), "start with a route to a draft in HASH only");
       t.equal(fresh.json.MODEL && fresh.json.MODEL.LAST_ARGS, "", "MODEL.LAST_ARGS (a fresh app, the draft HASH names is not restored)");
     },
   },
   {
-    id: "route.app-state",
-    title: "ROUTE { APP_STATE } restores the draft and keeps the state in the URL (KEEP routing, or setAppStateActive up to abap2UI5 1.152.0)",
+    id: "route.restore-mode",
+    title: "A route restore answers with the routing mode the draft was saved with - an app state stays in the URL",
     level: "MUST",
     profile: "core",
-    spec: `${N}#the-app-state-hash`,
+    spec: `${N}#routes`,
     async run(t) {
-      const echoed = await t.event(await t.start("ECHO"), "ECHO", { args: ["kept"] });
-      const r = t.roundtrip(await t.client.start(t.apps.ECHO, { hash: `#/z2ui5-xapp-state=${echoed.json.S_FRONT.ID}`, route: { APP_STATE: echoed.json.S_FRONT.ID } }), "app-state restore");
-      t.equal(r.json.MODEL && r.json.MODEL.LAST_ARGS, "kept", "MODEL.LAST_ARGS of the restored draft");
-      const on = nav(r) || {};
-      t.ok(on.setNavRouting === "KEEP" || on.setAppStateActive === true, `NAV turns the state in the URL on (setNavRouting KEEP or setAppStateActive): ${JSON.stringify(on)}`);
-      const next = nav(await t.event(r, "NOOP")) || {};
-      if (on.setNavRouting === "KEEP") {
-        t.ok(!next.setNavRouting || next.setNavRouting === "KEEP", `the next response switches no other mode on: ${JSON.stringify(next)}`);
-      } else {
-        t.equal(next.setAppStateActive, true, "setAppStateActive is re-asserted on the next response");
-      }
-    },
-  },
-  {
-    id: "route.app-state-names-no-app",
-    title: "ROUTE { APP_STATE } restores the draft when the request names no app; a draft that is gone ends on the start app, with a toast",
-    level: "SHOULD",
-    profile: "core",
-    spec: `${N}#the-app-state-hash`,
-    async run(t) {
-      const echoed = await t.event(await t.start("ECHO"), "ECHO", { args: ["kept"] });
-      const r = t.roundtrip(await t.client.start("", { search: "", hash: `#/z2ui5-xapp-state=${echoed.json.S_FRONT.ID}`, route: { APP_STATE: echoed.json.S_FRONT.ID } }), "app-state restore without ?app_start=");
-      t.equal(r.json.S_FRONT.APP, t.apps.ECHO, "S_FRONT.APP of the restored draft");
-      t.equal(r.json.MODEL && r.json.MODEL.LAST_ARGS, "kept", "MODEL.LAST_ARGS of the restored draft");
-      const on = nav(r) || {};
-      t.ok(on.setNavRouting === "KEEP" || on.setAppStateActive === true, `NAV turns the state in the URL on (setNavRouting KEEP or setAppStateActive): ${JSON.stringify(on)}`);
-      const gone = t.roundtrip(await t.client.start("", { search: "", hash: `#/z2ui5-xapp-state=${FAKE_DRAFT}`, route: { APP_STATE: FAKE_DRAFT } }), "app-state hash of a missing draft, no app named");
-      t.ok(displayOf(gone, "MAIN"), "a MAIN display of the start app");
-      t.ok(actions(gone).find((a) => a[0] === "MESSAGE_TOAST"), "a MESSAGE_TOAST tells the user the state is gone");
+      const counted = await t.event(await t.start("ROUTE"), "COUNT");
+      const r = t.roundtrip(await t.client.start("", { search: "", hash: `#/app/${t.apps.ROUTE}/${counted.json.S_FRONT.ID}`, route: { APP: t.apps.ROUTE, DRAFT: counted.json.S_FRONT.ID } }), "route restore of a KEEP app");
+      t.equal(r.json.MODEL && r.json.MODEL.COUNT, 1, "MODEL.COUNT of the restored draft");
+      t.equal((nav(r) || {}).setNavRouting, "KEEP", "NAV.setNavRouting of the restore (the mode the draft was saved with)");
+      const next = await t.event(r, "COUNT");
+      t.ok(!nav(next) || nav(next).setNavRouting === undefined || nav(next).setNavRouting === "KEEP", `the next event switches no other mode on: ${JSON.stringify(nav(next))}`);
     },
   },
   {

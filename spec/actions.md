@@ -101,8 +101,11 @@ prefix ([FE] `msg_toast`, `msg_box`):
 
 The navigation family (`SET_NAV_ROUTING`, `SET_PUSH_STATE`, `HASH_REPLACE`,
 `HASH_ATTACH_CHANGED`, `SET_APP_STATE_ACTIVE`) does **not** travel as
-follow-up actions: the backend folds it into the options of `NAV`
-([CL] `follow_up_action`, [navigation.md](navigation.md#the-nav-section)).
+follow-up actions: the backend folds it into the options of `NAV` -
+`SET_APP_STATE_ACTIVE` into `setNavRouting` (`KEEP`, or `DEFAULT` to
+switch it off; [navigation.md](navigation.md#the-app-state)) ([CL]
+`follow_up_action`, `app_state_set_active`,
+[navigation.md](navigation.md#the-nav-section)).
 `HASH_BACK` is a follow-up action.
 
 ## The title
@@ -262,7 +265,8 @@ wire is new (revision 0.9); what a backend MAY do with the two actions:
 
 - A backend MAY send a repeating `START_TIMER` again **whenever the app
   gets the screen again**: in the response to a request without a draft
-  id - a page load, a Back/Forward restore, an app-state link - in the
+  id - a page load, a Back/Forward restore, an app-state link (a route
+  restore all three) - in the
   response of a hop to the app - its first display, the return from an
   app it called, a popup app closing - and when the declaration changed.
   The frontend ended the timer on each of those (above), so the poll comes
@@ -301,9 +305,8 @@ wire is new (revision 0.9); what a backend MAY do with the two actions:
   ends it with `timer_stop( )`
   ([../conformance/apps/README.md](../conformance/apps/README.md#z2ui5_cl_conf_actions)).
   Not checked: the first display of an app that declares its timer on
-  its start, a Back/Forward restore and a popup app closing - the same
-  branches of [H] `main_end_timer` as the app-state link and the return
-  that are checked.
+  its start and a popup app closing - the same branches of [H]
+  `main_end_timer` as the route restore and the return that are checked.
 
 ## The offline queue
 

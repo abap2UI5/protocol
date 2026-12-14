@@ -201,8 +201,8 @@ const profile = {
     ],
     wire: {
       views: ["display", "destroy"],
-      navOptions: ["setNavRouting", "checkNavAppCall", "navAppCallPrevApp", "navAppCallPrevId", "setPushState", "setHashReplace", "setHashEvent", "setAppStateActive"],
-      foldedIntoNav: { SET_NAV_ROUTING: "setNavRouting", SET_PUSH_STATE: "setPushState", HASH_REPLACE: "setHashReplace", HASH_ATTACH_CHANGED: "setHashEvent", SET_APP_STATE_ACTIVE: "setAppStateActive" },
+      navOptions: ["setNavRouting", "checkNavAppCall", "navAppCallPrevApp", "navAppCallPrevId", "setPushState", "setHashReplace", "setHashEvent"],
+      foldedIntoNav: { SET_NAV_ROUTING: "setNavRouting", SET_PUSH_STATE: "setPushState", HASH_REPLACE: "setHashReplace", HASH_ATTACH_CHANGED: "setHashEvent", SET_APP_STATE_ACTIVE: "setNavRouting" },
       actions: [
         "SET_FOCUS", "START_TIMER", "DOWNLOAD_B64_FILE", "CLIPBOARD_COPY", "URLHELPER", "OPEN_NEW_TAB", "SCROLL_TO", "SCROLL_INTO_VIEW",
         "SET_TITLE", "SET_FAVICON", "LOCATION_RELOAD", "SYSTEM_LOGOUT", "STORE_DATA", "KEYBOARD_SHORTCUT", "PLAY_AUDIO", "HASH_BACK", "SET_SIZE_LIMIT",

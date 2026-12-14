@@ -350,6 +350,12 @@ separately in v1.1.
 `schema/portable-profile.schema.json`, `scripts/render-portable.mjs`,
 `scripts/gen-portable-profile.mjs`, `profiles/portable.md` section 6.
 
+*Revision 0.12.* The `NAV` option `setAppStateActive` is gone - the app
+state is KEEP routing ([navigation.md](navigation.md#the-app-state)) -
+and `SET_APP_STATE_ACTIVE` folds into `setNavRouting` (`foldedIntoNav`;
+[CL] `follow_up_action`, `app_state_set_active`). The client API name
+stays in `actions.api`.
+
 ## 11. Bound arguments of queued follow-up actions
 
 **Current decision (revision 0.4): recorded, not a rule.** From abap2UI5

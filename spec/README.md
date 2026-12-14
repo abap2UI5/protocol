@@ -1,6 +1,6 @@
 # The abap2UI5 protocol - specification
 
-**Protocol 3, specification revision 0.11 (2026-12-02).** Derived from the
+**Protocol 3, specification revision 0.12 (2026-12-14).** Derived from the
 implementations, not designed ahead of them: abap2UI5 branch `DEV` at
 `a9c08191` - the framework after 1.150.0, with protocol 3 - for the backend
 and the UI5 frontend, and the node runtime packed from that commit.
@@ -18,7 +18,11 @@ through a Retry, and `SET_TITLE` titling the launchpad shell
 ([actions.md](actions.md#the-title)); 0.10 made the windowed tables -
 part of the specification since revision 0.5 - an optional extension, and
 0.11 removes them: abap2UI5 removed `window_bind_tab( )` after 1.152.0
-([versioning.md](versioning.md#compatible-changes-within-protocol-3)).
+([versioning.md](versioning.md#compatible-changes-within-protocol-3));
+0.12 makes the app state KEEP routing and removes its former format,
+`NAV.setAppStateActive` and `ROUTE.APP_STATE` - abap2UI5 after 1.152.0
+(branch `claude/app-state-keep`, `48a3250`) neither sends nor reads them
+([navigation.md](navigation.md#the-app-state)).
 The implementations outside that
 repository are cited at versions that still speak protocol 2, for what
 did not change: `@cap2ui5/cds-plugin` 0.7.0 (on the runtime 1.149.0),
@@ -42,7 +46,7 @@ what moved on the wire since revision 0.1 is listed in
 | [response.md](response.md) | the response body: `S_FRONT`, the sections `VIEWS`, `NAV` and `ACTIONS`, view slots, `MODEL`, processing order |
 | [actions.md](actions.md) | follow-up actions (`ACTIONS`): messages, the vocabulary, unknown actions |
 | [sessions.md](sessions.md) | drafts, draft ids, snapshots, expiry, failed roundtrips, the session block |
-| [navigation.md](navigation.md) | which app a request starts, the app stack, routes, the app-state hash, the app-owned hash, the `NAV` section |
+| [navigation.md](navigation.md) | which app a request starts, the app stack, routes, the app state, the app-owned hash, the `NAV` section |
 | [errors.md](errors.md) | the error response and how a frontend treats it |
 | [versioning.md](versioning.md) | the protocol number, what protocol 3 broke, compatibility rules, this document's own version |
 | [open-questions.md](open-questions.md) | decisions taken provisionally, for the maintainer: current decision, alternatives |

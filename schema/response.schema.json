@@ -191,9 +191,6 @@
         "setNavRouting": {
           "type": "string"
         },
-        "setAppStateActive": {
-          "const": true
-        },
         "setPushState": {
           "type": "string"
         },

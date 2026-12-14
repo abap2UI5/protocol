@@ -78,7 +78,7 @@ export class ProtocolClient {
   /**
    * App start: no ID, ?app_start=<app> in SEARCH - and, when the page's hash
    * names what to restore, that hash in HASH and the frontend's parse of it
-   * in ROUTE (core/Router.js startRoute): { APP, DRAFT? } or { APP_STATE }.
+   * in ROUTE (core/Router.js startRoute): { APP, DRAFT? }.
    */
   start(app, { hash, search, route, label } = {}) {
     const s = search !== undefined ? search : (app ? `?app_start=${app}` : "");

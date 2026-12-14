@@ -42,7 +42,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:6188",
+              "ORIGIN": "http://127.0.0.1:6723",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_BIND"
             }
@@ -54,13 +54,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"450-hHEa3W3ORm85XBdB/zYzt/D4lTM\"",
+          "etag": "W/\"450-UUTb0Pdxa2pma52TxyfTBcQmF3c\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "7BF1CFA7613B4526969246F89DAC2C07",
+            "ID": "3337A8B18AC842A1AFBAB29FA08AB59F",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -130,9 +130,9 @@
               }
             },
             "S_FRONT": {
-              "ID": "7BF1CFA7613B4526969246F89DAC2C07",
+              "ID": "3337A8B18AC842A1AFBAB29FA08AB59F",
               "EVENT": "CHECK",
-              "MS_CLIENT_PREV": 40
+              "MS_CLIENT_PREV": 24
             }
           }
         }
@@ -142,13 +142,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"160-x6znP2xxQsAo/rGtmaBNPmvV6kY\"",
+          "etag": "W/\"160-JdfqB8QbM7FtVOOKNQe56f4YtxA\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "A42000544AA743E481AFE0FE04BC3A35",
+            "ID": "EE3035FCAA064C7E8358FD6067664426",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -192,9 +192,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "A42000544AA743E481AFE0FE04BC3A35",
+              "ID": "EE3035FCAA064C7E8358FD6067664426",
               "EVENT": "ADD_ROW",
-              "MS_CLIENT_PREV": 39
+              "MS_CLIENT_PREV": 34
             }
           }
         }
@@ -204,13 +204,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"18a-9jREwp9kVrXHKBBjfhpTpQm7bLU\"",
+          "etag": "W/\"18a-00jua8WzI1z10PyBeh+6wSaa0MY\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "0B226D6A0AAF45B7BFB116276CBA7471",
+            "ID": "0451E6E1229F43ED8218E185CDDEE43B",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -288,7 +288,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:6188",
+              "ORIGIN": "http://127.0.0.1:6723",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ECHO"
             }
@@ -300,13 +300,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"2f3-cJMGz9jhqMcO2j0ADjCWhYP5Qfs\"",
+          "etag": "W/\"2f3-1C3X2z5vIg+nngP7QkutzB9JowY\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "5B80B1C9CBB24BAA8020E50874AB96E1",
+            "ID": "CFCA5FC3CB304693A1D198BCB9DD44F9",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -339,9 +339,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "5B80B1C9CBB24BAA8020E50874AB96E1",
+              "ID": "CFCA5FC3CB304693A1D198BCB9DD44F9",
               "EVENT": "ECHO",
-              "MS_CLIENT_PREV": 38,
+              "MS_CLIENT_PREV": 18,
               "T_EVENT_ARG": [
                 "alpha",
                 2,
@@ -359,13 +359,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"ab-iPcw99ud+SWSihy2a/iBLOjT+1c\"",
+          "etag": "W/\"ab-uKbl80H6TBv541YMBGCXtQaCLbQ\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "244BE7D591824E29A03FFEAE8C9E4B9B",
+            "ID": "A6EF1BC6022145F18BFC0120FF7FD6FA",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -387,9 +387,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "244BE7D591824E29A03FFEAE8C9E4B9B",
+              "ID": "A6EF1BC6022145F18BFC0120FF7FD6FA",
               "EVENT": "NOOP",
-              "MS_CLIENT_PREV": 40
+              "MS_CLIENT_PREV": 18
             }
           }
         }
@@ -399,20 +399,20 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"5d-E7Xq0VI3KPK3vl7oR4eCsd3Ujbs\"",
+          "etag": "W/\"5d-YI87kuI4Z0LN5rQqsD7JoZN5Dz8\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "9E4E5223458A4782B3C04B01F156C588",
+            "ID": "373C3B137D4A4E40B9C57A1DC4329230",
             "PROTOCOL": 3
           }
         }
       }
     },
     {
-      "label": "ECHO: restore via the app-state hash",
+      "label": "ECHO: restore via the route of its draft (an app-state link)",
       "request": {
         "method": "POST",
         "headers": {
@@ -422,9 +422,10 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "HASH": "#/z2ui5-xapp-state=244BE7D591824E29A03FFEAE8C9E4B9B",
+              "HASH": "#/app/Z2UI5_CL_CONF_ECHO/A6EF1BC6022145F18BFC0120FF7FD6FA",
               "ROUTE": {
-                "APP_STATE": "244BE7D591824E29A03FFEAE8C9E4B9B"
+                "APP": "Z2UI5_CL_CONF_ECHO",
+                "DRAFT": "A6EF1BC6022145F18BFC0120FF7FD6FA"
               },
               "CONFIG": {
                 "S_UI5": {
@@ -455,8 +456,8 @@
                   }
                 }
               },
-              "MS_CLIENT_PREV": 29,
-              "ORIGIN": "http://127.0.0.1:6188",
+              "MS_CLIENT_PREV": 20,
+              "ORIGIN": "http://127.0.0.1:6723",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ECHO"
             }
@@ -468,16 +469,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"32f-jtEwz/VC7VZYZQjBuWhIcYBYh0o\"",
+          "etag": "W/\"30e-W8H88IP5dhMp4BPqtUFKHvtk988\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "FFD6F21BFDF54BAA94D38EB12D8D2947",
-            "NAV": {
-              "setAppStateActive": true
-            },
+            "ID": "C8C9832D1C66429D934166C0D8A2D8F5",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -539,7 +537,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:6188",
+              "ORIGIN": "http://127.0.0.1:6723",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ROUTE"
             }
@@ -551,13 +549,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"1d5-/iKOl0XhMYfFIbS8tnXq7nAU1Ks\"",
+          "etag": "W/\"1d5-i0byh100T9Nidsuc7qretxB5jQQ\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "60FEE9DE12224270A03DE2F529BAFFC5",
+            "ID": "249D1453DB3A49F891970A61CB65921F",
             "NAV": {
               "setNavRouting": "KEEP"
             },
@@ -591,9 +589,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "60FEE9DE12224270A03DE2F529BAFFC5",
+              "ID": "249D1453DB3A49F891970A61CB65921F",
               "EVENT": "COUNT",
-              "MS_CLIENT_PREV": 21
+              "MS_CLIENT_PREV": 13
             }
           }
         }
@@ -603,13 +601,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"72-oUyXtbQN4NzptCnr3IQknFprBec\"",
+          "etag": "W/\"72-xu+6GU8G0/dJrxoIEK+x/9NIhPM\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "759CE82220F2471EA75DDC8573834B46",
+            "ID": "9160323D85BC42569D8FC0977D7F3AC6",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -629,9 +627,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "759CE82220F2471EA75DDC8573834B46",
+              "ID": "9160323D85BC42569D8FC0977D7F3AC6",
               "EVENT": "CALL",
-              "MS_CLIENT_PREV": 46
+              "MS_CLIENT_PREV": 18
             }
           }
         }
@@ -641,17 +639,17 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"29f-4Bevc9BJSM8Q2JOe2AF5u+qAnBQ\"",
+          "etag": "W/\"29f-9GtPpybks0c1ER0dVl1ixbKk5ww\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_NAV_TGT",
-            "ID": "97B35C64FB3C42CE95D135945AC01008",
+            "ID": "FBE664ABCFE54A8CA7752FBCFDF4CC07",
             "NAV": {
               "checkNavAppCall": true,
               "navAppCallPrevApp": "Z2UI5_CL_CONF_ROUTE",
-              "navAppCallPrevId": "6B1C8332DA28445089240CCEA11968C7",
+              "navAppCallPrevId": "187DE32A198F42759A3EA71BD76EE1D5",
               "setNavRouting": "KEEP"
             },
             "PROTOCOL": 3,
@@ -685,10 +683,10 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "HASH": "#/app/Z2UI5_CL_CONF_ROUTE/759CE82220F2471EA75DDC8573834B46",
+              "HASH": "#/app/Z2UI5_CL_CONF_ROUTE/9160323D85BC42569D8FC0977D7F3AC6",
               "ROUTE": {
                 "APP": "Z2UI5_CL_CONF_ROUTE",
-                "DRAFT": "759CE82220F2471EA75DDC8573834B46"
+                "DRAFT": "9160323D85BC42569D8FC0977D7F3AC6"
               },
               "CONFIG": {
                 "S_UI5": {
@@ -719,8 +717,8 @@
                   }
                 }
               },
-              "MS_CLIENT_PREV": 41,
-              "ORIGIN": "http://127.0.0.1:6188",
+              "MS_CLIENT_PREV": 29,
+              "ORIGIN": "http://127.0.0.1:6723",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ROUTE"
             }
@@ -732,13 +730,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"1d5-6kz1pXJlbLL9fybRGU+oh9LMKgQ\"",
+          "etag": "W/\"1d5-Xhb/7mXBPgc/PHtgXx1saIiQcrE\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "53A964AC56C146E6878455F0362D7E29",
+            "ID": "753F6EFABAE6476BBEB9E0EC07A5E2FB",
             "NAV": {
               "setNavRouting": "KEEP"
             },
@@ -801,7 +799,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:6188",
+              "ORIGIN": "http://127.0.0.1:6723",
               "PATHNAME": "/rest/root/z2ui5",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_SLOTS"
             }
@@ -813,13 +811,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"24f-63q6gUoJGN4Dv1ENn5A+lqiDO/c\"",
+          "etag": "W/\"24f-j4CZ7CM/f9ICMLQpuT+DtNNyEK0\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "2ABFBE02A9A34B8D91C1EB51795AD2EE",
+            "ID": "7F38390F1B3B40EB9DAC749580890B0E",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -847,9 +845,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "2ABFBE02A9A34B8D91C1EB51795AD2EE",
+              "ID": "7F38390F1B3B40EB9DAC749580890B0E",
               "EVENT": "POPUP_OPEN",
-              "MS_CLIENT_PREV": 26
+              "MS_CLIENT_PREV": 14
             }
           }
         }
@@ -859,13 +857,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"1fb-T1iFnOr0q0X73dmgQo34lG6j3NM\"",
+          "etag": "W/\"1fb-2m0PsyRDp7ipxsoebrxU1Qn8vRA\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "2152F22A073E4744937E7BD04150B54B",
+            "ID": "30BA20D0E4C94F2A94FDC36C34C1ECCF",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPUP": {
@@ -890,9 +888,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "2152F22A073E4744937E7BD04150B54B",
+              "ID": "30BA20D0E4C94F2A94FDC36C34C1ECCF",
               "EVENT": "POPOVER_OPEN",
-              "MS_CLIENT_PREV": 20
+              "MS_CLIENT_PREV": 15
             }
           }
         }
@@ -902,13 +900,13 @@
         "headers": {
           "cache-control": "no-cache, no-store, must-revalidate",
           "content-type": "application/json; charset=UTF-8",
-          "etag": "W/\"180-FhtZLmPkbGf+hT4sIE185Mu3Tqk\"",
+          "etag": "W/\"180-8cVF+kjqqtG2s5uuRtfA3yh/84k\"",
           "x-content-type-options": "nosniff"
         },
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "FEED08657962476AAC0DF26D49766153",
+            "ID": "8ECEDC8FD0F842E1A8BD257BD2A19263",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPOVER": {

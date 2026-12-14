@@ -82,7 +82,7 @@
       "additionalProperties": false
     },
     "route": {
-      "description": "What the hash of the page asks an app start to restore, parsed by the frontend (spec/request.md#route): the class of a route #/app/<CLASS>, with the draft of #/app/<CLASS>/<DRAFT>, or the draft of an app-state link #/z2ui5-xapp-state=<DRAFT>. Only on a request without ID; absent when the hash names neither.",
+      "description": "What the hash of the page asks an app start to restore, parsed by the frontend (spec/request.md#route): the class of a route #/app/<CLASS>, with the draft of #/app/<CLASS>/<DRAFT> - the link of app_state_get_href( ) is such a route. Only on a request without ID; absent when the hash is no route. The former app-state link #/z2ui5-xapp-state=<DRAFT> and its key APP_STATE are gone since revision 0.12.",
       "type": "object",
       "minProperties": 1,
       "properties": {
@@ -93,11 +93,6 @@
         },
         "DRAFT": {
           "description": "The draft a route names behind its class.",
-          "type": "string",
-          "minLength": 1
-        },
-        "APP_STATE": {
-          "description": "The draft an app-state link names.",
           "type": "string",
           "minLength": 1
         }

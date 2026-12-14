@@ -42,7 +42,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:45571",
+              "ORIGIN": "http://127.0.0.1:36737",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_BIND"
             }
@@ -59,7 +59,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "4CD5E1197214426E8F9452201A350FBA",
+            "ID": "16289AEDF3ED4741BA3F543B4B7F5F90",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -129,9 +129,9 @@
               }
             },
             "S_FRONT": {
-              "ID": "4CD5E1197214426E8F9452201A350FBA",
+              "ID": "16289AEDF3ED4741BA3F543B4B7F5F90",
               "EVENT": "CHECK",
-              "MS_CLIENT_PREV": 70
+              "MS_CLIENT_PREV": 13
             }
           }
         }
@@ -146,7 +146,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "6A9EC2DB75F542C4BAA494B2AB1ABCFD",
+            "ID": "28735C2BFACF49FA8F759D67DED713C4",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -190,9 +190,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "6A9EC2DB75F542C4BAA494B2AB1ABCFD",
+              "ID": "28735C2BFACF49FA8F759D67DED713C4",
               "EVENT": "ADD_ROW",
-              "MS_CLIENT_PREV": 15
+              "MS_CLIENT_PREV": 12
             }
           }
         }
@@ -207,7 +207,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_BIND",
-            "ID": "D7A8A6EAA5314F81A7099E016E653CC1",
+            "ID": "DF48519C90C543D998065D8568E282A2",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -285,7 +285,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:45571",
+              "ORIGIN": "http://127.0.0.1:36737",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ECHO"
             }
@@ -302,7 +302,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "9B7D7A540A544AB58285E0F9A5F6F911",
+            "ID": "2F8CE03F659448C5AB459A0162DF15C2",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -335,9 +335,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "9B7D7A540A544AB58285E0F9A5F6F911",
+              "ID": "2F8CE03F659448C5AB459A0162DF15C2",
               "EVENT": "ECHO",
-              "MS_CLIENT_PREV": 41,
+              "MS_CLIENT_PREV": 15,
               "T_EVENT_ARG": [
                 "alpha",
                 2,
@@ -360,7 +360,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "08B93E46341E42F881C38445D3682F38",
+            "ID": "C390D1DFB28341459AB07F8BBAB39ED8",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -382,9 +382,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "08B93E46341E42F881C38445D3682F38",
+              "ID": "C390D1DFB28341459AB07F8BBAB39ED8",
               "EVENT": "NOOP",
-              "MS_CLIENT_PREV": 17
+              "MS_CLIENT_PREV": 7
             }
           }
         }
@@ -399,14 +399,14 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "741335CB789141AA976CF35429F173FA",
+            "ID": "CABB35F431B04A08967F39F1EDCF5C57",
             "PROTOCOL": 3
           }
         }
       }
     },
     {
-      "label": "ECHO: restore via the app-state hash",
+      "label": "ECHO: restore via the route of its draft (an app-state link)",
       "request": {
         "method": "POST",
         "headers": {
@@ -416,9 +416,10 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "HASH": "#/z2ui5-xapp-state=08B93E46341E42F881C38445D3682F38",
+              "HASH": "#/app/Z2UI5_CL_CONF_ECHO/C390D1DFB28341459AB07F8BBAB39ED8",
               "ROUTE": {
-                "APP_STATE": "08B93E46341E42F881C38445D3682F38"
+                "APP": "Z2UI5_CL_CONF_ECHO",
+                "DRAFT": "C390D1DFB28341459AB07F8BBAB39ED8"
               },
               "CONFIG": {
                 "S_UI5": {
@@ -449,8 +450,8 @@
                   }
                 }
               },
-              "MS_CLIENT_PREV": 19,
-              "ORIGIN": "http://127.0.0.1:45571",
+              "MS_CLIENT_PREV": 6,
+              "ORIGIN": "http://127.0.0.1:36737",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ECHO"
             }
@@ -467,10 +468,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ECHO",
-            "ID": "C1E74343777F4EA8A3421E734A745A7B",
-            "NAV": {
-              "setAppStateActive": true
-            },
+            "ID": "3E12958D72894C0986DC3D998C4DD25A",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -532,7 +530,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:45571",
+              "ORIGIN": "http://127.0.0.1:36737",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ROUTE"
             }
@@ -549,7 +547,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "E85379B59CA54D3E8649DAD3665BE9EE",
+            "ID": "EA8811E02E7F467EA29B1E6BFD76673F",
             "NAV": {
               "setNavRouting": "KEEP"
             },
@@ -583,9 +581,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "E85379B59CA54D3E8649DAD3665BE9EE",
+              "ID": "EA8811E02E7F467EA29B1E6BFD76673F",
               "EVENT": "COUNT",
-              "MS_CLIENT_PREV": 19
+              "MS_CLIENT_PREV": 10
             }
           }
         }
@@ -600,7 +598,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "435B98F76C7F4493B8469B4FFF2B12C2",
+            "ID": "D928FF3393234A4199DD2EC9096A7CC3",
             "PROTOCOL": 3
           },
           "MODEL": {
@@ -620,9 +618,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "435B98F76C7F4493B8469B4FFF2B12C2",
+              "ID": "D928FF3393234A4199DD2EC9096A7CC3",
               "EVENT": "CALL",
-              "MS_CLIENT_PREV": 15
+              "MS_CLIENT_PREV": 7
             }
           }
         }
@@ -637,11 +635,11 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_NAV_TGT",
-            "ID": "3FC819C021F5485FA4A73083F76872DB",
+            "ID": "295C5A2FEFD743349A4EEE01E699925D",
             "NAV": {
               "checkNavAppCall": true,
               "navAppCallPrevApp": "Z2UI5_CL_CONF_ROUTE",
-              "navAppCallPrevId": "ACF12F4FAF7E4B4DBDDCAA9771AD87E6",
+              "navAppCallPrevId": "0DC12905639C45B39F3D90FB167E641F",
               "setNavRouting": "KEEP"
             },
             "PROTOCOL": 3,
@@ -675,10 +673,10 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "HASH": "#/app/Z2UI5_CL_CONF_ROUTE/435B98F76C7F4493B8469B4FFF2B12C2",
+              "HASH": "#/app/Z2UI5_CL_CONF_ROUTE/D928FF3393234A4199DD2EC9096A7CC3",
               "ROUTE": {
                 "APP": "Z2UI5_CL_CONF_ROUTE",
-                "DRAFT": "435B98F76C7F4493B8469B4FFF2B12C2"
+                "DRAFT": "D928FF3393234A4199DD2EC9096A7CC3"
               },
               "CONFIG": {
                 "S_UI5": {
@@ -709,8 +707,8 @@
                   }
                 }
               },
-              "MS_CLIENT_PREV": 20,
-              "ORIGIN": "http://127.0.0.1:45571",
+              "MS_CLIENT_PREV": 14,
+              "ORIGIN": "http://127.0.0.1:36737",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_ROUTE"
             }
@@ -727,7 +725,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_ROUTE",
-            "ID": "2D74E0DE049E41148CD51CC88DD75FCD",
+            "ID": "4C8FE16619C0462EB0A6F451943CB667",
             "NAV": {
               "setNavRouting": "KEEP"
             },
@@ -790,7 +788,7 @@
                   }
                 }
               },
-              "ORIGIN": "http://127.0.0.1:45571",
+              "ORIGIN": "http://127.0.0.1:36737",
               "PATHNAME": "/",
               "SEARCH": "?app_start=Z2UI5_CL_CONF_SLOTS"
             }
@@ -807,7 +805,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "C7D6AE2FB7564EB68E51EC5F85DA3DDD",
+            "ID": "FC3E5B26486A4579AFBD38AE2AA79D52",
             "PROTOCOL": 3,
             "VIEWS": {
               "MAIN": {
@@ -835,9 +833,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "C7D6AE2FB7564EB68E51EC5F85DA3DDD",
+              "ID": "FC3E5B26486A4579AFBD38AE2AA79D52",
               "EVENT": "POPUP_OPEN",
-              "MS_CLIENT_PREV": 25
+              "MS_CLIENT_PREV": 14
             }
           }
         }
@@ -852,7 +850,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "425E3371408E4EA4AC01E6057467C2AC",
+            "ID": "FCB0040CCDDB4DE8A69BA0C1545B535B",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPUP": {
@@ -877,9 +875,9 @@
         "body": {
           "value": {
             "S_FRONT": {
-              "ID": "425E3371408E4EA4AC01E6057467C2AC",
+              "ID": "FCB0040CCDDB4DE8A69BA0C1545B535B",
               "EVENT": "POPOVER_OPEN",
-              "MS_CLIENT_PREV": 13
+              "MS_CLIENT_PREV": 7
             }
           }
         }
@@ -894,7 +892,7 @@
         "body": {
           "S_FRONT": {
             "APP": "Z2UI5_CL_CONF_SLOTS",
-            "ID": "B1464C0C77DD4A5FB9EABABCC25E5DEF",
+            "ID": "82B861E32A514F2CBD205B043854BE4A",
             "PROTOCOL": 3,
             "VIEWS": {
               "POPOVER": {

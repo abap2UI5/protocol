@@ -209,7 +209,7 @@ between roundtrips. The switch travels outside the body ([TY] `ty_s_next-s_state
 - While a session is stateful the backend answers it from the app instance
   it kept and **ignores the draft id** of the request ([ACT]
   `factory_by_frontend`, [HTTP] `_http_post` `so_sticky_handler`); a draft is
-  saved only when a route or an app-state link needs one ([H]
+  saved only when a route (an app-state link among them) needs one ([H]
   `main_end_save`).
 - Backends without stateful sessions MAY refuse the switch: the Node
   runtime keeps one process and has no work-process model, cap2UI5 throws

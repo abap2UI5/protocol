@@ -105,33 +105,35 @@ frontend** ([RT] `startRoute`). The hash has a structure - the launchpad's
 part in front of the app's, stacked leading slashes of older URLs, a
 namespaced class that carries the separator in its name
 ([navigation.md](navigation.md#routes)) - and the frontend, which writes
-it, is the one side that reads it. The backend takes three values as they
+it, is the one side that reads it. The backend takes two values as they
 are:
 
 | Hash (its app part) | `ROUTE` |
 |---|---|
 | `#/app/<CLASS>` | `{ "APP": "<CLASS>" }` |
 | `#/app/<CLASS>/<DRAFT>` | `{ "APP": "<CLASS>", "DRAFT": "<DRAFT>" }` |
-| `#/z2ui5-xapp-state=<DRAFT>` | `{ "APP_STATE": "<DRAFT>" }` |
-| anything else - no hash, an app-owned hash, a bare launchpad intent | no `ROUTE` |
+| anything else - no hash, an app-owned hash, a bare launchpad intent, the former app-state link `#/z2ui5-xapp-state=<DRAFT>` | no `ROUTE` |
 
 Rules for the frontend:
 
 - A frontend that owns the page's URL MUST send `ROUTE` with a request
-  without `ID` whenever the hash is a route or an app-state link, and
+  without `ID` whenever the hash is a route, and
   MUST NOT send it otherwise - not with a request that carries an `ID`,
   and not on a host's page, whose hash is the host's ([SRV] `roundtrip`,
   [RT] `init`: `startRoute` is wired only when the component owns the
   page). The UI5 frontend sends such a request on the page load and on
   every Back/Forward restore of a route ([SRV] `restoreFromRoute`).
 - Inside a launchpad hash only the app part is read
-  ([navigation.md](navigation.md#launchpad-hashes)); the id of an
-  app-state link is found among the `&`-separated parts of the app hash,
-  behind a `?` when there is one ([RT] `appStateOf`).
+  ([navigation.md](navigation.md#launchpad-hashes)).
+- The link of an app state is a route
+  ([navigation.md](navigation.md#the-app-state)). Up to revision 0.11 the
+  table had a third row, the former app-state link
+  `#/z2ui5-xapp-state=<DRAFT>` as `{ "APP_STATE": "<DRAFT>" }`; revision
+  0.12 removes it - abap2UI5 after 1.152.0 neither sends nor reads it
+  ([RT] `startRoute`, [H] `request_json_to_abap`).
 - `DRAFT` never travels without `APP` ([RT] `startRoute`).
 - A frontend without a URL sends no `ROUTE`; it names its app in `SEARCH`.
-- *Frontend checks:* `router.start-route`, `router.start-app-state`,
-  `router.no-route-on-events`.
+- *Frontend checks:* `router.start-route`, `router.no-route-on-events`.
 
 Rules for the backend ([H] `request_parse_body`, `request_json_to_abap`):
 
@@ -140,7 +142,7 @@ Rules for the backend ([H] `request_parse_body`, `request_json_to_abap`):
   NOT resolve it from `HASH`: a request whose `HASH` reads like a route
   and that carries no `ROUTE` starts what `SEARCH` names. `HASH` is for
   the app. *Checked by:* `route.hash-not-read`.
-- It reads `APP`, `DRAFT` and `APP_STATE` trimmed and in upper case ([H]
+- It reads `APP` and `DRAFT` trimmed and in upper case ([H]
   `request_json_to_abap`), and ignores `ROUTE` on a request with an `ID`
   (such a request continues its draft, [H] `request_json_to_abap`).
 

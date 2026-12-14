@@ -167,8 +167,8 @@ it could not render.
   `INVISIBLE_MESSAGE` (the status line); the rest is a logged no-op.
 - **Routing.** The session keeps the hash a browser would show and its
   history, synchronised once per response like the UI5 router (KEEP /
-  FRESH routes, the caller's entry repointed on a `nav_app_call`, the
-  app-state hash); every request carries it as `HASH`, and one that names
+  FRESH routes - the app state is a KEEP route -, the caller's entry
+  repointed on a `nav_app_call`); every request carries it as `HASH`, and one that names
   no draft carries what it asks to restore parsed, as `ROUTE`; Back
   restores the route it lands on with such an app-start-shaped request; a
   hash of the app's own is written only for an app that owns the hash
