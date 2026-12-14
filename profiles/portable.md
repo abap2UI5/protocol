@@ -357,7 +357,8 @@ among them is folded by the backend into the one `NAV` section
 [../spec/navigation.md](../spec/navigation.md#the-nav-section), [CL]
 `follow_up_action`, [FE] `check_on_event`): a renderer never receives
 `SET_PUSH_STATE`, `HASH_REPLACE`, `HASH_ATTACH_CHANGED`, `SET_NAV_ROUTING`
-or `SET_APP_STATE_ACTIVE` - it receives `NAV` with its options, and
+or `SET_APP_STATE_ACTIVE` (the routing mode `KEEP` since revision 0.12) -
+it receives `NAV` with its options, and
 `HASH_BACK` as a follow-up action. `portable-v1.json` says both:
 `actions.api` (what an app may call; `frontendActions.allowed` is the same
 list, kept for readers of revision 0.2) and `actions.wire` (what a renderer
@@ -387,7 +388,7 @@ implements):
 | `HASH_BACK` | `HASH_BACK` (`ACTIONS`, `.eF`) |
 | `HASH_ATTACH_CHANGED` | the `NAV` option `setHashEvent` - never `HASH_ATTACH_CHANGED` itself |
 | `SET_NAV_ROUTING` | the `NAV` option `setNavRouting` - never `SET_NAV_ROUTING` itself |
-| `SET_APP_STATE_ACTIVE` | the `NAV` option `setAppStateActive` - never `SET_APP_STATE_ACTIVE` itself |
+| `SET_APP_STATE_ACTIVE` | the `NAV` option `setNavRouting` - never `SET_APP_STATE_ACTIVE` itself |
 | `SET_SIZE_LIMIT` | `SET_SIZE_LIMIT` (`ACTIONS`, `.eF`) |
 | (`MESSAGE_TOAST`) | `MESSAGE_TOAST` show (`ACTIONS` or `.eF`, directly or as a `CONTROL_GLOBAL` target) |
 | (`MESSAGE_BOX`) | `MESSAGE_BOX` show / alert / confirm / information / warning / error / success (`ACTIONS` or `.eF`, directly or as a `CONTROL_GLOBAL` target) |
@@ -396,7 +397,7 @@ implements):
 | (`THEMING`) | `THEMING` setTheme (`ACTIONS` or `.eF`, directly or as a `CONTROL_GLOBAL` target) |
 | (`VIEW_SLOTS`) | `VIEW_SLOTS` destroy (`ACTIONS` or `.eF`, directly or as a `CONTROL_GLOBAL` target) |
 
-The sections of `S_FRONT`: `VIEWS` entries that display / destroy a slot; the `NAV` options: `setNavRouting`, `checkNavAppCall`, `navAppCallPrevApp`, `navAppCallPrevId`, `setPushState`, `setHashReplace`, `setHashEvent`, `setAppStateActive`. MAY be a no-op where the platform has no counterpart: `NAV`, `HASH_BACK`, `SET_SIZE_LIMIT`.
+The sections of `S_FRONT`: `VIEWS` entries that display / destroy a slot; the `NAV` options: `setNavRouting`, `checkNavAppCall`, `navAppCallPrevApp`, `navAppCallPrevId`, `setPushState`, `setHashReplace`, `setHashEvent`. MAY be a no-op where the platform has no counterpart: `NAV`, `HASH_BACK`, `SET_SIZE_LIMIT`.
 
 <!-- portable:actions:end -->
 

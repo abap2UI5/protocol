@@ -205,9 +205,7 @@ check requires.
 | `router.keep` | MUST | core | url | Under KEEP routing the hash is #/app/<APP>/<ID> of the last response | [navigation.md#the-nav-section](../../spec/navigation.md#the-nav-section) |
 | `router.hash-sent` | SHOULD | core | url | Requests carry the non-empty hash as HASH | [navigation.md#routes](../../spec/navigation.md#routes) |
 | `router.back-restores` | MUST | core | url | Browser Back after a routed nav_app_call sends an app-start-shaped request with the caller's route | [navigation.md#routes](../../spec/navigation.md#routes) |
-| `router.app-state` | MUST | core | url | setAppStateActive writes #/z2ui5-xapp-state=<ID>; a response without it clears it | [navigation.md#the-app-state-hash](../../spec/navigation.md#the-app-state-hash) |
 | `router.start-route` | MUST | core | url | An app start carries what the hash names parsed, as ROUTE { APP, DRAFT } - inside a launchpad hash the app part only | [request.md#route](../../spec/request.md#route) |
-| `router.start-app-state` | MUST | core | url | An app start on an app-state link carries its draft as ROUTE { APP_STATE } | [request.md#route](../../spec/request.md#route) |
 | `router.no-route-on-events` | MUST | core | url | ROUTE travels with a request that names no draft only - never with an event | [request.md#route](../../spec/request.md#route) |
 | `router.hash-write-owner` | MUST | core | url | setPushState is written to the URL only for an app that owns the hash - a listener registered (setHashEvent), routing off | [navigation.md#the-app-owned-hash](../../spec/navigation.md#the-app-owned-hash) |
 | `error.shown` | MUST | core | - | A 500 answer is shown to the user (the backend's real error body) | [errors.md#what-a-frontend-does-with-it](../../spec/errors.md#what-a-frontend-does-with-it) |

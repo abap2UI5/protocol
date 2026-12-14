@@ -21,9 +21,11 @@ async function declare(t) {
   t.deepEqual(actions(set), [DECLARED], "S_FRONT.ACTIONS of the declaration (the repeating START_TIMER)");
   return set;
 }
-/** An app-state link of draft `id` of ACTIONS: a request without a draft id. */
-const restore = async (t, id, label) => t.roundtrip(await t.client.start(t.apps.ACTIONS, {
-  hash: `#/z2ui5-xapp-state=${id}`, route: { APP_STATE: id }, label,
+/** A route restore of draft `id` of ACTIONS - what a reload, a bookmark,
+ *  Back/Forward and the link of app_state_get_href( ) send: a request
+ *  without a draft id whose ROUTE names the class and the draft. */
+const restore = async (t, id, label) => t.roundtrip(await t.client.start("", {
+  search: "", hash: `#/app/${t.apps.ACTIONS}/${id}`, route: { APP: t.apps.ACTIONS, DRAFT: id }, label,
 }), label);
 /** Every START_TIMER of `r` is the declared timer (spec/actions.md#the-timer, the same timer again). */
 const onlyDeclared = (t, r, what) => t.ok(starts(r).every((a) => JSON.stringify(a) === JSON.stringify(DECLARED)), `${what}: a START_TIMER other than the declared timer: ${JSON.stringify(actions(r))}`);
@@ -101,13 +103,13 @@ export default [
   },
   {
     id: "action.timer-declared-restore",
-    title: "A declared timer goes out again in the response to a request without a draft id - an app-state link of the app's draft",
+    title: "A declared timer goes out again in the response to a request without a draft id - a route restore of the app's draft",
     level: "MAY",
     profile: "core",
     spec: `${A}#a-timer-the-backend-keeps`,
     async run(t) {
       const set = await declare(t);
-      const r = await restore(t, set.json.S_FRONT.ID, "app-state restore of the declaring draft");
+      const r = await restore(t, set.json.S_FRONT.ID, "route restore of the declaring draft");
       t.equal(r.json.S_FRONT.APP, t.apps.ACTIONS, "S_FRONT.APP of the restored draft");
       t.ok(displayOf(r, "MAIN"), "the restored app displays MAIN");
       if (!starts(r).length) t.skip("the backend does not send the declared timer again on a request without a draft id - a MAY");
@@ -161,7 +163,7 @@ export default [
       const unset = await t.event(await declare(t), "TIMER_UNSET");
       if (!stops(unset).length) t.skip("the backend sends no STOP_TIMER when the app ends its declared timer - a MAY");
       t.deepEqual(actions(unset), [["STOP_TIMER"]], "S_FRONT.ACTIONS of timer_stop( )");
-      const r = await restore(t, unset.json.S_FRONT.ID, "app-state restore after timer_stop( )");
+      const r = await restore(t, unset.json.S_FRONT.ID, "route restore after timer_stop( )");
       t.ok(displayOf(r, "MAIN"), "the restored app displays MAIN");
       t.deepEqual(starts(r), [], "START_TIMER in the restore of an app that ended its timer");
     },

@@ -119,7 +119,7 @@ async function recordUi5Frontend(backend, dir) {
   await step("ECHO: page load", () => f.start());
   const echoed = await step("ECHO: ECHO with arguments", () => f.fire("ECHO", ["alpha", 2, true, { k: "v" }]));
   await step("ECHO: NOOP", () => f.fire("NOOP"));
-  await step("ECHO: restore via the app-state hash", () => f.restore(`#/z2ui5-xapp-state=${echoed.ID}`));
+  await step("ECHO: restore via the route of its draft (an app-state link)", () => f.restore(`#/app/Z2UI5_CL_CONF_ECHO/${echoed.ID}`));
 
   f = session("?app_start=Z2UI5_CL_CONF_ROUTE");
   await step("ROUTE: page load", () => f.start());

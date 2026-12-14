@@ -13,7 +13,7 @@ import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import {
-  printResponses, createSession, createTerminalApp, runTui, CONTROLS, colorWanted, strWidth, truncate, wrap, clean, keyName, parseRoute, fitColumns,
+  printResponses, createSession, createTerminalApp, runTui, CONTROLS, colorWanted, strWidth, truncate, wrap, clean, keyName, parseRoute, startRoute, fitColumns,
 } from "../renderers/terminal/index.mjs";
 import { TOLERATED } from "../renderers/common/view.mjs";
 import { truncateLine, lineText, lineAnsi } from "../renderers/terminal/text.mjs";
@@ -545,6 +545,9 @@ test("tty: readline keypresses map onto the app's key names; routes parse", () =
   assert.deepEqual(parseRoute("#//app//NS/CL_X/ABC"), { app: "/NS/CL_X", draft: "ABC" });
   assert.deepEqual(parseRoute("#/app/Z2UI5_CL_X"), { app: "Z2UI5_CL_X", draft: "" });
   assert.equal(parseRoute("#/z2ui5-xapp-state=ABC"), null);
+  // the former app-state link is no route and names nothing to restore
+  assert.deepEqual(startRoute("#/app/Z2UI5_CL_X/ABC"), { APP: "Z2UI5_CL_X", DRAFT: "ABC" });
+  assert.equal(startRoute("#/z2ui5-xapp-state=ABC"), null);
 });
 
 test("tty: runTui draws frames on an alternate screen, takes keys, restores the terminal and ends the session", async () => {

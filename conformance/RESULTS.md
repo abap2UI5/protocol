@@ -1,12 +1,14 @@
 # Results
 
-**Protocol 3** (spec revision 0.11, 2026-12-02), released with abap2UI5
-1.151.0. Backend suite, profile `ui5` (90 checks: 82 core, 8 UI5-profile;
-69 MUST, 16 SHOULD, 5 MAY), run 2026-12-02 with `npm run record`
+**Protocol 3** (spec revision 0.12, 2026-12-14), released with abap2UI5
+1.151.0. Backend suite, profile `ui5` (89 checks: 81 core, 8 UI5-profile;
+69 MUST, 15 SHOULD, 5 MAY), run 2026-12-14 with `npm run record`
 against the released
 `@abap2ui5/node-runtime` 1.151.0 and `@cap2ui5/cds-plugin` 0.8.0. The
 traffic of this run is recorded in [`../traffic/`](../traffic/) - against
-what, [below](#what-the-traffic-is-recorded-against). Revision 0.11
+what, [below](#what-the-traffic-is-recorded-against). Revision 0.12 makes
+the app state KEEP routing and removes its former format:
+[the app state as KEEP routing](#the-app-state-as-keep-routing). Revision 0.11
 removed the windowed tables, their nine backend checks and their app:
 [the windowed tables removed](#the-windowed-tables-removed). What came
 after the release: [the timer the backend keeps, measured](#the-timer-the-backend-keeps-measured)
@@ -25,8 +27,8 @@ that the tables here replace.
 
 | Backend | Version | Apps | Pass | Fail | Warn | Skip | Verdict |
 |---|---|---|---:|---:|---:|---:|---|
-| `node-runtime` | `@abap2ui5/node-runtime` 1.151.0 (released, `package.json`, CI) - **the recorded traffic** | the ABAP apps, transpiled together with the framework by the package's `abap2ui5-transpile` (`@abaplint/transpiler-cli` 2.14.35, the version the package names, `package.json`) | 90 | 0 | 0 | 0 | conformant (ui5); every MAY of the timer the backend keeps done |
-| `cap2ui5` | `@cap2ui5/cds-plugin` 0.8.0 on `@abap2ui5/node-runtime` 1.151.0 (the version the plugin pins), `@sap/cds` 10 - **the recorded traffic** | the JavaScript apps | 89 | 0 | 1 | 0 | conformant (ui5); every MAY of the timer the backend keeps done; `error.details` (SHOULD) warns, by design ([below](#differences-between-the-two-backends)) |
+| `node-runtime` | `@abap2ui5/node-runtime` 1.151.0 (released, `package.json`, CI) - **the recorded traffic** | the ABAP apps, transpiled together with the framework by the package's `abap2ui5-transpile` (`@abaplint/transpiler-cli` 2.14.35, the version the package names, `package.json`) | 89 | 0 | 0 | 0 | conformant (ui5); every MAY of the timer the backend keeps done |
+| `cap2ui5` | `@cap2ui5/cds-plugin` 0.8.0 on `@abap2ui5/node-runtime` 1.151.0 (the version the plugin pins), `@sap/cds` 10 - **the recorded traffic** | the JavaScript apps | 88 | 0 | 1 | 0 | conformant (ui5); every MAY of the timer the backend keeps done; `error.details` (SHOULD) warns, by design ([below](#differences-between-the-two-backends)) |
 | `node-runtime` | `@abap2ui5/node-runtime` 1.150.0 and older | the same | - | - | - | - | **behind: protocol 2.** Not measured by this revision; `response.protocol` fails, pinned |
 | `cap2ui5` | `@cap2ui5/cds-plugin` 0.7.0 and older (0.7.0 on the runtime 1.149.0) | the JavaScript apps | - | - | - | - | **behind: protocol 2.** Not measured by this revision; `response.protocol` fails, pinned |
 
@@ -41,7 +43,7 @@ Per area, on the releases:
 | message | 4 | 4 pass | 4 pass |
 | slots | 9 | 9 pass | 9 pass |
 | action | 9 | 9 pass (5 of them MAY) | 9 pass (5 of them MAY) |
-| nav / route | 15 | 15 pass | 15 pass |
+| nav / route | 14 | 14 pass | 14 pass |
 | session | 7 | 7 pass | 7 pass |
 | error | 5 | 5 pass | 4 pass, 1 warn |
 | ui5 | 8 | 8 pass | 8 pass |
@@ -89,6 +91,47 @@ the schemas like the rest; until 2026-11-27
 `traffic/node-runtime/agent-client.json` was the one of `332a0b0` against
 a protocol-2 runtime, kept for its snapshots (`TRAFFIC_PROTOCOL_2`, empty
 now - [the agent client on protocol 3](#the-agent-client-on-protocol-3)).
+
+## The app state as KEEP routing
+
+Revision 0.12 (2026-12-14). abap2UI5 after 1.152.0 (branch
+`claude/app-state-keep`, `48a3250`) turns the app state on as the routing
+mode `KEEP`: `app_state_set_active( )` sends `setNavRouting: "KEEP"`, the
+URL is the route `#/app/<CLASS>/<DRAFT>`, and `app_state_get_href( )`
+hands out that route. The former format is gone there: the frontend no
+longer parses `#/z2ui5-xapp-state=<DRAFT>` into `ROUTE.APP_STATE` nor reads
+`NAV.setAppStateActive`, and the backend neither reads the one nor sends
+the other - a request with `ROUTE.APP_STATE` starts the app the query
+names, fresh ([../spec/navigation.md](../spec/navigation.md#the-app-state)).
+The specification follows; the protocol stays 3
+([../spec/versioning.md](../spec/versioning.md#compatible-changes-within-protocol-3)).
+
+- *Backend suite: 89 checks (90).* `route.app-state` and
+  `route.app-state-names-no-app` are removed - an app-state link is a
+  route restore, checked by `route.restore-draft` and
+  `route.expired-draft` - and so is the half of `route.hash-not-read` that
+  sent the former link in `HASH` alone; it sends a route to a draft there
+  now. New: `route.restore-mode` (MUST) - a route restore answers with the
+  mode the draft was saved with, which is what keeps an app state in the
+  URL. The MAY checks `action.timer-declared-restore` and
+  `action.timer-declared-stop` restore by route instead of the former
+  link.
+- *Frontend suite: 95 checks (97).* `router.app-state` and
+  `router.start-app-state` are removed.
+- *Results.* node-runtime on the released 1.151.0 (the recorded traffic):
+  89 of 89; on 1.152.0 (`package.json`): 89 of 89 (`npm test`); on a
+  runtime packed from abap2UI5 `48a3250` (`@abaplint/transpiler-cli`
+  2.15.1): 89 of 89. cap2UI5 0.8.0 (runtime 1.151.0): 88 pass, 1 warn
+  (`error.details`, as before). Frontend suite: the UI5 SPA of abap2UI5
+  `48a3250` 91 pass, 4 skip; agent client 63 pass, 32 skip; Adaptive
+  Cards 70 pass, 25 skip; terminal 78 pass, 17 skip.
+- *Traffic* is recorded again on both hosts (`npm run record`, the UI5
+  frontend's request code of abap2UI5 1.151.0): `ui5-frontend.json`
+  restores the app ECHO through the route of its draft, not through the
+  former link. `agent-client.json` is not recorded again (no mcp-server
+  checkout); it sends no route.
+- The terminal renderer no longer reads the former link and no longer
+  writes it for `setAppStateActive`.
 
 ## The windowed tables removed
 
@@ -812,7 +855,7 @@ move, as measured:
 - **New check `route.app-state-names-no-app`** (SHOULD): an app-state hash
   restores its draft when the request names no class, and a draft that is
   gone ends on the start app with a toast - behaviour of abap2UI5 from
-  1.147.0 on ([../spec/navigation.md](../spec/navigation.md#the-app-state-hash));
+  1.147.0 on ([../spec/navigation.md](../spec/navigation.md#the-app-state));
   both hosts pass. It was not run against 1.146.0; from the source
   ([H] `main_begin` of `2a55c9f`) that release answers such a request with
   the start app and would warn.
@@ -926,11 +969,11 @@ records - as a rule, or as an implementation note:
 
 ## Frontend suite
 
-Frontend suite, 97 checks (78 MUST, 19 SHOULD; 74 core, 8 portable, 12 UI5,
-3 semantic), run 2026-12-02 for protocol 3 (revision 0.11,
-[the windowed tables removed](#the-windowed-tables-removed)) against the
+Frontend suite, 95 checks (76 MUST, 19 SHOULD; 72 core, 8 portable, 12 UI5,
+3 semantic), run 2026-12-14 for protocol 3 (revision 0.12,
+[the app state as KEEP routing](#the-app-state-as-keep-routing)) against the
 traffic recorded from the released `@abap2ui5/node-runtime` 1.151.0 - the
-UI5 SPA of abap2UI5 main `cf2da23`, the agent client of mcp-server
+UI5 SPA of abap2UI5 `48a3250` (branch `claude/app-state-keep`), the agent client of mcp-server
 `53555b0`, the Adaptive Cards and the terminal renderer; the Web
 Components rows are of 2026-11-27, on the 102 checks of revision 0.9 - with
 `abap2ui5-conformance frontend --adapter <name>` (each frontend at its
@@ -943,12 +986,12 @@ before protocol 3.
 
 | Frontend | Version | Profile | Pass | Fail | Warn | Skip | Verdict |
 |---|---|---|---:|---:|---:|---:|---|
-| UI5 SPA (`ui5`) | abap2UI5 1.151.0 `bundle/webapp` (protocol 3; the tag CI's frontend job checks out) and main `cf2da23` (after the removal of the windowed tables), OpenUI5 1.153.0 (npm), Chromium 158 | ui5 | 93 | 0 | 0 | 4 | conformant (ui5) |
+| UI5 SPA (`ui5`) | abap2UI5 `48a3250` `bundle/webapp` (1.152.0 and the app state as KEEP routing), OpenUI5 1.153.0 (npm), Chromium 158 | ui5 | 91 | 0 | 0 | 4 | conformant (ui5) |
 | UI5 SPA (`ui5`) | abap2UI5 1.150.0 and older (`app/webapp` of the release commit `af05dce`, which CI pinned until 1.151.0) | ui5 | - | - | - | - | **behind: protocol 2** - `slots.main` fails, pinned ([above](#the-move-to-protocol-3)) |
-| agent client (`agent`) | abap2UI5/mcp-server `lib/appclient.mjs` @ `53555b0` (main, protocol 3; vendored - `adapters/vendor/mcp-server/source.json`) | semantic | 63 | 0 | 0 | 34 | every check it can be driven through holds ([the agent client on protocol 3](#the-agent-client-on-protocol-3)) |
+| agent client (`agent`) | abap2UI5/mcp-server `lib/appclient.mjs` @ `53555b0` (main, protocol 3; vendored - `adapters/vendor/mcp-server/source.json`) | semantic | 63 | 0 | 0 | 32 | every check it can be driven through holds ([the agent client on protocol 3](#the-agent-client-on-protocol-3)) |
 | agent client (`agent`) | abap2UI5/mcp-server `lib/appclient.mjs` @ `332a0b0` (vendored until 2026-11-27) | semantic | - | - | - | - | **behind: protocol 2** - it refused every response of this revision; `slots.main` failed, pinned. Its last result on protocol 2: 63 pass, 1 fail, 23 skip |
-| Adaptive Cards renderer (`adaptive-cards`) | [`renderers/adaptive-cards/`](../renderers/adaptive-cards/README.md) of this repository (prototype), Adaptive Cards 1.5 | portable | 70 | 0 | 0 | 27 | every check it can be driven through holds |
-| terminal renderer (`terminal`) | [`renderers/terminal/`](../renderers/terminal/README.md) of this repository, driven with keys through its state machine | portable | 80 | 0 | 0 | 17 | every check it can be driven through holds, the router checks included |
+| Adaptive Cards renderer (`adaptive-cards`) | [`renderers/adaptive-cards/`](../renderers/adaptive-cards/README.md) of this repository (prototype), Adaptive Cards 1.5 | portable | 70 | 0 | 0 | 25 | every check it can be driven through holds |
+| terminal renderer (`terminal`) | [`renderers/terminal/`](../renderers/terminal/README.md) of this repository, driven with keys through its state machine | portable | 78 | 0 | 0 | 17 | every check it can be driven through holds, the router checks included |
 | Web Components (`webcomponent`) | abap2UI5-addons/embed-webcomponent 0.1.0, `dist/` built from its branch `claude/lucid-hopper-pa3nlx` (on main `f2f6b5c`), Chromium 156 - run 2026-11-27, on 102 checks | portable | 76 | 0 | 0 | 26 | conformant (portable) in most runs; `model.number-and-boolean` intermittent, about one run in ten, its main alike (below) |
 | Web Components (`webcomponent`) | the same, `dist/` built from main `f2f6b5c`, on 102 checks | portable | 74 | 1 | 1 | 26 | `message.details-sanitized` fails, `transport.tick-keeps-event` warns - both fixed on the branch above (below) |
 | headless ABAP simulator (`headless`) | - | - | - | - | - | - | not drivable: in-process, no HTTP seam ([frontend/README.md](frontend/README.md#adapters)) |
@@ -1059,8 +1102,8 @@ naming both numbers, unknown keys ignored, every slot rule including the
 teardown on an APP change, model pushes only into the answering app's
 slots, follow-up actions in order after rendering, an unknown action
 skipped and logged, the box close event with the pressed action, the hash
-under KEEP, Back restoring the caller's route, the app-state hash, and an
-error body shown verbatim as text.
+under KEEP, Back restoring the caller's route, the app-state hash (until
+revision 0.12), and an error body shown verbatim as text.
 
 ### Findings - the agent client
 
@@ -1142,8 +1185,7 @@ boxes (their details shown expanded, as text) and their close event,
 START_TIMER, an unknown and an excluded
 follow-up action skipped and logged, the tolerance rule (an unknown control
 becomes a placeholder and an `unsupported` entry), and an error body shown
-verbatim (a `TextRun`, not markdown). Skipped: a URL (routing, Back, the
-app-state hash), a DOM (the sanitizer probe), focus, a document title and
+verbatim (a `TextRun`, not markdown). Skipped: a URL (routing, Back), a DOM (the sanitizer probe), focus, a document title and
 programmatic model edits; the UI5 and semantic profiles are not claimed.
 (`portable.box-details` asked for a DOM until 2026-10-04 and was skipped;
 it reads only the text on screen, which every adapter reports, and now

@@ -169,8 +169,8 @@ const AGENT_SKIPS = [
   "request.timer-mark", "transport.tick-keeps-event",
   "model.nested-table", "model.whole-beats-delta",
   "action.after-render", "message.details-sanitized",
-  "router.keep", "router.hash-sent", "router.back-restores", "router.app-state",
-  "router.start-route", "router.start-app-state", "router.no-route-on-events", "router.hash-write-owner",
+  "router.keep", "router.hash-sent", "router.back-restores",
+  "router.start-route", "router.no-route-on-events", "router.hash-write-owner",
   "portable.default-aggregation", "portable.unknown-property", "portable.unknown-control", "portable.excluded-action",
   "portable.box-details", "portable.timer", "portable.set-title", "portable.view-replaced",
   "ui5.wire-ebp", "ui5.wire-source-argument", "ui5.wire-queue-last", "ui5.nest",
@@ -210,8 +210,8 @@ test(`the agent client (protocol ${SPEAKS.agent})${behind("agent") ? ` is behind
 // the profiles it does not claim.
 const CARDS_SKIPS = [
   "model.whole-beats-delta", "action.after-render", "message.details-sanitized",
-  "router.keep", "router.hash-sent", "router.back-restores", "router.app-state",
-  "router.start-route", "router.start-app-state", "router.no-route-on-events", "router.hash-write-owner", "portable.set-title",
+  "router.keep", "router.hash-sent", "router.back-restores",
+  "router.start-route", "router.no-route-on-events", "router.hash-write-owner", "portable.set-title",
   "ui5.wire-ebp", "ui5.wire-source-argument", "ui5.wire-queue-last", "ui5.nest",
   "ui5.timer-repeat", "ui5.timer-repeat-user-event", "ui5.timer-stop", "ui5.timer-replace", "ui5.timer-repeat-app-change", "ui5.timer-repeat-popup", "ui5.timer-repeat-error", "ui5.timer-repeat-retry",
   "semantic.snapshot-schema", "semantic.recorded-snapshots", "semantic.timer-action",

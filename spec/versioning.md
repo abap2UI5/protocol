@@ -89,15 +89,31 @@ them:
   that still sends `__WINDOW` for an app that calls `window_bind_tab( )`
   sends a model key a frontend of this revision does not bind, and its
   table is the rows the app loaded.
+- the app state as KEEP routing (revision 0.12): abap2UI5 after 1.152.0
+  turns the app state on as the routing mode `KEEP` and hands out its
+  route as the link ([navigation.md](navigation.md#the-app-state)), and
+  revision 0.12 removes the two names of the former format - the `NAV`
+  option `setAppStateActive` and the `ROUTE` key `APP_STATE` of the link
+  `#/z2ui5-xapp-state=<DRAFT>`. Nothing that remains changes, and neither
+  name is one a peer needs for the screen to be right: a frontend of this
+  revision ignores `setAppStateActive` from a backend up to 1.152.0 (an
+  unknown `NAV` option, above), which leaves that app's state out of the
+  URL, and a backend of this revision ignores `APP_STATE` from a frontend
+  up to 1.152.0 (requests: [request.md](request.md)), which starts the app
+  the query names fresh. A frontend up to 1.152.0 reads the responses of
+  this revision as they are - KEEP routing is protocol 3 from its first
+  day. So the protocol number stays 3, as for the windowed tables above:
+  what goes is a feature of the older peer, not the wire.
 
 These DO break the wire and need a new protocol number: renaming or removing
-a key; changing a key's type or meaning; changing the shape of an action
+a key that a peer of the same number still reads for the screen to be
+right; changing a key's type or meaning; changing the shape of an action
 array or of a `VIEWS` entry; adding a slot or a section a frontend must
 read for the screen to be right.
 
 ## This specification's own version
 
-The specification has a revision of its own (0.11, see
+The specification has a revision of its own (0.12, see
 [README.md](README.md)), and the package `@abap2ui5/protocol` a semantic
 version. A revision that only clarifies text or adds checks keeps the
 protocol number; the conformance suite of a revision checks protocol 3 as

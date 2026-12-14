@@ -1,5 +1,5 @@
 // spec/navigation.md - the URL of a frontend that has one.
-import { answer, display, mainView, recordedUi5, draftId } from "../responses.mjs";
+import { answer, recordedUi5, draftId } from "../responses.mjs";
 import { startApp, NEXT, nextButton } from "./common.mjs";
 
 const N = "spec/navigation.md";
@@ -72,26 +72,6 @@ export default [
     },
   },
   {
-    id: "router.app-state",
-    title: "setAppStateActive writes #/z2ui5-xapp-state=<ID>; a response without it clears it",
-    level: "MUST",
-    profile: "core",
-    needs: ["url"],
-    spec: `${N}#the-app-state-hash`,
-    async run(t) {
-      await startApp(t, nextButton);
-      const on = answer({ nav: { setAppStateActive: true } });
-      t.mock.reply(on);
-      await t.press(NEXT);
-      let s = await t.state();
-      t.equal(s.hash, `#/z2ui5-xapp-state=${on.body.S_FRONT.ID}`, "location.hash with the app state active");
-      t.mock.reply(answer({ views: { MAIN: display(mainView(nextButton, { title: "another view" })) } }));
-      await t.press(NEXT);
-      s = await t.state();
-      t.ok(!String(s.hash || "").includes("z2ui5-xapp-state"), `the app-state hash stayed: ${s.hash}`);
-    },
-  },
-  {
     id: "router.start-route",
     title: "An app start carries what the hash names parsed, as ROUTE { APP, DRAFT } - inside a launchpad hash the app part only",
     level: "MUST",
@@ -107,24 +87,6 @@ export default [
       t.ok(!f.ID, `the app start carries ID ${f.ID}`);
       t.deepEqual(f.ROUTE, { APP: "Z2UI5_CL_CONF_ROUTE", DRAFT: draft }, "S_FRONT.ROUTE of the app start");
       t.equal(f.HASH, hash, "S_FRONT.HASH (the hash as it is, next to its parse)");
-    },
-  },
-  {
-    id: "router.start-app-state",
-    title: "An app start on an app-state link carries its draft as ROUTE { APP_STATE }",
-    level: "MUST",
-    profile: "core",
-    needs: ["url"],
-    spec: "spec/request.md#route",
-    async run(t) {
-      const restored = recordedUi5("ECHO: restore via the app-state hash");
-      const draft = draftId();
-      t.mock.reply(restored);
-      await t.start("Z2UI5_CL_CONF_ECHO", { hash: `#/z2ui5-xapp-state=${draft}` });
-      const f = t.front(0);
-      t.deepEqual(f.ROUTE, { APP_STATE: draft }, "S_FRONT.ROUTE of the app start");
-      const s = await t.state();
-      t.equal(s.hash, `#/z2ui5-xapp-state=${restored.body.S_FRONT.ID}`, "location.hash after the restore (setAppStateActive: the new ID)");
     },
   },
   {

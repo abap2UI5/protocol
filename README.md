@@ -28,7 +28,7 @@ protocol 2 ([Status](#status)).
    response   S_FRONT, VIEWS / NAV / ACTIONS, the five view slots, MODEL, processing order
    actions    follow-up actions, messages
    sessions   drafts, draft ids as snapshots, expiry, failed roundtrips
-   navigation app start resolution, app stack, routes, app-state hash, the NAV section
+   navigation app start resolution, app stack, routes, the app state, the NAV section
    errors     the 500 text body and what a frontend does with it
    versioning PROTOCOL 3, what it broke, compatible changes
  schema/     JSON Schemas (2020-12): request, response, snapshot, portable profile
@@ -54,7 +54,7 @@ source file and method it was derived from ([spec/README.md](spec/README.md#sour
 
 ## Status
 
-- **Protocol 3**, specification revision 0.11, derived from abap2UI5
+- **Protocol 3**, specification revision 0.12, derived from abap2UI5
   branch `DEV` at `a9c08191` (after 1.150.0) and released with abap2UI5
   1.151.0 (2026-11-26). It breaks protocol 2: the
   response carries its views, its navigation intent and its follow-up

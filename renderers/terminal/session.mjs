@@ -29,8 +29,8 @@
  * Routing (spec/navigation.md#the-router-action): the session keeps the
  * hash a browser would show and a history of it, synchronised once per
  * response like the UI5 router (core/Router.js `sync`): KEEP / FRESH
- * routes, the caller's entry repointed on a nav_app_call, the app-state
- * hash, app-owned hash writes; every request carries the non-empty hash as
+ * routes (the app state among them), the caller's entry repointed on a
+ * nav_app_call, app-owned hash writes; every request carries the non-empty hash as
  * HASH; `back()` steps the history and restores the route it lands on with
  * an app-start-shaped request, as the browser's Back does.
  */
@@ -80,18 +80,13 @@ export function parseRoute(h) {
 
 const route = (app, draft) => `app/${app}${draft ? `/${draft}` : ""}`;
 
-const APP_STATE = "z2ui5-xapp-state=";
 /** What a hash asks an app start to restore - S_FRONT.ROUTE
- *  (spec/request.md#route): the class and the draft of a route, or the
- *  draft of an app-state link; null when it names neither. */
+ *  (spec/request.md#route): the class and the draft of a route - the link
+ *  of app_state_get_href( ) is one; null when the hash is no route. */
 export function startRoute(h) {
   const r = parseRoute(h);
   if (r) return r.draft ? { APP: r.app, DRAFT: r.draft } : { APP: r.app };
-  const app = appHash(h);
-  const query = app.includes("?") ? app.slice(app.indexOf("?") + 1) : app;
-  const part = query.split("&").find((x) => x.toLowerCase().startsWith(APP_STATE));
-  const draft = part ? part.slice(APP_STATE.length) : "";
-  return draft ? { APP_STATE: draft } : null;
+  return null;
 }
 
 /** Whether a Set-Cookie deletes its cookie: Max-Age zero or less, or an
@@ -284,7 +279,9 @@ export function createSession({
       return;
     }
     if (router.hashEvent) return;
-    write(opts.setAppStateActive ? `z2ui5-xapp-state=${id || ""}` : "", true);
+    // neither routing nor an app-owned hash: the app hash stays empty (the
+    // app state is KEEP routing, above)
+    write("", true);
   }
 
   /** The history moved to `h` (Back/Forward): restore the route it names,
@@ -557,8 +554,8 @@ export function createSession({
     url,
 
     /** Start an app: the app-start request (no ID, ?app_start=<CLASS>).
-     *  `hash` is the hash the page is opened with - a route, an app-state
-     *  link - as a browser would have it in its URL. */
+     *  `hash` is the hash the page is opened with - a route, the link of
+     *  app_state_get_href( ) among them - as a browser would have it in its URL. */
     start(app, { search, hash: opened } = {}) {
       const loc = where(app);
       started = { ...loc, ...(search !== undefined ? { search } : {}) };

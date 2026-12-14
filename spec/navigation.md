@@ -14,10 +14,8 @@ this order ([H] `request_json_to_abap`, `main_begin`; [ACT]
    the draft is gone, the class starts fresh.
 2. **The launchpad's startup parameter** `app_start` (the first value of
    `CONFIG.ComponentData.startupParameters.app_start`).
-3. **`?app_start=<CLASS>`** in `SEARCH`, together with the app-state draft
-   `ROUTE.APP_STATE` when the hash was an app-state link
-   ([the app-state hash](#the-app-state-hash)) - or that app-state draft
-   alone, when nothing above names a class ([H] `main_begin`).
+3. **`?app_start=<CLASS>`** in `SEARCH`. A link to an app state is a
+   route ([the app state](#the-app-state)) and is resolved under 1.
 4. **Nothing named** - the backend's own start app (abap2UI5:
    `Z2UI5_CL_UI5_APP_START`, a page to type a class name into). A backend
    SHOULD answer such a request with a valid response that displays some
@@ -120,6 +118,12 @@ hash in step with the app on screen ([RT] header comment):
   *Frontend checks:* `router.back-restores`, `router.start-route`.
 - A route to a draft that is gone starts the class fresh and SHOULD queue a
   toast saying so. *Checked by:* `route.expired-draft`.
+- A restored draft MUST continue in the routing mode it was saved with:
+  the response to a route restore names that mode in `setNavRouting`, so
+  an app routed with `KEEP` - an app state among them - keeps its route in
+  the URL ([ACT] `factory_first_start`: the draft brings `mv_nav_mode`;
+  [H] `main_end_nav`: the mode is re-sent on a request without `ID`).
+  *Checked by:* `route.restore-mode`.
 - **Implementation note.** A backend that prunes its draft chains
   ([sessions.md](sessions.md#retention)) leaves every route of the UI5
   frontend's history a draft to restore: within an app the router
@@ -139,47 +143,55 @@ Inside the SAP Fiori launchpad the shell owns the front of the hash:
   itself, so this test comes first).
 - Otherwise everything before the first `&/` is the shell's and everything
   after it the app's; without `&/` it is all app.
-- A frontend MUST read a route or an app-state link from the app part
+- A frontend MUST read a route from the app part
   only - a launchpad intent is no route, and `ROUTE` of a request sent
   from `#<shell>&/app/<CLASS>` names `<CLASS>` ([RT] `splitHash`,
   `startRoute`). It MUST NOT rebuild a URL from anything but the shell
   part plus an app hash. *Frontend check:* `router.start-route`.
 - The backend parses no route, but it composes links: the share link of
   `app_state_get_href( )` keeps the launchpad's part of `HASH` in front of
-  the app-state hash, split by the same rule ([H] `hash_get_shell_part`,
+  the app's route, split by the same rule ([H] `hash_get_shell_part`,
   [CL] `app_state_get_href`).
 
-## The app-state hash
+## The app state
 
-`app_state_set_active( )` ([IC]) keeps the id of the **current** draft in
-the hash: `#/z2ui5-xapp-state=<DRAFT>`. A reload, a bookmark or a shared
-link opens it with `?app_start=<CLASS>` and the hash; the frontend sends
-the draft as `ROUTE.APP_STATE` ([RT] `appStateOf`,
-[request.md](request.md#route)), and the backend restores it ([H]
-`request_json_to_abap`, [ACT] `factory_first_start`).
+`app_state_set_active( )` ([IC], [CL] `app_state_set_active`) keeps the
+id of the **current** draft in the URL, so that a reload, a bookmark or a
+shared link opens the app with its state. It does so as KEEP routing: the
+app gets the mode `KEEP` (`setNavRouting` in `NAV`), the hash is its route
+`#/app/<CLASS>/<DRAFT>` ([routes](#routes)), and `app_state_get_href( )`
+([CL]) hands out that route as an absolute link. Opening it is a route
+restore: the frontend sends `ROUTE` `{ APP, DRAFT }`
+([request.md](request.md#route)), and the backend restores the draft
+([H] `request_json_to_abap`, [ACT] `factory_first_start`) - with its
+mode, so the app goes on writing its state into the URL
+(*Checked by:* `route.restore-mode`, `route.restore-draft`). The route
+names the class, so the link opens the app without `?app_start=`; a draft
+that is gone starts that class fresh, with a toast
+(*Checked by:* `route.expired-draft`).
 
-- A restore through the app-state hash MUST keep the hash active: the
-  response, and every later one of that app, carry
-  `setAppStateActive: true` in `NAV` - a frontend clears the hash on a
-  response that does not ([H] `main_end_nav`, [ACT]
-  `factory_first_start`). *Checked by:* `route.app-state`.
-- A route restore (`ROUTE.APP`) is not an app-state opt-in and MUST NOT turn
-  the app-state hash on ([H] `request_json_to_abap`).
-- The app-state hash names the app as well: a session that reached its app
-  by navigation has no `?app_start=` in its URL, and its bookmark is the
-  hash alone. A backend SHOULD restore the draft of such a request like
-  one that names the class ([H] `main_begin`: an app-state draft makes the
-  request a first start). When that draft is gone no class is left to
-  start fresh, so the request ends where one that names nothing ends - on
-  the backend's start app - and SHOULD tell the user with a message ([ACT]
-  `factory_first_start`). *Checked by:* `route.app-state-names-no-app`.
-- **Implementation note.** Up to abap2UI5 1.146.0 a request with the
-  app-state hash and no class opened the start app and dropped the saved
-  state without a word. From 1.149.0 on a draft that exists and is the
-  user's but cannot be restored ends in an error response
-  ([errors.md](errors.md)) that names the cause, not in a fresh app with
-  the "expired" message - that is left to a draft that is gone or another
-  user's ([ACT] `factory_first_start`, `APP_STATE_RESTORE_ERROR`).
+The app state has no wire of its own: no `NAV` option and no key of
+`ROUTE`. `app_state_set_active( abap_false )` sets the mode `DEFAULT`
+([CL] `app_state_set_active`).
+
+- **Implementation note.** What KEEP routing alone does not do stays on a
+  flag of the app in abap2UI5: the drafts of an app whose app state is
+  active are not pruned, since every URL it handed out names one
+  ([CONT] `db_save`, `mv_app_state_active`;
+  [sessions.md](sessions.md#retention)). A draft saved with the flag but
+  without the mode gets `KEEP` ([H] `main_end_nav`).
+- **Implementation note.** Up to abap2UI5 1.152.0 the app state had a hash
+  of its own, `#/z2ui5-xapp-state=<DRAFT>`, which the frontend parsed into
+  `ROUTE.APP_STATE` and which `setAppStateActive: true` in `NAV` kept on
+  with every response. Revision 0.12 removes both
+  ([versioning.md](versioning.md#compatible-changes-within-protocol-3));
+  abap2UI5 after 1.152.0 neither sends nor reads them, and a link in the
+  former format starts the app the query names, fresh ([H]
+  `request_json_to_abap`; [RT] `startRoute`). From 1.149.0 on a draft
+  that exists and is the user's but cannot be restored ends in an error
+  response ([errors.md](errors.md)) that names the cause, not in a fresh
+  app with the "expired" message - that is left to a draft that is gone or
+  another user's ([ACT] `factory_first_start`, `APP_STATE_RESTORE_ERROR`).
 
 ## The app-owned hash
 
@@ -205,8 +217,9 @@ listener, `setPushState` writes a value with a history entry,
   [IC] `hash_set`, `hash_replace`). *Frontend check:*
   `router.hash-write-owner`.
 - While a listener owns the hash the UI5 frontend leaves it alone between
-  the app's own writes - it does not write the app-state hash over it:
-  the two are exclusive, each claims the whole app hash ([RT] `sync`).
+  the app's own writes - it does not clear it after a response, as it
+  does the app hash of an app that neither routes nor owns one ([RT]
+  `sync`).
 - The listener dies with the page of its app: a response that puts
   another app's view on MAIN ends it ([V1] `_processAfterRendering`,
   `_replacesMainOwner`); the backend keeps no record of it.
@@ -231,7 +244,6 @@ one options object ([FE] `nav_serialize`, [RT] `sync`):
 | `navAppCallPrevApp`, `navAppCallPrevId` | the caller and the draft it was saved under at the call; the frontend repoints the caller's history entry at it first, so Back restores the caller with the edits the event carried |
 | `setPushState` / `setHashReplace` | an app-owned hash value to write, with / without a history entry (`hash_set`, `hash_replace`) |
 | `setHashEvent` | the backend event to raise when the hash changes under the app (app-owned routing, routing off); a single blank unregisters |
-| `setAppStateActive` | `true`: write `#/z2ui5-xapp-state=<ID>` |
 
 Rules for the backend:
 
@@ -266,4 +278,4 @@ Rules for the frontend:
 - What an app may write into the hash, and when, is
   [the app-owned hash](#the-app-owned-hash).
 - *Frontend checks:* `router.keep`, `router.back-restores`,
-  `router.app-state`, `router.hash-sent`.
+  `router.hash-sent`.

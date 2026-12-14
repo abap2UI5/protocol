@@ -58,7 +58,6 @@ const INVALID = {
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, VIEWS: { MAIN: { XML: 1 } } } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, NAV: {} } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, NAV: ["ROUTER", "sync", { setNavRouting: "KEEP" }] } },
-    { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, NAV: { setAppStateActive: false } } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, ACTIONS: [] } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, ACTIONS: ["[\"SET_FOCUS\",\"x\"]"] } },
     { S_FRONT: { ID: "X", APP: "A", PROTOCOL: 3, ACTIONS: [["MESSAGE_BOX", "shout", "x"]] } },
@@ -81,6 +80,8 @@ const INVALID = {
     { value: { S_FRONT: { ROUTE: { DRAFT: "D" } } } },
     { value: { S_FRONT: { ROUTE: { APP: "" } } } },
     { value: { S_FRONT: { ROUTE: { APP: "Z2UI5_CL_X", HASH: "#/app/Z2UI5_CL_X" } } } },
+    // the former app-state link's key, gone since revision 0.12
+    { value: { S_FRONT: { ROUTE: { APP_STATE: "D1" } } } },
   ],
   snapshot: [
     { snapshotVersion: 2 },
@@ -101,7 +102,6 @@ const VALID = {
   request: [
     { value: { S_FRONT: { ORIGIN: "http://h", PATHNAME: "/p", HASH: "#/app/Z2UI5_CL_X/D1", ROUTE: { APP: "Z2UI5_CL_X", DRAFT: "D1" } } } },
     { value: { S_FRONT: { HASH: "#Shell-display&/app//NS/CL_X", ROUTE: { APP: "/NS/CL_X" } } } },
-    { value: { S_FRONT: { SEARCH: "?app_start=Z2UI5_CL_X", HASH: "#/z2ui5-xapp-state=D1", ROUTE: { APP_STATE: "D1" } } } },
     { value: { S_FRONT: { ID: "X", EVENT: "CHECK" }, MODEL: { MR_T: { "*": { __delta: { 2: { DONE: true } } } } } } },
     { value: { S_FRONT: { ID: "X", EVENT: "CHECK" }, MODEL: { MR_T: { "*": { __delta: { 0: { SUB: { __delta: { 1: { V: "x" } } } } } } } } } },
     { value: { S_FRONT: { ID: "X", EVENT: "CHECK" }, MODEL: { MR_T: { "*": [{ DONE: true }] }, MR_S: { "*": { A: 1 } }, MR_V: { "*": "x" } } } },

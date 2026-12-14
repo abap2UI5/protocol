@@ -104,11 +104,11 @@ these limits:
   - the drafts of the app stack: the caller a `nav_app_leave` returns to
     and the draft a navigation hop came from ([navigation.md](navigation.md#the-app-stack)),
     and any draft another draft names as such;
-  - the draft an app-state link names
-    ([navigation.md](navigation.md#the-app-state-hash)), and the draft a
-    route or an app-state restore started from
+  - the draft an app-state link names (`app_state_get_href( )`,
+    [navigation.md](navigation.md#the-app-state)), and the draft a
+    route restore started from
     ([navigation.md](navigation.md#routes));
-  - every draft of an app whose app-state hash is active (its URL names
+  - every draft of an app whose app state is active (its URL names
     each draft, and any of them can be bookmarked).
 - *Checked by:* `session.retention-protected` (a route restore, the app
   stack).
@@ -117,8 +117,8 @@ these limits:
   fresh.
 - A frontend MUST NOT rely on any other draft: it continues the id it
   adopted last, retries with the id the failed request continued, and
-  reaches older states only through a route, an app-state link or the
-  app stack - which name protected drafts.
+  reaches older states only through a route - an app-state link is
+  one - or the app stack - which name protected drafts.
 - **Implementation note.** The reference prunes each chain to its last
   `draft_keep_per_chain` drafts - 2 by default from abap2UI5 `04ead8ec`
   (branch `DEV`, released with 1.151.0), never fewer than 2, at most 50, 0
@@ -141,7 +141,7 @@ these limits:
   `NO_DRAFT_ENTRY_OF_PREVIOUS_REQUEST_FOUND` in the body ([DR] `read`). A
   backend MUST NOT silently start a fresh app under an event: the event was
   meant for state that is gone. *Checked by:* `session.unknown-draft`.
-- An **app start** that names a draft through a route or the app-state hash
+- An **app start** that names a draft through a route
   that is gone starts the class fresh instead, and SHOULD tell the user with
   a toast ([ACT] `factory_first_start`, the `CATCH`)
   ([navigation.md](navigation.md#routes)). *Checked by:* `route.expired-draft`.
@@ -175,7 +175,7 @@ flags directly, but every rendering decision of an app depends on them:
 | Flag | True on |
 |---|---|
 | `check_on_init( )` | the first roundtrip of this app **instance** |
-| `check_on_navigated( )` | every roundtrip that gives the app the screen: a fresh start, a draft restored through a route or the app-state hash, a `nav_app_call` into it, a `nav_app_leave` back to it ([ACT] factories) |
+| `check_on_navigated( )` | every roundtrip that gives the app the screen: a fresh start, a draft restored through a route (an app-state link among them), a `nav_app_call` into it, a `nav_app_leave` back to it ([ACT] factories) |
 | `check_on_event( )` | a roundtrip with an event |
 
 A backend MUST set `check_on_navigated( )` on all of those roundtrips -
