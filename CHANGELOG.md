@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **The app state is KEEP routing** (2026-12-14). abap2UI5 after 1.152.0
+  turns the app state on as the routing mode KEEP: `app_state_set_active( )`
+  sets `setNavRouting: "KEEP"`, the URL is the route `#/app/<CLASS>/<DRAFT>`
+  and `app_state_get_href( )` hands out that route; `NAV.setAppStateActive`
+  is no longer sent. A link in the former format `#/z2ui5-xapp-state=<DRAFT>`
+  is still read (`ROUTE.APP_STATE`) and continues in KEEP routing.
+  `spec/navigation.md#the-app-state-hash` names both, and `route.app-state`
+  and `route.app-state-names-no-app` accept either way of turning the state
+  on - the wire stays compatible both ways (a frontend still reads
+  `setAppStateActive`), so no new revision. The backend suite: 90/90 against
+  `@abap2ui5/node-runtime` 1.152.0 and against a runtime packed from the
+  change; with the former check the change fails `route.app-state`.
+
 - **`--only` that matches no check is a usage error; `S_FRONT.HIDE_ERROR_DETAILS`
   is specified** (2026-12-12). A filter of `runBackendSuite` or
   `runFrontendSuite` that no check id contains ran nothing, and an empty run

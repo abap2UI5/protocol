@@ -166,7 +166,7 @@ export default [
   },
   {
     id: "route.app-state",
-    title: "ROUTE { APP_STATE } restores the draft and keeps the app-state hash on",
+    title: "ROUTE { APP_STATE } restores the draft and keeps the state in the URL (KEEP routing, or setAppStateActive up to abap2UI5 1.152.0)",
     level: "MUST",
     profile: "core",
     spec: `${N}#the-app-state-hash`,
@@ -174,9 +174,14 @@ export default [
       const echoed = await t.event(await t.start("ECHO"), "ECHO", { args: ["kept"] });
       const r = t.roundtrip(await t.client.start(t.apps.ECHO, { hash: `#/z2ui5-xapp-state=${echoed.json.S_FRONT.ID}`, route: { APP_STATE: echoed.json.S_FRONT.ID } }), "app-state restore");
       t.equal(r.json.MODEL && r.json.MODEL.LAST_ARGS, "kept", "MODEL.LAST_ARGS of the restored draft");
-      t.equal((nav(r) || {}).setAppStateActive, true, "NAV.setAppStateActive");
-      const next = await t.event(r, "NOOP");
-      t.equal((nav(next) || {}).setAppStateActive, true, "setAppStateActive is re-asserted on the next response");
+      const on = nav(r) || {};
+      t.ok(on.setNavRouting === "KEEP" || on.setAppStateActive === true, `NAV turns the state in the URL on (setNavRouting KEEP or setAppStateActive): ${JSON.stringify(on)}`);
+      const next = nav(await t.event(r, "NOOP")) || {};
+      if (on.setNavRouting === "KEEP") {
+        t.ok(!next.setNavRouting || next.setNavRouting === "KEEP", `the next response switches no other mode on: ${JSON.stringify(next)}`);
+      } else {
+        t.equal(next.setAppStateActive, true, "setAppStateActive is re-asserted on the next response");
+      }
     },
   },
   {
@@ -190,7 +195,8 @@ export default [
       const r = t.roundtrip(await t.client.start("", { search: "", hash: `#/z2ui5-xapp-state=${echoed.json.S_FRONT.ID}`, route: { APP_STATE: echoed.json.S_FRONT.ID } }), "app-state restore without ?app_start=");
       t.equal(r.json.S_FRONT.APP, t.apps.ECHO, "S_FRONT.APP of the restored draft");
       t.equal(r.json.MODEL && r.json.MODEL.LAST_ARGS, "kept", "MODEL.LAST_ARGS of the restored draft");
-      t.equal((nav(r) || {}).setAppStateActive, true, "NAV.setAppStateActive");
+      const on = nav(r) || {};
+      t.ok(on.setNavRouting === "KEEP" || on.setAppStateActive === true, `NAV turns the state in the URL on (setNavRouting KEEP or setAppStateActive): ${JSON.stringify(on)}`);
       const gone = t.roundtrip(await t.client.start("", { search: "", hash: `#/z2ui5-xapp-state=${FAKE_DRAFT}`, route: { APP_STATE: FAKE_DRAFT } }), "app-state hash of a missing draft, no app named");
       t.ok(displayOf(gone, "MAIN"), "a MAIN display of the start app");
       t.ok(actions(gone).find((a) => a[0] === "MESSAGE_TOAST"), "a MESSAGE_TOAST tells the user the state is gone");

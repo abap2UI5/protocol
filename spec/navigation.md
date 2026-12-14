@@ -152,17 +152,25 @@ Inside the SAP Fiori launchpad the shell owns the front of the hash:
 ## The app-state hash
 
 `app_state_set_active( )` ([IC]) keeps the id of the **current** draft in
-the hash: `#/z2ui5-xapp-state=<DRAFT>`. A reload, a bookmark or a shared
-link opens it with `?app_start=<CLASS>` and the hash; the frontend sends
-the draft as `ROUTE.APP_STATE` ([RT] `appStateOf`,
+the URL. After abap2UI5 1.152.0 it does so as KEEP routing: the app gets
+the mode `KEEP` (`setNavRouting` in `NAV`), the hash is the route
+`#/app/<CLASS>/<DRAFT>` ([routes](#routes)), and `app_state_get_href( )`
+([CL]) hands out that route. Up to 1.152.0 the hash had a format of its
+own, `#/z2ui5-xapp-state=<DRAFT>`, kept on by `setAppStateActive: true` in
+`NAV`. A link in that format is still read: a reload, a bookmark or a
+shared link opens it with `?app_start=<CLASS>` and the hash; the frontend
+sends the draft as `ROUTE.APP_STATE` ([RT] `appStateOf`,
 [request.md](request.md#route)), and the backend restores it ([H]
 `request_json_to_abap`, [ACT] `factory_first_start`).
 
-- A restore through the app-state hash MUST keep the hash active: the
-  response, and every later one of that app, carry
-  `setAppStateActive: true` in `NAV` - a frontend clears the hash on a
-  response that does not ([H] `main_end_nav`, [ACT]
-  `factory_first_start`). *Checked by:* `route.app-state`.
+- A restore through the app-state hash MUST keep the state in the URL: the
+  response turns it on - `setNavRouting: "KEEP"` (abap2UI5 after 1.152.0,
+  [H] `main_end_nav`) or `setAppStateActive: true` (up to 1.152.0) - and no
+  later response of that app turns it off: a backend that uses
+  `setAppStateActive` sends it with every response, as a frontend clears
+  that hash on a response without it; one that uses KEEP routing sends no
+  other mode ([H] `main_end_nav`, [ACT] `factory_first_start`). *Checked
+  by:* `route.app-state`.
 - A route restore (`ROUTE.APP`) is not an app-state opt-in and MUST NOT turn
   the app-state hash on ([H] `request_json_to_abap`).
 - The app-state hash names the app as well: a session that reached its app
