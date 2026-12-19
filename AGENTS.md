@@ -43,7 +43,7 @@ down, and the spec records what the implementations do.
 - **Behaviour the suite needs lives in a conformance app, twice.** A new app
   or event goes into `conformance/apps/README.md`, the ABAP class
   (`conformance/apps/abap`, abapGit format, abaplint-clean:
-  `npm run lint:abap`; also clean in the abap2UI5 linter; downportable to
+  `npm run lint:abap`; also clean in the abap2UI5 linter, `npm run lint:abap2ui5`; downportable to
   7.02, `npm run lint:abap:702`; renameable, `npm run rename`) AND the cap2UI5
   twin (`conformance/apps/cap2ui5`). `test/traffic.test.mjs` requires both
   backends to answer every check identically.
@@ -101,8 +101,11 @@ Chromium are there;
 without them). CI runs the same on Node 22 and 24, and the UI5 SPA in a
 job of its own with Chromium.
 
-The ABAP conformance apps have three gates of their own, CI steps before
+The ABAP conformance apps have four gates of their own, CI steps before
 `npm test`: `npm run lint:abap` (abaplint, the shared app rule set),
+`npm run lint:abap2ui5` (the abap2UI5 linter, `abap2ui5lint.jsonc`: the apps
+and the views they build, render gate included; the findings they had when it
+came in are frozen in `abap2ui5lint-baseline.json`, a new one fails),
 `npm run lint:abap:702` (`scripts/check-702.mjs`: a copy downported with
 `abaplint --fix` and linted at v702 against abap2UI5 1.152.0-702,
 `conformance/apps/abap_702.jsonc`) and `npm run rename`

@@ -1,0 +1,26 @@
+{
+  // abap2UI5-linter - checks a whole app class without an SAP system: the ABAP
+  // and the view it produces, together. Here: the ABAP conformance apps
+  // (conformance/apps/abap), which scripts/lint-abap.mjs also lints with
+  // abaplint. https://github.com/abap2UI5/linter
+  "$schema": "./node_modules/@abap2ui5/linter/data/abap2ui5lint.schema.json",
+
+  "paths": ["conformance/apps/abap"],
+
+  // The oldest release abap2UI5 supports, the floor of the core.
+  "ui5": "1.71",
+  "distribution": "openui5",
+
+  // Required, not merely left on: a default-on gate whose runtime is missing
+  // steps aside and the run stays green.
+  "render": true,
+
+  // The conformance apps exercise the protocol on purpose - a popup closed
+  // with a roundtrip of its own is a case the suite has to cover, not a
+  // shortcut to take. Findings of that kind, as they were when the linter
+  // came in, are frozen here; a NEW one fails, a STALE entry fails too.
+  // Refresh with `npx abap2ui5lint --update-baseline`.
+  "baseline": "abap2ui5lint-baseline.json",
+
+  "failOn": "warning"
+}

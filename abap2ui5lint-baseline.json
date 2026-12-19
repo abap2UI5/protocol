@@ -1,0 +1,8 @@
+{
+  "note": "abap2ui5-linter baseline: findings that existed when the linter was adopted. Suppressed on every run; NEW findings still fail, a STALE entry fails too. Regenerate with --update-baseline.",
+  "findings": {
+    "conformance/apps/abap/z2ui5_cl_conf_nav.clas.abap|handler-without-event|||RETURNED": 1,
+    "conformance/apps/abap/z2ui5_cl_conf_slots.clas.abap|close-only-roundtrip||popover|POPOVER_CLOSE": 1,
+    "conformance/apps/abap/z2ui5_cl_conf_slots.clas.abap|close-only-roundtrip||popup|POPUP_CLOSE": 1
+  }
+}
