@@ -12,7 +12,8 @@
  *                            the first answer is processed (or failed)
  *   fill(target, value)      the user edits a field: target { path, id, slot }
  *   press(target)            the user fires an event: target { text, event, id, slot, nav }
- *   closeBox(action)         the user closes the open message box with `action`
+ *   closeBox({ action, text })  the user closes the open message box with
+ *                            the button of `action` (labelled `text`)
  *   retry()                  the user re-sends the failed request from the
  *                            error the frontend shows (optional; Unsupported
  *                            when the frontend offers no retry)
