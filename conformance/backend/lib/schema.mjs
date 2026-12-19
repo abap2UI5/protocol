@@ -8,8 +8,9 @@
  * additionalProperties, propertyNames, minProperties, items, prefixItems,
  * minItems, maxItems, minLength, maxLength, pattern, minimum, allOf, anyOf,
  * oneOf, not, if/then/else, $ref to "#/$defs/<name>". Annotations
- * (title, description, $id, $schema) are ignored. Anything else throws, so a
- * schema can never use a keyword this validator would silently skip.
+ * (title, description, $id, $schema, $comment, examples, default) and $defs
+ * are ignored. Anything else throws, so a schema can never use a keyword
+ * this validator would silently skip.
  */
 import fs from "node:fs";
 import path from "node:path";
