@@ -1,6 +1,6 @@
 " Conformance app ROUTE - hash routing: switches the KEEP mode on in its
-" first roundtrip, so every response carries the ROUTER intent, and calls
-" Z2UI5_CL_CONF_NAV_TGT to show the history push of a nav_app_call.
+" first roundtrip, so the response carries it in NAV (setNavRouting), and
+" calls Z2UI5_CL_CONF_NAV_TGT to show the history push of a nav_app_call.
 " Behaviour: conformance/apps/README.md, section ROUTE.
 CLASS z2ui5_cl_conf_route DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
