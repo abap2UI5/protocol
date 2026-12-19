@@ -65,7 +65,7 @@ console.log(formatSummary(report), report.ok);
 `report.results[]` is `{ id, title, level, profile, spec, status, message,
 ms, roundtrips }`; `status` is `pass`, `fail`, `warn` or `skip`. The package
 also exports the client (`ProtocolClient`), the response readers
-(`displays`, `routerOptions`, ...), the schema validator (`validate(name,
+(`displays`, `nav`, ...), the schema validator (`validate(name,
 value)`) and `ALL_CHECKS`.
 
 ## Checks
