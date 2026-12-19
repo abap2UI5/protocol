@@ -169,6 +169,7 @@ npm test                 # schemas, traffic, docs, portable profile, CLI, both b
                          # (PROTOCOL_SKIP_BACKENDS=1 / PROTOCOL_SKIP_BROWSER=1 skip the slow parts)
 npm run record           # re-record traffic/ (the node runtime and cap2UI5)
 npm run lint:abap        # abaplint over the ABAP conformance apps
+npm run lint:abap2ui5    # the abap2UI5 linter over the ABAP conformance apps
 npm run generate         # regenerate the check lists, the portable-profile sections and
                          # the Adaptive Cards and terminal mapping tables
 npm run demo:adaptive-cards -- slots.popup-destroy 0 1   # a recorded response as card JSON

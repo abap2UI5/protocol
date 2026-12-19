@@ -48,6 +48,7 @@
     "record": "node scripts/record-traffic.mjs node-runtime && node scripts/record-traffic.mjs cap2ui5",
     "lint:abap": "node scripts/lint-abap.mjs",
     "lint:abap:702": "node scripts/check-702.mjs",
+    "lint:abap2ui5": "abap2ui5lint",
     "rename": "node scripts/rename.mjs",
     "generate": "node scripts/gen-check-list.mjs && node scripts/render-portable.mjs && node scripts/render-adaptive-cards.mjs && node scripts/render-terminal.mjs",
     "vendor:agent": "node scripts/vendor-agent-client.mjs"
@@ -76,8 +77,10 @@
     "tui"
   ],
   "devDependencies": {
+    "@abap2ui5/linter": "^0.13.2",
+    "@abap2ui5/linter-render": "^0.13.2",
     "@abap2ui5/node-runtime": "1.152.0",
-    "@abaplint/cli": "2.120.142",
+    "@abaplint/cli": "2.120.149",
     "@abaplint/transpiler-cli": "2.14.41",
     "@openui5/sap.m": "1.153.0",
     "ajv": "8.20.0",

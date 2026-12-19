@@ -77,6 +77,13 @@ jobs:
         run: npm ci --prefix conformance/hosts/cap2ui5 --no-audit --no-fund
       - name: abaplint (ABAP conformance apps)
         run: npm run lint:abap
+      # the conformance apps and the views they build (abap2ui5lint.jsonc),
+      # the render gate in a headless Chromium - once, on Node 22
+      - name: abap2UI5 linter (ABAP conformance apps)
+        if: ${{ matrix.node == '22' }}
+        run: |
+          npx playwright install chromium --with-deps
+          npm run lint:abap2ui5
       # the two things every repository of the abap2UI5 ecosystem has to do
       # with its ABAP: downport it to 7.02 (on a copy, against abap2UI5
       # 1.152.0-702) and rename it into another namespace (abap2UI5 1.152.0
