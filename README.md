@@ -74,13 +74,15 @@ source file and method it was derived from ([spec/README.md](spec/README.md#sour
 
   The maintainer decided ten open questions in revision 0.3, question 14
   is resolved, question 15 was decided with protocol 3, question 2 was
-  decided again in revision 0.7 (the unchanged timer tick), four are open
-  - question 16, the repeating timer in portable renderers, since revision
-  0.8 ([spec/open-questions.md](spec/open-questions.md)).
+  decided again in revision 0.7 (the unchanged timer tick), questions 12
+  and 13 were closed with the windowed tables in revision 0.11, two are
+  open - question 11 and question 16, the repeating timer in portable
+  renderers, since revision 0.8
+  ([spec/open-questions.md](spec/open-questions.md)).
 - **Who speaks protocol 3:** abap2UI5 1.151.0 and its `main` branch - the
-  backend, the UI5 SPA and `@abap2ui5/node-runtime` 1.151.0
-  (`package.json`) - cap2UI5 (`@cap2ui5/cds-plugin` 0.8.0 hosts that
-  runtime), the agent client of abap2UI5/mcp-server (vendored here at
+  backend, the UI5 SPA and `@abap2ui5/node-runtime` 1.151.0 and later
+  (1.152.0 in `package.json`) - cap2UI5 (`@cap2ui5/cds-plugin` 0.8.0 hosts
+  the runtime 1.151.0), the agent client of abap2UI5/mcp-server (vendored here at
   `53555b0`; it reads protocol 3 from `7906a2f`) and the two renderers of
   this repository. **Who still speaks protocol 2:** abap2UI5 1.150.0 and
   older and `@cap2ui5/cds-plugin` 0.7.0 and older. A protocol-2

@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import Ajv2020 from "ajv/dist/2020.js";
-import { compile, loadSchema } from "../conformance/backend/lib/schema.mjs";
+import { compile, formatErrors, loadSchema } from "../conformance/backend/lib/schema.mjs";
 import { backends, exchanges, load } from "./lib/traffic.mjs";
 
 const NAMES = ["request", "response", "snapshot", "portable-profile"];
@@ -135,3 +135,19 @@ for (const name of ["request", "response", "snapshot"]) {
     }
   });
 }
+
+test("the shipped validator refuses what it does not implement instead of skipping it", () => {
+  // a keyword outside its subset throws, so a schema cannot rely on it
+  assert.throws(() => compile({ type: "integer", maximum: 3 })(1), /unsupported schema keyword "maximum"/);
+  // only local $refs into $defs resolve
+  assert.throws(() => compile({ $ref: "other.schema.json#/$defs/x" })(1), /unsupported or unknown \$ref/);
+  assert.throws(() => compile({ $defs: {}, $ref: "#/$defs/missing" })(1), /unsupported or unknown \$ref/);
+  // annotations are not keywords
+  assert.equal(compile({ $comment: "c", examples: [1], default: 1, title: "t", type: "integer" })(1).valid, true);
+});
+
+test("formatErrors: one line per error, root named, the rest counted", () => {
+  const errors = [{ path: "", message: "a" }, { path: "/X", message: "b" }, { path: "/Y", message: "c" }];
+  assert.equal(formatErrors(errors), "(root): a; /X: b; /Y: c");
+  assert.equal(formatErrors(errors, 2), "(root): a; /X: b; ... 1 more");
+});

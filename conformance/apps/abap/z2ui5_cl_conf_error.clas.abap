@@ -1,5 +1,5 @@
 " Conformance app ERROR - an unhandled exception in main( ). FAIL raises,
-" NOOP answers normally, so a client can show that a failed roundtrip
+" COUNT answers normally, so a client can show that a failed roundtrip
 " leaves the draft it started from usable. Behaviour:
 " conformance/apps/README.md, section ERROR.
 CLASS z2ui5_cl_conf_error DEFINITION PUBLIC FINAL CREATE PUBLIC.

@@ -3,10 +3,10 @@
  * action payload -> the next protocol request (spec/request.md). Pure, no
  * I/O:
  *
- *   submitToRequest(state, payload, { pending }) ->
- *     { kind: "event",  request, model, edits }   a roundtrip to send
- *     { kind: "client", action, model, edits }    a frontend-only wire (.eF)
- *     { kind: "box",    action, model, edits }    a message box button
+ *   submitToRequest(state, payload, { pending, ids }) ->
+ *     { kind: "event",  request, slot, model, edits }   a roundtrip to send
+ *     { kind: "client", action, slot, model, edits }    a frontend-only wire (.eF)
+ *     { kind: "box",    action, slot, model, edits }    a message box button
  *
  * A payload is the action data of common/view.mjs `wireData` ({ event, args,
  * refs, slot } / { client } / { box }) merged with input values keyed by
