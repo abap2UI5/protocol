@@ -28,7 +28,7 @@ npm run conformance:cap2ui5          # cap2UI5 + the JS apps (npm ci --prefix co
 | `--profile core\|ui5` | `core` (default): the core protocol; `ui5`: plus the UI5 profile (the page, view roots, binding paths, wire forms) |
 | `--header "Name: value"` | an extra header on every request (repeatable) - authentication |
 | `--only <id part>` | run only checks whose id contains it (repeatable) |
-| `--app KEY=CLASS` | another class name for a conformance app (`ECHO`, `BIND`, `MSG`, `SLOTS`, `NAV`, `NAV_TGT`, `ROUTE`, `ERROR`, `ACTIONS`) |
+| `--app KEY=CLASS` | another class name for a conformance app (`ECHO`, `BIND`, `MSG`, `SLOTS`, `NAV`, `NAV_TGT`, `ROUTE`, `ERROR`, `ACTIONS`, `REF`) |
 | `--json` | the report as JSON |
 | `--verbose` | the reasons of skipped checks and the last exchanges of every failure |
 
