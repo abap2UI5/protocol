@@ -26,7 +26,7 @@
  * built by ../common/request.mjs. Edits made while a roundtrip is in flight
  * survive its model push and travel with the next event.
  *
- * Routing (spec/navigation.md#the-router-action): the session keeps the
+ * Routing (spec/navigation.md#the-nav-section): the session keeps the
  * hash a browser would show and a history of it, synchronised once per
  * response like the UI5 router (core/Router.js `sync`): KEEP / FRESH
  * routes (the app state among them), the caller's entry repointed on a
